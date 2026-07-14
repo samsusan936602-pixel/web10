@@ -21,22 +21,22 @@ export function SiteHeader() {
         </Link>
         <nav aria-label="Primary" className="hidden items-center gap-6 md:flex">
           {primaryLinks.map(([label, href]) => (
-            <a key={href} href={href}>
+            <Link key={href} href={href}>
               {label}
-            </a>
+            </Link>
           ))}
         </nav>
         <nav
           aria-label="Utilities"
           className="flex items-center gap-2 text-sm md:gap-4 md:text-base"
         >
-          <a href="/search/">Search</a>
-          <a href="/account/" className="hidden md:inline">
+          <Link href="/search/">Search</Link>
+          <Link href="/account/" className="hidden md:inline">
             Account
-          </a>
-          <a href="/cart/">
+          </Link>
+          <Link href="/cart/">
             Cart <span aria-label="0 items">(0)</span>
-          </a>
+          </Link>
         </nav>
         <MobileNavigation />
       </Container>

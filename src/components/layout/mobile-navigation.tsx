@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/src/components/ui/button";
 
 const mobileLinks = [
@@ -11,11 +12,19 @@ const mobileLinks = [
   ["Account", "/account/"],
 ] as const;
 
+type CloseReason = "dismiss" | "navigation";
+
 export function MobileNavigation() {
   const [open, setOpen] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const wasOpenRef = useRef(open);
+  const closeReasonRef = useRef<CloseReason | null>(null);
+
+  const closeNavigation = useCallback((reason: CloseReason) => {
+    closeReasonRef.current = reason;
+    setOpen(false);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -26,7 +35,7 @@ export function MobileNavigation() {
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         event.preventDefault();
-        setOpen(false);
+        closeNavigation("dismiss");
         return;
       }
 
@@ -68,11 +77,19 @@ export function MobileNavigation() {
       document.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = previousOverflow;
     };
-  }, [open]);
+  }, [closeNavigation, open]);
 
   useEffect(() => {
     if (wasOpenRef.current && !open) {
-      menuButtonRef.current?.focus();
+      const closeReason = closeReasonRef.current;
+      closeReasonRef.current = null;
+
+      if (closeReason === "dismiss") {
+        const menuButton = menuButtonRef.current;
+        if (menuButton?.isConnected) {
+          menuButton.focus();
+        }
+      }
     }
     wasOpenRef.current = open;
   }, [open]);
@@ -85,7 +102,13 @@ export function MobileNavigation() {
         className="min-h-11 rounded-[10px] bg-transparent px-3 py-3 font-semibold underline-offset-4 hover:underline"
         aria-expanded={open}
         aria-controls="mobile-menu"
-        onClick={() => setOpen((current) => !current)}
+        onClick={() => {
+          if (open) {
+            closeNavigation("dismiss");
+          } else {
+            setOpen(true);
+          }
+        }}
       >
         Menu
       </button>
@@ -98,14 +121,22 @@ export function MobileNavigation() {
           aria-label="Navigation"
           className="fixed inset-0 z-50 bg-[var(--obsidian)] p-6 text-[var(--warm-white)]"
         >
-          <Button tone="quiet" autoFocus onClick={() => setOpen(false)}>
+          <Button
+            tone="quiet"
+            autoFocus
+            onClick={() => closeNavigation("dismiss")}
+          >
             Close menu
           </Button>
           <nav aria-label="Mobile" className="mt-12 grid gap-6 text-3xl">
             {mobileLinks.map(([label, href]) => (
-              <a key={href} href={href} onClick={() => setOpen(false)}>
+              <Link
+                key={href}
+                href={href}
+                onClick={() => closeNavigation("navigation")}
+              >
                 {label}
-              </a>
+              </Link>
             ))}
           </nav>
         </div>

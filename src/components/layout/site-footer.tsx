@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Container } from "@/src/components/ui/container";
 
 const customerServiceLinks = [
@@ -26,17 +27,17 @@ export function SiteFooter() {
         <nav aria-label="Customer service" className="grid content-start gap-3">
           <strong>Customer service</strong>
           {customerServiceLinks.map(([label, href]) => (
-            <a key={href} href={href}>
+            <Link key={href} href={href}>
               {label}
-            </a>
+            </Link>
           ))}
         </nav>
         <nav aria-label="Legal" className="grid content-start gap-3">
           <strong>Legal</strong>
           {legalLinks.map(([label, href]) => (
-            <a key={href} href={href}>
+            <Link key={href} href={href}>
               {label}
-            </a>
+            </Link>
           ))}
         </nav>
       </Container>

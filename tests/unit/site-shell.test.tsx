@@ -1,14 +1,40 @@
-import { StrictMode } from "react";
+import { StrictMode, type ComponentProps } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { vi } from "vitest";
 import RootLayout from "@/app/layout";
 import { MobileNavigation } from "@/src/components/layout/mobile-navigation";
 import { SiteFooter } from "@/src/components/layout/site-footer";
 import { SiteHeader } from "@/src/components/layout/site-header";
 
+vi.mock("next/link", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("next/link")>();
+  const { forwardRef } = await import("react");
+  const NextLink = actual.default;
+  const TrackedLink = forwardRef<
+    HTMLAnchorElement,
+    ComponentProps<typeof NextLink>
+  >(function TrackedLink(props, ref) {
+    return <NextLink {...props} data-next-link="" ref={ref} />;
+  });
+
+  return { ...actual, default: TrackedLink };
+});
+
+function expectEveryInternalRouteToUseNextLink(container: HTMLElement) {
+  const internalLinks = Array.from(container.querySelectorAll("a")).filter(
+    (link) => link.getAttribute("href")?.startsWith("/"),
+  );
+
+  expect(internalLinks.length).toBeGreaterThan(0);
+  for (const link of internalLinks) {
+    expect(link).toHaveAttribute("data-next-link");
+  }
+}
+
 it("exposes shopping, search, account and cart navigation", () => {
-  render(<SiteHeader />);
+  const { container } = render(<SiteHeader />);
 
   expect(screen.getByRole("link", { name: "VAULTED" })).toHaveAttribute(
     "href",
@@ -30,6 +56,7 @@ it("exposes shopping, search, account and cart navigation", () => {
     "href",
     "/cart/",
   );
+  expectEveryInternalRouteToUseNextLink(container);
 });
 
 it("opens the mobile navigation dialog", async () => {
@@ -45,21 +72,23 @@ it("opens the mobile navigation dialog", async () => {
   );
 });
 
-it("closes the mobile navigation with its close button", async () => {
+it("restores focus to Menu after an explicit close", async () => {
   const user = userEvent.setup();
   render(<MobileNavigation />);
+  const menuButton = screen.getByRole("button", { name: "Menu" });
 
-  await user.click(screen.getByRole("button", { name: "Menu" }));
+  await user.click(menuButton);
   await user.click(screen.getByRole("button", { name: "Close menu" }));
 
   expect(
     screen.queryByRole("dialog", { name: "Navigation" }),
   ).not.toBeInTheDocument();
+  expect(menuButton).toHaveFocus();
 });
 
-it("exposes mobile navigation routes with exact export hrefs", async () => {
+it("exposes mobile navigation routes as Next links with exact export hrefs", async () => {
   const user = userEvent.setup();
-  render(<MobileNavigation />);
+  const { container } = render(<MobileNavigation />);
 
   await user.click(screen.getByRole("button", { name: "Menu" }));
   const navigation = screen.getByRole("navigation", { name: "Mobile" });
@@ -79,18 +108,21 @@ it("exposes mobile navigation routes with exact export hrefs", async () => {
   expect(
     within(navigation).getByRole("link", { name: "Account" }),
   ).toHaveAttribute("href", "/account/");
+  expectEveryInternalRouteToUseNextLink(container);
 });
 
-it("closes the mobile navigation with Escape", async () => {
+it("restores focus to Menu after Escape", async () => {
   const user = userEvent.setup();
   render(<MobileNavigation />);
+  const menuButton = screen.getByRole("button", { name: "Menu" });
 
-  await user.click(screen.getByRole("button", { name: "Menu" }));
+  await user.click(menuButton);
   await user.keyboard("{Escape}");
 
   expect(
     screen.queryByRole("dialog", { name: "Navigation" }),
   ).not.toBeInTheDocument();
+  expect(menuButton).toHaveFocus();
 });
 
 it("locks body scrolling while open and restores the prior style", async () => {
@@ -111,15 +143,18 @@ it("locks body scrolling while open and restores the prior style", async () => {
   }
 });
 
-it("returns focus to the menu trigger after close", async () => {
+it("does not try to restore focus when the Menu trigger is disconnected", async () => {
   const user = userEvent.setup();
   render(<MobileNavigation />);
   const menuButton = screen.getByRole("button", { name: "Menu" });
+  const focus = vi.spyOn(menuButton, "focus");
 
   await user.click(menuButton);
-  await user.click(screen.getByRole("button", { name: "Close menu" }));
+  focus.mockClear();
+  menuButton.remove();
+  await user.keyboard("{Escape}");
 
-  expect(menuButton).toHaveFocus();
+  expect(focus).not.toHaveBeenCalled();
 });
 
 it("moves focus into the dialog and traps Tab in both directions", async () => {
@@ -139,20 +174,33 @@ it("moves focus into the dialog and traps Tab in both directions", async () => {
   expect(closeButton).toHaveFocus();
 });
 
-it("closes the dialog after a mobile navigation link is activated", async () => {
+it("closes after navigation without overriding destination focus", async () => {
   const user = userEvent.setup();
   render(<MobileNavigation />);
+  const destination = document.createElement("button");
+  destination.textContent = "Destination heading";
+  document.body.append(destination);
 
-  await user.click(screen.getByRole("button", { name: "Menu" }));
-  const shopLink = screen.getByRole("link", { name: "Shop" });
-  shopLink.addEventListener("click", (event) => event.preventDefault(), {
-    once: true,
-  });
-  await user.click(shopLink);
+  try {
+    await user.click(screen.getByRole("button", { name: "Menu" }));
+    const shopLink = screen.getByRole("link", { name: "Shop" });
+    shopLink.addEventListener(
+      "click",
+      (event) => {
+        event.preventDefault();
+        destination.focus();
+      },
+      { once: true },
+    );
+    await user.click(shopLink);
 
-  expect(
-    screen.queryByRole("dialog", { name: "Navigation" }),
-  ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("dialog", { name: "Navigation" }),
+    ).not.toBeInTheDocument();
+    expect(destination).toHaveFocus();
+  } finally {
+    destination.remove();
+  }
 });
 
 it("keeps mobile Search and Cart outside the navigation dialog", async () => {
@@ -201,7 +249,7 @@ it("restores body scrolling when Strict Mode unmounts an open dialog", async () 
 });
 
 it("exposes customer service and legal footer navigation", () => {
-  render(<SiteFooter />);
+  const { container } = render(<SiteFooter />);
   const customerService = screen.getByRole("navigation", {
     name: "Customer service",
   });
@@ -228,6 +276,7 @@ it("exposes customer service and legal footer navigation", () => {
   expect(
     within(legal).getByRole("link", { name: "Accessibility" }),
   ).toHaveAttribute("href", "/policies/accessibility/");
+  expectEveryInternalRouteToUseNextLink(container);
 });
 
 it("wires the header, skip target and footer into the static root shell", () => {

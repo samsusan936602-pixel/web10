@@ -16,7 +16,11 @@
 - Use one in-flight request per origin and a minimum 2,000 ms delay; honor a larger crawl delay when published.
 - Do not crawl checkout, cart, account, search-result, review, recommendation, or customer-photo routes.
 - Capture only factual product data: brand, title, SKU/MPN, price, currency, variants, dimensions, material, capacity, compatibility, availability, source URL, and verification time.
+- Require two-stage relevance: a product URL must pass a category-specific discovery allowlist, then the parsed product must pass a category/type/compatibility classifier before it can enter the research catalog.
+- The only accepted product types are: trading-card soft sleeves, rigid top loaders, single-card magnetic holders; graded-card slab boxes/cases/stands; card or toploader pocket binders; comic bags/boards/rigid holders/storage; and coin/stamp albums/pages/capsules/holders.
+- Reject generic storage, office, photo, poster, magazine, record, tablet, phone, apparel, playmat, dice, deck-box, game-accessory, and memorabilia products unless the complete factual specification unambiguously matches one of the accepted types above. Ambiguous relevance is a rejection, not a best guess.
 - Reject blind boxes, random packs, booster packs, cards, comics, coins, stamps, breaks, raffles, mystery products, and any product whose primary purpose is not protection, storage, or display.
+- Reject sealed-pack/booster-pack holders and licensed-art binders even though they are protective accessories, because they directly promote random-pack products or licensed collectible artwork outside VAULTED's protection-only positioning.
 - Unknown/TBD critical specifications block normalization; do not infer dimensions, materials, UV claims, compatibility, inventory, or price.
 - Record remote product-image URLs and dimensions for review, but do not download or publish them unless the source record contains approved commercial-media evidence.
 - Generated concept images and products may remain only as test fixtures; they are not eligible for the real production catalog.
@@ -266,12 +270,14 @@ git commit -m "feat: parse factual product pages"
 
 Cover all five canonical categories plus rejection of actual cards, comics, coins, stamps, booster/random/mystery products, breaks/raffles, licensed-art binders, missing SKU, unknown material, missing dimensions, missing capacity, non-USD prices, and duplicate brand+SKU/source URL. Verify source priority chooses primary manufacturer facts over a distributor duplicate without merging unsupported claims.
 
+Also cover false-positive titles from broad suppliers: tablet sleeves, record sleeves, photo pages, generic storage boxes, deck boxes, playmats, dice cases, apparel, poster toploaders, magazine bags, booster-pack holders, and generic binders without explicit card-pocket compatibility must all be rejected.
+
 Run: `npm test -- tests/unit/catalog-discovery-normalize.test.ts`
 Expected: FAIL because normalization does not exist.
 
 - [ ] **Step 2: Implement deterministic classification and rejection**
 
-Use explicit reviewed keyword maps. Match prohibited terms before category terms. A record becomes `publishable: true` only when factual fields are complete **and** its source has `mediaRights.status: "approved"`; otherwise retain it in the research export with a concrete rejection reason such as `media-rights-pending`.
+Use explicit reviewed allowlists and denylists. Match prohibited terms before category terms. Classification requires both an accepted product type and category-specific compatibility evidence; a generic keyword such as `card`, `holder`, `binder`, or `storage` is never sufficient by itself. Assign a category only when one deterministic rule matches; zero or multiple category matches produce `not-strongly-related`. A record becomes `publishable: true` only when factual fields are complete **and** its source has `mediaRights.status: "approved"`; otherwise retain it in the research export with a concrete rejection reason such as `media-rights-pending`.
 
 - [ ] **Step 3: Implement deduplication**
 

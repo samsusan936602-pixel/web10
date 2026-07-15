@@ -6,3 +6,8 @@ node_modules/
 out/
 next-env.d.ts
 tsconfig.tsbuildinfo
+
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/

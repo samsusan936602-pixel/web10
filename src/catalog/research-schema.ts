@@ -50,7 +50,7 @@ const httpsOriginSchema = httpsUrlSchema.superRefine((value, context) => {
   }
 });
 
-const deniedProductPathSegments = new Set([
+const deniedProductPathSegmentTokens = [
   "account",
   "accounts",
   "admin",
@@ -82,7 +82,72 @@ const deniedProductPathSegments = new Set([
   "wishlist",
   "wp-json",
   "_next",
-]);
+] as const;
+
+const deniedProductPathSegments = new Set<string>(
+  deniedProductPathSegmentTokens,
+);
+
+const deniedRouteActionSuffixes = [
+  "add",
+  "files",
+  "panel",
+  "settings",
+  "shop",
+  "success",
+] as const;
+
+const deniedRouteChallengeTokens = [
+  "cart",
+  "checkout",
+  "account",
+  "recommendations",
+  "reviews",
+  "customer-photos",
+  "admin",
+  "cdn",
+] as const;
+
+const deniedRouteChallengeSuffixes = [
+  "-action",
+  "_action",
+  "~action",
+  ".action",
+  ";action",
+  "2",
+  "v2",
+  ...deniedRouteActionSuffixes,
+] as const;
+
+const prohibitedCatalogCandidateStems = [
+  "phone",
+  "tablet",
+  "photo",
+  "record",
+  "poster",
+  "magazine",
+  "genericstorage",
+  "apparel",
+  "playmat",
+  "dice",
+  "deckbox",
+  "random",
+  "mystery",
+  "booster",
+  "sealedpack",
+  "packholder",
+  "licensed",
+  "pokemon",
+  "magic",
+  "yugioh",
+  "lorcana",
+  "actualcollectible",
+  "actualcard",
+  "actualcomic",
+  "actualcoin",
+  "actualstamp",
+  "withcoin",
+] as const;
 
 const deniedProductPathMatrix = [
   "/cart",
@@ -122,6 +187,17 @@ const deniedProductPathMatrix = [
   "/products/%2572ecommendations",
   "/products/holder?variant=1",
   "/products/holder#reviews",
+  "/cart-add",
+  "/checkout_success",
+  "/account~settings",
+  "/recommendations-v2",
+  "/reviews_v2",
+  "/customer-photos-v2",
+  "/admin-panel",
+  "/cdn-shop/files",
+  ...deniedRouteChallengeTokens.flatMap((token) =>
+    deniedRouteChallengeSuffixes.map((suffix) => `/${token}${suffix}`),
+  ),
 ];
 
 function hasUnescapedTerminalAnchor(pattern: string) {
@@ -183,6 +259,30 @@ function canonicalUrl(value: string) {
   });
 }
 
+function isDeniedRouteSegment(segment: string) {
+  const normalizedSegment = segment.toLowerCase();
+
+  return deniedProductPathSegments.has(normalizedSegment) ||
+    deniedProductPathSegmentTokens.some((token) => {
+      if (!normalizedSegment.startsWith(token)) return false;
+
+      const suffix = normalizedSegment.slice(token.length);
+      if (/^[-_.~;]/u.test(suffix) || /^v?\d+(?:$|[-_.~;])/u.test(suffix)) {
+        return true;
+      }
+
+      return deniedRouteActionSuffixes.some((action) => suffix === action);
+    });
+}
+
+export function isProhibitedCatalogCandidatePath(path: string) {
+  const normalizedPath = path.toLowerCase().replace(/[^a-z0-9]/gu, "");
+
+  return prohibitedCatalogCandidateStems.some((stem) =>
+    normalizedPath.includes(stem),
+  );
+}
+
 export function isDeniedProductPath(path: string) {
   if (
     !path.startsWith("/") ||
@@ -198,6 +298,8 @@ export function isDeniedProductPath(path: string) {
 
   if (/\s/u.test(path)) return true;
 
+  if (isProhibitedCatalogCandidatePath(path)) return true;
+
   const segments = path.split("/").slice(1);
   if (segments.at(-1) === "") segments.pop();
 
@@ -205,14 +307,11 @@ export function isDeniedProductPath(path: string) {
     segments.length === 0 ||
     segments.some(
       (segment) => {
-        const routeSegment = segment.split(".", 1)[0].toLowerCase();
-
         return (
           segment === "" ||
           segment === "." ||
           segment === ".." ||
-          deniedProductPathSegments.has(routeSegment) ||
-          /^(?:api|admin)(?:[-_.]?v?\d+)?$/iu.test(routeSegment)
+          isDeniedRouteSegment(segment)
         );
       },
     )

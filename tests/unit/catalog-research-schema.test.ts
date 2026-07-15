@@ -1,5 +1,6 @@
 import {
   isDeniedProductPath,
+  isProhibitedCatalogCandidatePath,
   rawDiscoveredProductSchema,
   researchProductSchema,
   sourceRegistrySchema,
@@ -112,6 +113,137 @@ const enabledSourceAdversarialPaths = enabledSourceAdversarialPathBuilders.flatM
   ({ sourceId, makePath }) =>
     prohibitedFirstStageTerms.map((term) => [sourceId, makePath(term)] as const),
 );
+
+const deniedRouteTokens = [
+  "cart",
+  "checkout",
+  "account",
+  "recommendations",
+  "reviews",
+  "customer-photos",
+  "admin",
+  "cdn",
+] as const;
+
+const deniedRouteSuffixes = [
+  "-action",
+  "_action",
+  "~action",
+  ".action",
+  ";action",
+  "2",
+  "v2",
+  "add",
+  "success",
+  "settings",
+  "panel",
+  "shop",
+  "files",
+] as const;
+
+const generatedDeniedRoutePaths = deniedRouteTokens.flatMap((token) =>
+  deniedRouteSuffixes.map((suffix) => `/${token}${suffix}`),
+);
+
+const reviewerDeniedRoutePaths = [
+  "/cart-add",
+  "/checkout_success",
+  "/account~settings",
+  "/recommendations-v2",
+  "/reviews_v2",
+  "/customer-photos-v2",
+  "/admin-panel",
+  "/cdn-shop/files",
+] as const;
+
+const reviewerProhibitedMutations = [
+  "phonecase",
+  "tabletcase",
+  "photoalbum",
+  "recordholder",
+  "posterframe",
+  "magazinecase",
+  "genericstorage",
+  "appareltee",
+  "playmatcase",
+  "dicecase",
+  "deckbox",
+  "randomized",
+  "mysterybox",
+  "boosterpack",
+  "sealedpack",
+  "packholder",
+  "licensedart",
+  "poke-mon",
+  "mag-ic",
+  "yu-gi-ohcards",
+  "lorcanaset",
+  "actualcards",
+  "with-coins",
+] as const;
+
+const enabledSourceReviewerMutationPathBuilders = [
+  {
+    sourceId: "bcw",
+    makePath: (mutation: string) => `/thick-card-sleeves-${mutation}`,
+    makeLeadingPath: (mutation: string) => `/${mutation}-thick-card-sleeves`,
+  },
+  {
+    sourceId: "ultra-pro",
+    makePath: (mutation: string) =>
+      `/products/soft-trading-card-sleeves-${mutation}`,
+    makeLeadingPath: (mutation: string) =>
+      `/products/${mutation}-soft-trading-card-sleeves`,
+  },
+  {
+    sourceId: "lighthouse",
+    makePath: (mutation: string) => `/coin-albums-${mutation}.html`,
+    makeLeadingPath: (mutation: string) =>
+      `/${mutation}-coin-albums-standard.html`,
+  },
+  {
+    sourceId: "vault-x",
+    makePath: (mutation: string) => `/products/4-pocket-binder-${mutation}`,
+    makeLeadingPath: (mutation: string) =>
+      `/products/${mutation}-4-pocket-binder`,
+  },
+  {
+    sourceId: "gamegenic",
+    makePath: (mutation: string) =>
+      `/product/zip-up-ring-binder-${mutation}/`,
+    makeLeadingPath: (mutation: string) =>
+      `/product/${mutation}-zip-up-ring-binder-slim/`,
+  },
+  {
+    sourceId: "cardboard-gold",
+    makePath: (mutation: string) =>
+      `/toploader-3x4-for-standard-size-cards-${mutation}.html`,
+    makeLeadingPath: (mutation: string) =>
+      `/${mutation}-toploader-3x4-for-standard-size-cards-standard.html`,
+  },
+] as const;
+
+function catalogMutationVariants(mutation: string) {
+  const delimiterIndex = Math.max(1, Math.floor(mutation.length / 2));
+  const delimiterMutation = `${mutation.slice(0, delimiterIndex)}_${mutation.slice(delimiterIndex)}`;
+
+  return [mutation, mutation.toUpperCase(), delimiterMutation] as const;
+}
+
+const enabledSourceReviewerMutationPaths =
+  enabledSourceReviewerMutationPathBuilders.flatMap(
+    ({ sourceId, makePath, makeLeadingPath }) =>
+      reviewerProhibitedMutations.flatMap((mutation) =>
+        catalogMutationVariants(mutation).flatMap((variant) => [
+          [sourceId, makePath(variant)] as const,
+          [sourceId, makeLeadingPath(variant)] as const,
+        ]),
+      ),
+  );
+
+function exactPathPattern(path: string) {
+  return `^${path.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}$`;
+}
 
 function sourcePatternMatches(sourceId: string, path: string) {
   const source = sourceRegistrySchema
@@ -267,6 +399,17 @@ describe("sourceRegistrySchema", () => {
     ).toBe(false);
   });
 
+  it.each([...reviewerDeniedRoutePaths, ...generatedDeniedRoutePaths])(
+    "rejects a pattern authorizing structural route mutation %s",
+    (path) => {
+      expect(
+        sourceRegistrySchema.safeParse([
+          makeSource({ productPathPatterns: [exactPathPattern(path)] }),
+        ]).success,
+      ).toBe(false);
+    },
+  );
+
   it.each([
     "products/holder",
     "^/cart/",
@@ -418,6 +561,13 @@ describe("sourceRegistrySchema", () => {
     expect(isDeniedProductPath(path)).toBe(true);
   });
 
+  it.each([...reviewerDeniedRoutePaths, ...generatedDeniedRoutePaths])(
+    "centrally denies structural route mutation %s",
+    (path) => {
+      expect(isDeniedProductPath(path)).toBe(true);
+    },
+  );
+
   it.each([
     "/products/35pt-magnetic-holder",
     "/en/products/35pt-magnetic-holder",
@@ -425,6 +575,26 @@ describe("sourceRegistrySchema", () => {
     "/coin-capsules-for-one-euro-coin-set.html",
   ])("does not deny structurally safe product path %s", (path) => {
     expect(isDeniedProductPath(path)).toBe(false);
+  });
+
+  it.each(
+    reviewerProhibitedMutations.flatMap((mutation) => [
+      `/card-holder-${mutation}`,
+      `/${mutation}-card-holder`,
+      `/CARD-HOLDER-${mutation.toUpperCase()}`,
+      `/card_holder_${mutation.replaceAll("-", "_")}`,
+    ]),
+  )("centrally rejects prohibited candidate mutation %s", (path) => {
+    expect(isProhibitedCatalogCandidatePath(path)).toBe(true);
+    expect(isDeniedProductPath(path)).toBe(true);
+  });
+
+  it.each([
+    "/magnetic-card-holder-35-pt",
+    "/coin-capsules-for-one-euro-coin-set.html",
+    "/product/zip-up-ring-binder-slim/",
+  ])("keeps relevant candidate path %s", (path) => {
+    expect(isProhibitedCatalogCandidatePath(path)).toBe(false);
   });
 
   it.each([
@@ -441,6 +611,14 @@ describe("sourceRegistrySchema", () => {
   it.each(enabledSourceAdversarialPaths)(
     "%s rejects prohibited first-stage path %s",
     (sourceId, path) => {
+      expect(sourcePatternMatches(sourceId, path)).toBe(false);
+    },
+  );
+
+  it.each(enabledSourceReviewerMutationPaths)(
+    "%s directly rejects reviewer mutation path %s",
+    (sourceId, path) => {
+      expect(isProhibitedCatalogCandidatePath(path)).toBe(true);
       expect(sourcePatternMatches(sourceId, path)).toBe(false);
     },
   );

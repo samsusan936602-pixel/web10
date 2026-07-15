@@ -120,7 +120,10 @@ export function isAllowedByRobots(policy: RobotsPolicy, url: URL) {
     .filter((rule) => robotsRuleMatches(rule, url))
     .map((rule) => ({
       ...rule,
-      specificity: rule.path.replaceAll("*", "").replace(/\$$/u, "").length,
+      // `*` is part of the rule path and therefore contributes one octet.
+      // A terminal `$` only anchors the match and contributes no path octet.
+      specificity: new TextEncoder().encode(rule.path.replace(/\$$/u, ""))
+        .length,
     }));
 
   if (matchingRules.length === 0) return true;

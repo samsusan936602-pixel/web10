@@ -16,7 +16,11 @@ type SitemapDocument = {
   urlset?: { url?: SitemapNode | SitemapNode[] };
 };
 
-const parser = new XMLParser({ trimValues: true, processEntities: true });
+const parser = new XMLParser({
+  trimValues: true,
+  processEntities: true,
+  removeNSPrefix: true,
+});
 
 function asNodes(value: SitemapNode | SitemapNode[] | undefined) {
   if (value === undefined) return [];

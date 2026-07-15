@@ -89,6 +89,33 @@ describe("robots policy", () => {
     expect(isAllowedByRobots(policy, new URL(`${origin}/same`))).toBe(true);
   });
 
+  it("counts a wildcard as a rule-path octet for longest-match precedence", () => {
+    const policy = parseRobots(
+      ["User-agent: *", "Allow: /page", "Disallow: /*.htm"].join("\n"),
+      "VAULTED-CatalogResearch/1.0",
+    );
+
+    expect(isAllowedByRobots(policy, new URL(`${origin}/page.htm`))).toBe(
+      false,
+    );
+  });
+
+  it.each([
+    ["Allow: /page", "Disallow: /page$", "/page"],
+    ["Allow: /page$", "Disallow: /page", "/page"],
+    ["Allow: /*.htm$", "Disallow: /*.htm", "/page.htm"],
+  ])(
+    "does not count a terminal anchor and lets Allow win a true octet tie",
+    (allow, disallow, path) => {
+      const policy = parseRobots(
+        ["User-agent: *", allow, disallow].join("\n"),
+        "VAULTED-CatalogResearch/1.0",
+      );
+
+      expect(isAllowedByRobots(policy, new URL(path, origin))).toBe(true);
+    },
+  );
+
   it("treats an empty Disallow as allow and includes queries only for query rules", () => {
     const policy = parseRobots(
       [
@@ -298,6 +325,88 @@ describe("sitemap product discovery", () => {
       .map((location) => `<url><loc>${location}</loc></url>`)
       .join("")}</urlset>`;
   }
+
+  function prefixedSitemapIndex(...locations: string[]) {
+    return `<sm:sitemapindex xmlns:sm="http://www.sitemaps.org/schemas/sitemap/0.9">${locations
+      .map(
+        (location) => `<sm:sitemap><sm:loc>${location}</sm:loc></sm:sitemap>`,
+      )
+      .join("")}</sm:sitemapindex>`;
+  }
+
+  function prefixedUrlSet(...locations: string[]) {
+    return `<sm:urlset xmlns:sm="http://www.sitemaps.org/schemas/sitemap/0.9">${locations
+      .map((location) => `<sm:url><sm:loc>${location}</sm:loc></sm:url>`)
+      .join("")}</sm:urlset>`;
+  }
+
+  function defaultNamespaceUrlSet(...locations: string[]) {
+    return `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${locations
+      .map((location) => `<url><loc>${location}</loc></url>`)
+      .join("")}</urlset>`;
+  }
+
+  function defaultNamespaceSitemapIndex(...locations: string[]) {
+    return `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${locations
+      .map((location) => `<sitemap><loc>${location}</loc></sitemap>`)
+      .join("")}</sitemapindex>`;
+  }
+
+  it("reads namespace-prefixed URL sets", async () => {
+    const root = `${origin}/sitemap.xml`;
+    const { fetcher } = fixtureFetcher({
+      [root]: prefixedUrlSet(
+        `${origin}/products/toploader-zeta`,
+        `${origin}/products/card-sleeves`,
+      ),
+    });
+
+    await expect(
+      discoverProductUrls(makeSource(), allowAllRobots, fetcher),
+    ).resolves.toEqual([
+      `${origin}/products/card-sleeves`,
+      `${origin}/products/toploader-zeta`,
+    ]);
+  });
+
+  it("recurses namespace-prefixed sitemap indexes", async () => {
+    const root = `${origin}/sitemap.xml`;
+    const child = `${origin}/prefixed-products.xml`;
+    const { fetcher, requested } = fixtureFetcher({
+      [root]: prefixedSitemapIndex(child),
+      [child]: prefixedUrlSet(`${origin}/products/card-sleeves`),
+    });
+
+    await expect(
+      discoverProductUrls(makeSource(), allowAllRobots, fetcher),
+    ).resolves.toEqual([`${origin}/products/card-sleeves`]);
+    expect(requested).toEqual([root, child]);
+  });
+
+  it("keeps default-namespace URL sets working", async () => {
+    const root = `${origin}/sitemap.xml`;
+    const { fetcher } = fixtureFetcher({
+      [root]: defaultNamespaceUrlSet(`${origin}/products/card-sleeves`),
+    });
+
+    await expect(
+      discoverProductUrls(makeSource(), allowAllRobots, fetcher),
+    ).resolves.toEqual([`${origin}/products/card-sleeves`]);
+  });
+
+  it("keeps default-namespace sitemap indexes working", async () => {
+    const root = `${origin}/sitemap.xml`;
+    const child = `${origin}/default-products.xml`;
+    const { fetcher, requested } = fixtureFetcher({
+      [root]: defaultNamespaceSitemapIndex(child),
+      [child]: defaultNamespaceUrlSet(`${origin}/products/card-sleeves`),
+    });
+
+    await expect(
+      discoverProductUrls(makeSource(), allowAllRobots, fetcher),
+    ).resolves.toEqual([`${origin}/products/card-sleeves`]);
+    expect(requested).toEqual([root, child]);
+  });
 
   it("recurses same-origin indexes, detects cycles, and returns sorted unique products", async () => {
     const root = `${origin}/sitemap.xml`;

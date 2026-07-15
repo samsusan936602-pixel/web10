@@ -20,10 +20,17 @@ export const prohibitedProductTerms: readonly string[] = [
   "boosters",
   "break",
   "breaks",
+  "card pack",
+  "card packs",
   "deck box",
   "deck boxes",
   "deckbox",
   "dice",
+  "digimon",
+  "disney",
+  "dragon ball",
+  "flesh and blood",
+  "funko",
   "hoodie",
   "hoodies",
   "licensed",
@@ -31,8 +38,12 @@ export const prohibitedProductTerms: readonly string[] = [
   "magazine",
   "magazines",
   "magic the gathering",
+  "marvel",
   "mtg",
   "mystery",
+  "one piece",
+  "pack holder",
+  "pack holders",
   "phone",
   "phones",
   "photo",
@@ -51,8 +62,10 @@ export const prohibitedProductTerms: readonly string[] = [
   "sealed packs",
   "shirt",
   "shirts",
+  "star wars",
   "tablet",
   "tablets",
+  "weiss schwarz",
   "yu gi oh",
   "yugioh",
 ];
@@ -184,6 +197,8 @@ export const categoryRules: readonly CategoryRule[] = [
 export function semanticTokens(value: string): string[] {
   return (
     value
+      .normalize("NFD")
+      .replace(/\p{M}+/gu, "")
       .replace(/([A-Z]+)([A-Z][a-z])/gu, "$1 $2")
       .replace(/([a-z0-9])([A-Z])/gu, "$1 $2")
       .toLowerCase()
@@ -220,6 +235,23 @@ export function findProhibitedProductTerm(
     const tokens = semanticTokens(text);
     for (const term of prohibitedProductTerms) {
       if (includesTerm(tokens, term)) return term;
+    }
+  }
+  return null;
+}
+
+export const prohibitedCompatibilityTokens: readonly string[] = [
+  "pack",
+  "packs",
+];
+
+export function findProhibitedCompatibilityTerm(
+  texts: readonly string[],
+): string | null {
+  for (const text of texts) {
+    const tokens = new Set(semanticTokens(text));
+    for (const term of prohibitedCompatibilityTokens) {
+      if (tokens.has(term)) return term;
     }
   }
   return null;

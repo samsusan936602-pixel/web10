@@ -10,6 +10,7 @@ import {
 
 import {
   classifyResearchCategory,
+  findProhibitedCompatibilityTerm,
   findProhibitedProductTerm,
 } from "./category-map";
 
@@ -123,6 +124,12 @@ export function normalizeResearchProduct(
     product.specs.Compatibility,
     product.specs["Card type"],
   ].filter((value): value is string => Boolean(value));
+  const prohibitedCompatibility = findProhibitedCompatibilityTerm(evidence);
+  if (prohibitedCompatibility) {
+    return rejection(rawRecord, [
+      `prohibited-compatibility-${prohibitedCompatibility}`,
+    ]);
+  }
   const classification = classifyResearchCategory({
     title: product.title,
     evidence,

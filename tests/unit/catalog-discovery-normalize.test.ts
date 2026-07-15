@@ -157,6 +157,17 @@ describe("findProhibitedProductTerm", () => {
     ["Team Hoodie"],
     ["Poster Toploader"],
     ["Magazine Bags"],
+    ["Pok\u00e9mon Card Sleeves"],
+    ["One Piece Card Binder"],
+    ["Digimon Card Sleeves"],
+    ["Dragon Ball Toploader"],
+    ["Disney Card Binder"],
+    ["Marvel Comic Bags"],
+    ["Star Wars Card Sleeves"],
+    ["Flesh and Blood Sleeves"],
+    ["Weiss Schwarz Sleeves"],
+    ["Funko Pop Protector"],
+    ["Card Packs Display Case"],
   ])("flags %s as prohibited", (title) => {
     expect(findProhibitedProductTerm([title])).not.toBeNull();
   });
@@ -309,6 +320,33 @@ describe("normalizeResearchProduct", () => {
         `${title}: ${reasons.join(", ")}`,
       ).toBe(true);
     }
+  });
+
+  it("rejects accent-obfuscated franchise titles with a concrete reason", () => {
+    expect(
+      rejectionReasons(makeRaw({ title: "Pok\u00e9mon Card Sleeves" })),
+    ).toContain("prohibited-term-pokemon");
+  });
+
+  it("rejects pack-holder products via compatibility evidence", () => {
+    const reasons = rejectionReasons(
+      makeRaw({
+        title: "Magnetic Holder",
+        specs: {
+          ...makeRaw().specs,
+          Compatibility: "Fits packs of trading cards",
+        },
+      }),
+    );
+    expect(
+      reasons.some((reason) => reason.startsWith("prohibited-compatibility-")),
+      reasons.join(", "),
+    ).toBe(true);
+    expect(
+      rejectionReasons(
+        makeRaw({ title: "Magnetic Holder for Trading Card Packs" }),
+      ).some((reason) => reason.startsWith("prohibited-term-")),
+    ).toBe(true);
   });
 
   it("rejects prohibited terms hidden in specs and variants", () => {

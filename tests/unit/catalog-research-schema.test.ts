@@ -111,10 +111,12 @@ const prohibitedFirstStageTerms = [
   "actual-stamp",
 ] as const;
 
-const enabledSourceAdversarialPaths = enabledSourceAdversarialPathBuilders.flatMap(
-  ({ sourceId, makePath }) =>
-    prohibitedFirstStageTerms.map((term) => [sourceId, makePath(term)] as const),
-);
+const enabledSourceAdversarialPaths =
+  enabledSourceAdversarialPathBuilders.flatMap(({ sourceId, makePath }) =>
+    prohibitedFirstStageTerms.map(
+      (term) => [sourceId, makePath(term)] as const,
+    ),
+  );
 
 const deniedRouteTokens = [
   "cart",
@@ -340,8 +342,7 @@ const enabledSourceReviewerMutationPathBuilders = [
   },
   {
     sourceId: "gamegenic",
-    makePath: (mutation: string) =>
-      `/product/zip-up-ring-binder-${mutation}/`,
+    makePath: (mutation: string) => `/product/zip-up-ring-binder-${mutation}/`,
     makeLeadingPath: (mutation: string) =>
       `/product/${mutation}-zip-up-ring-binder-slim/`,
   },
@@ -453,9 +454,9 @@ describe("sourceRegistrySchema", () => {
     "https://example.com/?page=1",
     "https://user:secret@example.com",
   ])("rejects a non-canonical HTTPS origin %s", (origin) => {
-    expect(sourceRegistrySchema.safeParse([makeSource({ origin })]).success).toBe(
-      false,
-    );
+    expect(
+      sourceRegistrySchema.safeParse([makeSource({ origin })]).success,
+    ).toBe(false);
   });
 
   it.each(["BCW", "bcw_supplies", "-bcw", "bcw-", "bcw--supplies", ""])(
@@ -539,13 +540,15 @@ describe("sourceRegistrySchema", () => {
       "https://www.bcwsupplies.com/maps/%2Froot.xml",
       "https://www.bcwsupplies.com/maps/%2froot.xml",
     ],
-  ])("rejects duplicate sitemap URLs after %s normalization", (_label, a, b) => {
-    expect(
-      sourceRegistrySchema.safeParse([
-        makeSource({ sitemapUrls: [a, b] }),
-      ]).success,
-    ).toBe(false);
-  });
+  ])(
+    "rejects duplicate sitemap URLs after %s normalization",
+    (_label, a, b) => {
+      expect(
+        sourceRegistrySchema.safeParse([makeSource({ sitemapUrls: [a, b] })])
+          .success,
+      ).toBe(false);
+    },
+  );
 
   it.each([
     "^/products/",
@@ -704,7 +707,9 @@ describe("sourceRegistrySchema", () => {
         const productPattern = new RegExp(pattern);
 
         for (const path of prohibitedPaths) {
-          expect(productPattern.test(path), `${source.id}: ${path}`).toBe(false);
+          expect(productPattern.test(path), `${source.id}: ${path}`).toBe(
+            false,
+          );
         }
       }
     }
@@ -799,6 +804,21 @@ describe("sourceRegistrySchema", () => {
   });
 
   it.each([
+    "/products/one-piece-card-binder",
+    "/products/digimon-sleeves",
+    "/products/dragon-ball-toploader",
+    "/products/disney-card-binder",
+    "/products/marvel-comic-bags",
+    "/products/star-wars-sleeves",
+    "/products/flesh-and-blood-sleeves",
+    "/products/weiss-schwarz-sleeves",
+    "/products/funko-protector",
+  ])("centrally rejects licensed franchise path %s", (path) => {
+    expect(isProhibitedCatalogCandidatePath(path)).toBe(true);
+    expect(isDeniedProductPath(path)).toBe(true);
+  });
+
+  it.each([
     "/magnetic-card-holder-35-pt",
     "/coin-capsules-for-one-euro-coin-set.html",
     "/product/zip-up-ring-binder-slim/",
@@ -818,26 +838,32 @@ describe("sourceRegistrySchema", () => {
     expect(isDeniedProductPath(path)).toBe(true);
   });
 
-  it.each(fifthReviewerAccompanimentMutations.flatMap((mutation) => [
-    `/card-holder-${mutation}`,
-    `/${mutation}-card-holder`,
-  ]))("centrally rejects actual collectible accompaniment %s", (path) => {
+  it.each(
+    fifthReviewerAccompanimentMutations.flatMap((mutation) => [
+      `/card-holder-${mutation}`,
+      `/${mutation}-card-holder`,
+    ]),
+  )("centrally rejects actual collectible accompaniment %s", (path) => {
     expect(isProhibitedCatalogCandidatePath(path)).toBe(true);
     expect(isDeniedProductPath(path)).toBe(true);
   });
 
-  it.each(sixthReviewerAccompanimentMutations.flatMap((mutation) => [
-    `/card-holder-${mutation}`,
-    `/${mutation}-card-holder`,
-  ]))("centrally rejects stopword accompaniment %s", (path) => {
+  it.each(
+    sixthReviewerAccompanimentMutations.flatMap((mutation) => [
+      `/card-holder-${mutation}`,
+      `/${mutation}-card-holder`,
+    ]),
+  )("centrally rejects stopword accompaniment %s", (path) => {
     expect(isProhibitedCatalogCandidatePath(path)).toBe(true);
     expect(isDeniedProductPath(path)).toBe(true);
   });
 
-  it.each(seventhReviewerQuantityAccompanimentMutations.flatMap((mutation) => [
-    `/card-holder-${mutation}`,
-    `/${mutation}-card-holder`,
-  ]))("centrally rejects quantity accompaniment %s", (path) => {
+  it.each(
+    seventhReviewerQuantityAccompanimentMutations.flatMap((mutation) => [
+      `/card-holder-${mutation}`,
+      `/${mutation}-card-holder`,
+    ]),
+  )("centrally rejects quantity accompaniment %s", (path) => {
     expect(isProhibitedCatalogCandidatePath(path)).toBe(true);
     expect(isDeniedProductPath(path)).toBe(true);
   });
@@ -943,7 +969,9 @@ describe("sourceRegistrySchema", () => {
 
     expect(bcw).toBeDefined();
     expect(
-      bcw?.productPathPatterns.some((pattern) => new RegExp(pattern).test(path)),
+      bcw?.productPathPatterns.some((pattern) =>
+        new RegExp(pattern).test(path),
+      ),
     ).toBe(true);
   });
 
@@ -965,7 +993,9 @@ describe("sourceRegistrySchema", () => {
 
     expect(bcw).toBeDefined();
     expect(
-      bcw?.productPathPatterns.some((pattern) => new RegExp(pattern).test(path)),
+      bcw?.productPathPatterns.some((pattern) =>
+        new RegExp(pattern).test(path),
+      ),
     ).toBe(false);
   });
 });
@@ -1033,6 +1063,8 @@ describe("researchProductSchema", () => {
       [field]: value,
     };
 
-    expect(researchProductSchema.safeParse(researchProduct).success).toBe(false);
+    expect(researchProductSchema.safeParse(researchProduct).success).toBe(
+      false,
+    );
   });
 });

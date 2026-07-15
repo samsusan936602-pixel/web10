@@ -45,7 +45,8 @@ const httpsOriginSchema = httpsUrlSchema.superRefine((value, context) => {
   if (value !== url.origin) {
     context.addIssue({
       code: "custom",
-      message: "Origin must not contain a path, query, fragment, or trailing slash",
+      message:
+        "Origin must not contain a path, query, fragment, or trailing slash",
     });
   }
 });
@@ -140,6 +141,15 @@ const prohibitedCatalogCandidateCollapsedSequences = [
   "pokemon",
   "magic",
   "yugioh",
+  "onepiece",
+  "digimon",
+  "dragonball",
+  "disney",
+  "marvel",
+  "starwars",
+  "fleshandblood",
+  "weissschwarz",
+  "funko",
   "actualcollectible",
   "actualcard",
   "actualcomic",
@@ -339,7 +349,8 @@ export function isProhibitedCatalogCandidatePath(path: string) {
       const adjacentTokens = `${token}${pathTokens[index + 1] ?? ""}`;
 
       return prohibitedCatalogCandidateTokenPrefixes.some(
-        (prefix) => token.startsWith(prefix) || adjacentTokens.startsWith(prefix),
+        (prefix) =>
+          token.startsWith(prefix) || adjacentTokens.startsWith(prefix),
       );
     }) ||
     prohibitedCatalogCandidateCollapsedSequences.some((sequence) =>
@@ -386,9 +397,7 @@ export function isProhibitedCatalogCandidatePath(path: string) {
 function patternSourceMentionsDeniedRoute(value: string) {
   if (value.includes("%")) return true;
 
-  const normalizedSource = value
-    .toLowerCase()
-    .replace(/\\([/\-_.~;])/gu, "$1");
+  const normalizedSource = value.toLowerCase().replace(/\\([/\-_.~;])/gu, "$1");
 
   return deniedProductPathSegmentTokens.some((token) =>
     normalizedSource.includes(`/${token}`),
@@ -417,16 +426,14 @@ export function isDeniedProductPath(path: string) {
 
   if (
     segments.length === 0 ||
-    segments.some(
-      (segment) => {
-        return (
-          segment === "" ||
-          segment === "." ||
-          segment === ".." ||
-          isDeniedRouteSegment(segment)
-        );
-      },
-    )
+    segments.some((segment) => {
+      return (
+        segment === "" ||
+        segment === "." ||
+        segment === ".." ||
+        isDeniedRouteSegment(segment)
+      );
+    })
   ) {
     return true;
   }
@@ -594,12 +601,7 @@ export const rawDiscoveredProductSchema = z
     title: knownValueSchema,
     sku: knownValueSchema,
     price: priceSchema.nullable(),
-    availability: z.enum([
-      "in-stock",
-      "low-stock",
-      "out-of-stock",
-      "unknown",
-    ]),
+    availability: z.enum(["in-stock", "low-stock", "out-of-stock", "unknown"]),
     description: z.string().trim(),
     specs: knownRecordSchema,
     variants: z.array(

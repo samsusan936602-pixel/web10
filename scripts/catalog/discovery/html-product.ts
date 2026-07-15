@@ -6,6 +6,7 @@ import { rawDiscoveredProductSchema } from "@/src/catalog/research-schema";
 import {
   addReviewedFactualProperty,
   extractProductJsonLd,
+  hasProhibitedContainerSemantics,
   removeProhibitedDomSubtrees,
 } from "./json-ld";
 
@@ -43,7 +44,13 @@ function textOf(element: Cheerio<AnyNode>) {
 }
 
 function isExcluded($: CheerioAPI, element: AnyNode) {
-  return $(element).closest(excludedContainers).length > 0;
+  if ($(element).closest(excludedContainers).length > 0) return true;
+  let current: AnyNode | null = element;
+  while (current) {
+    if (hasProhibitedContainerSemantics(current)) return true;
+    current = current.parent;
+  }
+  return false;
 }
 
 function mergeFact(
@@ -147,6 +154,10 @@ export function parseProductPage(context: ParseProductPageContext) {
   }
   const product = products[0];
   if (!product) throw new Error("No verified Product with SKU or MPN found");
+  const canonical = JSON.stringify(product);
+  if (products.some((candidate) => JSON.stringify(candidate) !== canonical)) {
+    throw new Error("Conflicting Product facts for the same identity");
+  }
 
   const htmlSku = reviewedSku($);
   if (

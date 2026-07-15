@@ -46,21 +46,38 @@ const prohibitedFactLabelTokens = new Set([
   "testimonials",
 ]);
 const prohibitedContainerTokens = new Set([
+  "crosssell",
+  "crosssells",
   "faq",
   "faqs",
   "photo",
   "photos",
   "rating",
   "ratings",
+  "rec",
   "recommendation",
   "recommendations",
+  "recommended",
+  "recs",
   "review",
   "reviews",
   "testimonial",
   "testimonials",
   "ugc",
+  "upsell",
+  "upsells",
   "usercontent",
 ]);
+const prohibitedContainerTokenPrefixes = [
+  "crosssell",
+  "faq",
+  "rating",
+  "recommendation",
+  "review",
+  "testimonial",
+  "ugc",
+  "upsell",
+];
 const factualLabelAliases = new Map<string, string>([
   ["dimension", "Dimensions"],
   ["dimensions", "Dimensions"],
@@ -141,7 +158,7 @@ function normalizedSemanticText(value: string) {
   return semanticTokens(value).join(" ");
 }
 
-function hasProhibitedContainerSemantics(element: AnyNode) {
+export function hasProhibitedContainerSemantics(element: AnyNode) {
   if (!("attribs" in element) || !element.attribs) return false;
   const semanticValues: string[] = [];
   for (const [name, value] of Object.entries(element.attribs)) {
@@ -152,8 +169,16 @@ function hasProhibitedContainerSemantics(element: AnyNode) {
   const tokens = semanticTokens(semanticValues.join(" "));
   const tokenSet = new Set(tokens);
   return (
-    tokens.some((token) => prohibitedContainerTokens.has(token)) ||
-    (tokenSet.has("related") &&
+    tokens.some(
+      (token) =>
+        prohibitedContainerTokens.has(token) ||
+        prohibitedContainerTokenPrefixes.some((prefix) =>
+          token.startsWith(prefix),
+        ),
+    ) ||
+    (tokenSet.has("cross") &&
+      (tokenSet.has("sell") || tokenSet.has("sells"))) ||
+    ((tokenSet.has("related") || tokenSet.has("similar")) &&
       (tokenSet.has("product") || tokenSet.has("products"))) ||
     (tokenSet.has("customer") &&
       (tokenSet.has("photo") ||

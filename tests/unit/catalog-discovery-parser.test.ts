@@ -421,6 +421,91 @@ describe("parseProductPage", () => {
     ).toThrow(/no verified Product/i);
   });
 
+  it("removes abbreviated and concatenated prohibited containers before parsing", () => {
+    const recommendedProduct = JSON.stringify({
+      "@type": "Product",
+      name: "Recommended Product",
+      sku: "OWN-REC-2",
+      brand: "Fixture Works",
+      additionalProperty: { name: "Material", value: "Recommendation" },
+    });
+    const canonicalProduct = JSON.stringify({
+      "@type": "Product",
+      name: "Canonical Product",
+      sku: "OWN-CANON-2",
+      brand: "Fixture Works",
+      additionalProperty: { name: "Material", value: "Acid-free board" },
+    });
+    const html = `
+      <section class="recs"><script type="application/ld+json">${recommendedProduct}</script></section>
+      <aside class="rec-products"><script type="application/ld+json">${recommendedProduct}</script></aside>
+      <section id="faqsection"><script type="application/ld+json">${recommendedProduct}</script></section>
+      <section data-upsell><div data-product-specifications><table><tr><th>Count</th><td>500</td></tr></table></div></section>
+      <section class="cross-sell"><div data-product-specs><table><tr><th>Capacity</th><td>9 pockets</td></tr></table></div></section>
+      <section class="similar-products"><div class="product-specifications"><table><tr><th>Size</th><td>Oversized</td></tr></table></div></section>
+      <div class="reviewbox"><span itemprop="sku">IGNORED-REVIEW-SKU</span></div>
+      <script type="application/ld+json">${canonicalProduct}</script>
+      <div data-product-specifications><table><tr><th>Material</th><td>Acid-free board</td></tr></table></div>`;
+
+    const result = parseProductPage({ ...context, html });
+    expect(result.sku).toBe("OWN-CANON-2");
+    expect(result.specs).toEqual({ Material: "Acid-free board" });
+
+    for (const container of [
+      '<section class="recs">',
+      '<aside class="rec-products">',
+      "<section data-upsell>",
+      '<section class="cross-sell">',
+      '<div class="reviewbox">',
+      '<section id="faqsection">',
+    ]) {
+      expect(() =>
+        parseProductPage({
+          ...context,
+          html: `${container}<script type="application/ld+json">${recommendedProduct}</script></section>`,
+        }),
+      ).toThrow(/no verified Product/i);
+    }
+  });
+
+  it("fails closed when the same Product identity reports conflicting facts", () => {
+    const identityProduct = (overrides: Record<string, unknown>) =>
+      `<script type="application/ld+json">${JSON.stringify({
+        "@type": "Product",
+        name: "Same Identity",
+        sku: "OWN-SAME-2",
+        brand: "Fixture Works",
+        additionalProperty: { name: "Material", value: "Board" },
+        offers: { price: "10.00", priceCurrency: "USD" },
+        ...overrides,
+      })}</script>`;
+
+    expect(() =>
+      parseProductPage({
+        ...context,
+        html:
+          identityProduct({}) +
+          identityProduct({ offers: { price: "12.00", priceCurrency: "USD" } }),
+      }),
+    ).toThrow(/conflicting product facts/i);
+    expect(() =>
+      parseProductPage({
+        ...context,
+        html:
+          identityProduct({}) +
+          identityProduct({
+            additionalProperty: { name: "Material", value: "Plastic" },
+          }),
+      }),
+    ).toThrow(/conflicting product facts/i);
+    expect(
+      parseProductPage({
+        ...context,
+        html: identityProduct({}) + identityProduct({}),
+      }).price,
+    ).toEqual({ amount: 1000, currency: "USD" });
+  });
+
   it("fails closed for multiple distinct non-excluded Product identities", () => {
     const product = (sku: string, title: string) =>
       `<script type="application/ld+json">${JSON.stringify({

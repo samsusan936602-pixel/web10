@@ -1,4 +1,5 @@
 import {
+  isDeniedProductPath,
   rawDiscoveredProductSchema,
   researchProductSchema,
   sourceRegistrySchema,
@@ -13,7 +14,7 @@ function makeSource(overrides: Record<string, unknown> = {}) {
     trustTier: "primary",
     robotsUrl: "https://www.bcwsupplies.com/robots.txt",
     sitemapUrls: ["https://www.bcwsupplies.com/sitemap.xml"],
-    productPathPatterns: ["^/products/(?:card-sleeves|toploaders)/"],
+    productPathPatterns: ["^/products/(?:card-sleeves|toploaders)/$"],
     crawlDelayMs: 2_000,
     mediaRights: { status: "pending" },
     enabled: false,
@@ -129,6 +130,48 @@ describe("sourceRegistrySchema", () => {
     ).toBe(false);
   });
 
+  it("rejects canonically equivalent duplicate sitemap URLs", () => {
+    expect(
+      sourceRegistrySchema.safeParse([
+        makeSource({
+          sitemapUrls: [
+            "https://www.bcwsupplies.com/sitemap.xml",
+            "https://WWW.BCWSUPPLIES.COM:443/catalog/../sitemap.xml",
+          ],
+        }),
+      ]).success,
+    ).toBe(false);
+  });
+
+  it.each([
+    "^/products/",
+    "^/products/.*",
+    "^/products/.*\\$",
+    "^/products/holder$|/unanchored$",
+  ])(
+    "rejects product path pattern without a real end anchor %s",
+    (productPathPattern) => {
+      expect(
+        sourceRegistrySchema.safeParse([
+          makeSource({ productPathPatterns: [productPathPattern] }),
+        ]).success,
+      ).toBe(false);
+    },
+  );
+
+  it.each([
+    "^/en/cart/add$",
+    "^/recommendations/products$",
+    "^/api/catalog/products$",
+    "^/cdn/shop/files/product.webp$",
+  ])("rejects a pattern that accepts denied path %s", (productPathPattern) => {
+    expect(
+      sourceRegistrySchema.safeParse([
+        makeSource({ productPathPatterns: [productPathPattern] }),
+      ]).success,
+    ).toBe(false);
+  });
+
   it.each([
     "products/holder",
     "^/cart/",
@@ -234,6 +277,110 @@ describe("sourceRegistrySchema", () => {
         }
       }
     }
+  });
+
+  it.each([
+    "/cart",
+    "/cart/add",
+    "/en/cart/add",
+    "/shop/checkout/payment",
+    "/account",
+    "/customers/login",
+    "/en-us/account/orders",
+    "/search",
+    "/products/holder/reviews",
+    "/fr/products/holder/customer-photos",
+    "/recommendations/products",
+    "/products/holder/recommendations/more",
+    "/api/catalog/products",
+    "/admin/products",
+    "/cdn/shop/files/product.webp",
+    "/cdn-cgi/image/product.webp",
+    "/_next/static/chunk.js",
+    "/wp-json/wp/v2/products",
+    "/graphql",
+    "",
+    "products/holder",
+    "/products//holder",
+    "/products/../admin",
+    "/products/./holder",
+    "/products/%2e%2e/admin",
+    "/products/%2fadmin",
+    "/products\\holder",
+    "/products/%5cholder",
+    "/products/%00holder",
+    "/products/%zz",
+    "/products/holder?variant=1",
+    "/products/holder#reviews",
+  ])("centrally denies unsafe product path %j", (path) => {
+    expect(isDeniedProductPath(path)).toBe(true);
+  });
+
+  it.each([
+    "/products/35pt-magnetic-holder",
+    "/en/products/35pt-magnetic-holder",
+    "/product/zip-up-ring-binder-slim/",
+    "/coin-capsules-for-one-euro-coin-set.html",
+  ])("does not deny structurally safe product path %s", (path) => {
+    expect(isDeniedProductPath(path)).toBe(false);
+  });
+
+  it("keeps Gamegenic's reviewed trailing slash mandatory", () => {
+    const gamegenic = sourceRegistrySchema
+      .parse(sourceRegistry)
+      .find((source) => source.id === "gamegenic");
+
+    expect(gamegenic).toBeDefined();
+    expect(
+      gamegenic?.productPathPatterns.some((pattern) =>
+        new RegExp(pattern).test("/product/zip-up-ring-binder-slim"),
+      ),
+    ).toBe(false);
+  });
+
+  it.each([
+    "/card-sleeves",
+    "/resealable-graded-card-sleeves",
+    "/3x4-topload-card-holder-premium",
+    "/magnetic-card-holder-35-pt",
+    "/graded-card-shoe-box",
+    "/graded-trading-card-box",
+    "/super-vault-graded-cards-storage-box",
+    "/comic-book-topload-holder",
+    "/current-comic-book-backing-boards",
+    "/2x2-coin-snap-dime-black",
+    "/coin-tube-quarter",
+  ])("BCW accepts reviewed relevant path %s", (path) => {
+    const bcw = sourceRegistrySchema
+      .parse(sourceRegistry)
+      .find((source) => source.id === "bcw");
+
+    expect(bcw).toBeDefined();
+    expect(
+      bcw?.productPathPatterns.some((pattern) => new RegExp(pattern).test(path)),
+    ).toBe(true);
+  });
+
+  it.each([
+    "/phone-card-sleeves",
+    "/tablet-card-sleeves",
+    "/33-rpm-record-album-11mm-topload-holder",
+    "/8x10-photo-topload-holder",
+    "/poster-topload-holder",
+    "/11x15x7mm-life-magazine-topload-holder",
+    "/toploaders-storage-box-14",
+    "/card-sleeves-for-card-games",
+    "/coin-operated-phone-holder-storage",
+    "/stamp-collection-photo-storage",
+  ])("BCW rejects unrelated first-stage path %s", (path) => {
+    const bcw = sourceRegistrySchema
+      .parse(sourceRegistry)
+      .find((source) => source.id === "bcw");
+
+    expect(bcw).toBeDefined();
+    expect(
+      bcw?.productPathPatterns.some((pattern) => new RegExp(pattern).test(path)),
+    ).toBe(false);
   });
 });
 

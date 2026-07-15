@@ -50,24 +50,179 @@ const httpsOriginSchema = httpsUrlSchema.superRefine((value, context) => {
   }
 });
 
-const forbiddenProductPaths = [
+const deniedProductPathSegments = new Set([
+  "account",
+  "accounts",
+  "admin",
+  "ajax",
+  "api",
+  "assets",
+  "basket",
+  "cart",
+  "cdn",
+  "cdn-cgi",
+  "checkout",
+  "customer",
+  "customer-photos",
+  "customers",
+  "graphql",
+  "login",
+  "logout",
+  "orders",
+  "recommendation",
+  "recommendations",
+  "recommended",
+  "register",
+  "review",
+  "reviews",
+  "search",
+  "static",
+  "ugc",
+  "user-content",
+  "wishlist",
+  "wp-json",
+  "_next",
+]);
+
+const deniedProductPathMatrix = [
+  "/cart",
   "/cart/",
-  "/checkout/",
-  "/account/",
-  "/search/",
-  "/reviews/",
-  "/customer-photos/",
+  "/cart/add",
+  "/en/cart/add",
+  "/shop/checkout/payment",
+  "/account",
+  "/customers/login",
+  "/en-us/account/orders",
+  "/search",
+  "/products/holder/reviews",
+  "/fr/products/holder/customer-photos",
+  "/recommendations/products",
+  "/products/holder/recommendations/more",
+  "/api/catalog/products",
+  "/admin/products",
+  "/cdn/shop/files/product.webp",
+  "/cdn-cgi/image/product.webp",
+  "/_next/static/chunk.js",
+  "/wp-json/wp/v2/products",
+  "/graphql",
+  "/products//holder",
+  "/products/../admin",
+  "/products/./holder",
+  "/products/%2e%2e/admin",
+  "/products/%2fadmin",
+  "/products\\holder",
+  "/products/%5cholder",
+  "/products/%00holder",
+  "/products/holder?variant=1",
+  "/products/holder#reviews",
 ];
+
+function hasUnescapedTerminalAnchor(pattern: string) {
+  if (!pattern.endsWith("$")) return false;
+
+  let precedingBackslashes = 0;
+  for (let index = pattern.length - 2; pattern[index] === "\\"; index -= 1) {
+    precedingBackslashes += 1;
+  }
+
+  return precedingBackslashes % 2 === 0;
+}
+
+function hasTopLevelAlternation(pattern: string) {
+  let escaped = false;
+  let groupDepth = 0;
+  let insideCharacterClass = false;
+
+  for (const character of pattern) {
+    if (escaped) {
+      escaped = false;
+      continue;
+    }
+
+    if (character === "\\") {
+      escaped = true;
+      continue;
+    }
+
+    if (character === "[") {
+      insideCharacterClass = true;
+      continue;
+    }
+
+    if (character === "]") {
+      insideCharacterClass = false;
+      continue;
+    }
+
+    if (insideCharacterClass) continue;
+    if (character === "(") groupDepth += 1;
+    if (character === ")") groupDepth = Math.max(0, groupDepth - 1);
+    if (character === "|" && groupDepth === 0) return true;
+  }
+
+  return false;
+}
+
+function canonicalUrl(value: string) {
+  const url = new URL(value);
+  url.hash = "";
+  return url.href;
+}
+
+export function isDeniedProductPath(path: string) {
+  if (
+    !path.startsWith("/") ||
+    path.startsWith("//") ||
+    path.includes("?") ||
+    path.includes("#") ||
+    /[\\\u0000-\u001f\u007f]/u.test(path) ||
+    /%(?:0[0-9a-f]|1[0-9a-f]|2e|2f|5c|7f)/iu.test(path)
+  ) {
+    return true;
+  }
+
+  let decodedPath: string;
+  try {
+    decodedPath = decodeURIComponent(path);
+  } catch {
+    return true;
+  }
+
+  if (/\s/u.test(decodedPath)) return true;
+
+  const segments = decodedPath.split("/").slice(1);
+  if (segments.at(-1) === "") segments.pop();
+
+  if (
+    segments.length === 0 ||
+    segments.some(
+      (segment) =>
+        segment === "" ||
+        segment === "." ||
+        segment === ".." ||
+        deniedProductPathSegments.has(segment.toLowerCase()) ||
+        /^(?:api|admin)(?:[-_.]?v?\d+)?$/iu.test(segment),
+    )
+  ) {
+    return true;
+  }
+
+  return false;
+}
 
 const productPathPatternSchema = z
   .string()
   .trim()
   .min(2)
   .superRefine((value, context) => {
-    if (!value.startsWith("^/")) {
+    if (
+      !value.startsWith("^/") ||
+      !hasUnescapedTerminalAnchor(value) ||
+      hasTopLevelAlternation(value)
+    ) {
       context.addIssue({
         code: "custom",
-        message: "Product path patterns must be anchored to the path root",
+        message: "Product path patterns must be fully anchored with ^ and $",
       });
       return;
     }
@@ -83,7 +238,9 @@ const productPathPatternSchema = z
       return;
     }
 
-    if (forbiddenProductPaths.some((path) => pattern.test(path))) {
+    // Runtime discovery must call isDeniedProductPath before source patterns.
+    // These probes are defense in depth against an unsafe registry edit.
+    if (deniedProductPathMatrix.some((path) => pattern.test(path))) {
       context.addIssue({
         code: "custom",
         message: "Product path pattern includes a prohibited route",
@@ -123,6 +280,7 @@ export const sourceRegistryEntrySchema = z
   .strict()
   .superRefine((source, context) => {
     const crawlUrls = [source.robotsUrl, ...source.sitemapUrls];
+    const canonicalSitemapUrls = new Set<string>();
 
     crawlUrls.forEach((crawlUrl, index) => {
       if (new URL(crawlUrl).origin !== source.origin) {
@@ -132,6 +290,19 @@ export const sourceRegistryEntrySchema = z
           message: "Crawl metadata must share the configured origin",
         });
       }
+    });
+
+    source.sitemapUrls.forEach((sitemapUrl, index) => {
+      const canonicalSitemapUrl = canonicalUrl(sitemapUrl);
+
+      if (canonicalSitemapUrls.has(canonicalSitemapUrl)) {
+        context.addIssue({
+          code: "custom",
+          path: ["sitemapUrls", index],
+          message: `Duplicate sitemap URL: ${canonicalSitemapUrl}`,
+        });
+      }
+      canonicalSitemapUrls.add(canonicalSitemapUrl);
     });
   });
 

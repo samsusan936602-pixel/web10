@@ -7,9 +7,12 @@
     "robotsUrl": "https://www.bcwsupplies.com/robots.txt",
     "sitemapUrls": ["https://www.bcwsupplies.com/sitemap.xml"],
     "productPathPatterns": [
-      "^/[^/?]*(?:card-sleeves?|topload(?:ers?|-holder)|magnetic-card-holder|graded-(?:card|comic-book)-(?:box|shoe-box)|slab-(?:box|case|stand))[^/?]*$",
-      "^/(?:current|modern|silver|golden|treasury)-comic-book-(?:bags?|backing-boards?|topload-holder|showcase-holder)[^/?]*$",
-      "^/[^/?]*(?:coin|stamp)[^/?]*(?:album|pages?|capsules?|holders?|storage)[^/?]*$"
+      "^/(?:card-sleeves(?:-[0-9]+-pack)?|(?:booklet|tobacco|thick|tall)-card-sleeves(?:-[a-z0-9-]+)?|resealable-graded-card-sleeves(?:-[a-z0-9-]+)?|[0-9]+-count-card-sleeve-and-toploader-combo-pack)$",
+      "^/(?:3x4(?:-thick)?-card-topload-holder(?:-[a-z0-9-]+)?|3x4-topload-card-holder(?:-[a-z0-9-]+)?|3x5-tall-card-topload-holder|booklet-card-topload-holder-(?:horizontal|vertical)|tobacco-card-toploader|mixed-case-thick-topload-card-holders)$",
+      "^/magnetic-card-holder-[a-z0-9-]+$",
+      "^/(?:graded-card-(?:shoe-)?box|graded-trading-card-box|super-vault-graded-cards-storage-box)$",
+      "^/(?:(?:current|modern|silver|golden|treasury)-comic-book-(?:bags?|backing-boards?|topload-holder|showcase-holder)(?:-[a-z0-9-]+)?|comic-book-(?:topload-holder|long-storage-box|short-storage-box|stor-folio-[a-z0-9-]+)|silver-comic-topload-holder-black)$",
+      "^/(?:coin-box-[a-z0-9-]+|[0-9]+x[0-9]+-coin-snap-[a-z0-9-]+|coin-paper-flips-[a-z0-9-]+|coin-tube-[a-z0-9-]+|[0-9]+-row-coin-snap-box|slotted-coin-display-slab-box)$"
     ],
     "crawlDelayMs": 30000,
     "mediaRights": { "status": "pending" },

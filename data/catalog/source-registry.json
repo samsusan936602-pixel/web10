@@ -1,0 +1,104 @@
+[
+  {
+    "id": "bcw",
+    "origin": "https://www.bcwsupplies.com",
+    "kind": "manufacturer",
+    "trustTier": "primary",
+    "robotsUrl": "https://www.bcwsupplies.com/robots.txt",
+    "sitemapUrls": ["https://www.bcwsupplies.com/sitemap.xml"],
+    "productPathPatterns": [
+      "^/[^/?]*(?:card-sleeves?|topload(?:ers?|-holder)|magnetic-card-holder|graded-(?:card|comic-book)-(?:box|shoe-box)|slab-(?:box|case|stand))[^/?]*$",
+      "^/(?:current|modern|silver|golden|treasury)-comic-book-(?:bags?|backing-boards?|topload-holder|showcase-holder)[^/?]*$",
+      "^/[^/?]*(?:coin|stamp)[^/?]*(?:album|pages?|capsules?|holders?|storage)[^/?]*$"
+    ],
+    "crawlDelayMs": 30000,
+    "mediaRights": { "status": "pending" },
+    "enabled": true
+  },
+  {
+    "id": "ultra-pro",
+    "origin": "https://ultrapro.com",
+    "kind": "brand",
+    "trustTier": "primary",
+    "robotsUrl": "https://ultrapro.com/robots.txt",
+    "sitemapUrls": ["https://ultrapro.com/sitemap.xml"],
+    "productPathPatterns": [
+      "^/products/[^/?]*(?:soft-trading-card-sleeves?|penny-sleeves?|toploaders?|one-touch-magnetic-holder|card-holder|graded-card-(?:box|case|stand)|slab-(?:box|case|stand))[^/?]*$",
+      "^/products/(?!(?:[^/?]*(?:licensed|pokemon|magic|art)))[^/?]*(?:9-pocket|12-pocket|toploader-pocket)[^/?]*binder[^/?]*$",
+      "^/products/[^/?]*comic[^/?]*(?:bags?|boards?|holders?|storage)[^/?]*$"
+    ],
+    "crawlDelayMs": 10000,
+    "mediaRights": { "status": "pending" },
+    "enabled": true
+  },
+  {
+    "id": "lighthouse",
+    "origin": "https://www.lighthouse.us",
+    "kind": "brand",
+    "trustTier": "primary",
+    "robotsUrl": "https://www.lighthouse.us/robots.txt",
+    "sitemapUrls": ["https://www.lighthouse.us/sitemap.xml"],
+    "productPathPatterns": [
+      "^/[^/?]*(?:coin-capsules?|coin-holders?|coin-albums?|numis-coin-sheets?|stamp-albums?|stamp-stockbooks?|stamp-pages?|stamp-sheets?|stamp-mounts?)[^/?]*\\.html$"
+    ],
+    "crawlDelayMs": 2000,
+    "mediaRights": { "status": "pending" },
+    "enabled": true
+  },
+  {
+    "id": "vault-x",
+    "origin": "https://us.vaultx.com",
+    "kind": "brand",
+    "trustTier": "primary",
+    "robotsUrl": "https://us.vaultx.com/robots.txt",
+    "sitemapUrls": ["https://us.vaultx.com/sitemap.xml"],
+    "productPathPatterns": [
+      "^/products/(?!(?:[^/?]*(?:-sv[0-9]|-swsh[0-9]|deck-box|booster)))[^/?]*(?:card-sleeves?|toploaders?|magnetic-card-holders?|slab-sleeves?|graded-card-(?:box|case|stand)|pocket[^/?]*binder|ring-binder)[^/?]*$"
+    ],
+    "crawlDelayMs": 2000,
+    "mediaRights": { "status": "pending" },
+    "enabled": true
+  },
+  {
+    "id": "gamegenic",
+    "origin": "https://www.gamegenic.com",
+    "kind": "brand",
+    "trustTier": "primary",
+    "robotsUrl": "https://www.gamegenic.com/robots.txt",
+    "sitemapUrls": ["https://www.gamegenic.com/sitemap_index.xml"],
+    "productPathPatterns": [
+      "^/product/(?!(?:[^/?]*(?:art-sleeves?|dice|deck-box|playmat|booster)))[^/?]*(?:9-pocket|12-pocket|ring-binder|toploading-exoshields?|card-holder)[^/?]*/$"
+    ],
+    "crawlDelayMs": 2000,
+    "mediaRights": { "status": "pending" },
+    "enabled": true
+  },
+  {
+    "id": "cardboard-gold",
+    "origin": "https://www.cardboardgold.com",
+    "kind": "manufacturer",
+    "trustTier": "primary",
+    "robotsUrl": "https://www.cardboardgold.com/robots.txt",
+    "sitemapUrls": ["https://www.cardboardgold.com/sitemap.xml"],
+    "productPathPatterns": [
+      "^/(?:card-saver-[1-4](?:-sleeves)?|soft-card-sleeves|3x4-top-load-sleeve-100ct|topload(?:er|-load)-3x4-[^/?]+)\\.html$"
+    ],
+    "crawlDelayMs": 2000,
+    "mediaRights": { "status": "pending" },
+    "enabled": true
+  },
+  {
+    "id": "topps-supplies",
+    "origin": "https://www.topps.com",
+    "kind": "authorized-distributor",
+    "trustTier": "secondary",
+    "robotsUrl": "https://www.topps.com/robots.txt",
+    "sitemapUrls": ["https://www.topps.com/sitemap.xml"],
+    "productPathPatterns": [
+      "^/products/[^/?]*(?:soft-sleeves?|penny-sleeves?|top-loaders?|top-loader-combo|magnetic-holder|collectors-binder|collectors-box)[^/?]*$"
+    ],
+    "crawlDelayMs": 2000,
+    "mediaRights": { "status": "pending" },
+    "enabled": false
+  }
+]

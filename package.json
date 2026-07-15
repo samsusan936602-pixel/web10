@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "catalog:seed": "tsx scripts/seed-catalog.ts",
     "lint": "eslint .",
     "pretypecheck": "next typegen",
     "typecheck": "tsc --noEmit",
@@ -42,6 +43,7 @@
     "prettier": "3.9.5",
     "prettier-plugin-tailwindcss": "0.8.0",
     "tailwindcss": "4.3.2",
+    "tsx": "4.23.1",
     "typescript": "6.0.3",
     "vitest": "4.1.10"
   },

@@ -1,0 +1,732 @@
+[
+  {
+    "id": "product-01",
+    "handle": "clearshield-standard-sleeves",
+    "title": "ClearShield Standard Sleeves — Fictional Concept",
+    "description": "ClearShield Standard Sleeves is a fictional VAULTED UI-development concept with authored demo specifications and pricing; it is not approved inventory or offered for sale.",
+    "category": "card-protection",
+    "tags": [
+      "card-protection",
+      "vaulted-generated-concept",
+      "ui-development-fixture"
+    ],
+    "featured": true,
+    "options": [
+      {
+        "name": "Pack",
+        "values": [
+          "Standard"
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "variant-01",
+        "sku": "VLT-001-STD",
+        "title": "Standard",
+        "options": {
+          "Pack": "Standard"
+        },
+        "price": {
+          "amount": 999,
+          "currency": "USD"
+        },
+        "compareAtPrice": null,
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
+      }
+    ],
+    "materials": [
+      "Polypropylene"
+    ],
+    "dimensions": {
+      "widthMm": 100,
+      "heightMm": 150,
+      "depthMm": 2
+    },
+    "capacity": "100 sleeves",
+    "compatibility": [
+      "Fictional card protection concept"
+    ],
+    "protectionFeatures": [
+      "Authored concept specification; performance has not been verified"
+    ],
+    "careInstructions": [
+      "Wipe with a clean dry microfiber cloth."
+    ],
+    "warnings": [
+      "Fictional UI-development concept only; not approved inventory or offered for sale."
+    ],
+    "media": [
+      {
+        "src": "/images/products/clearshield-standard-sleeves.webp",
+        "width": 1600,
+        "height": 1600,
+        "alt": "Fictional VAULTED concept rendering of ClearShield Standard Sleeves on a neutral studio background"
+      }
+    ],
+    "sourceMetadata": {
+      "source": "VAULTED generated fictional concept fixture",
+      "sourceUrl": "internal://vaulted/generated-concept-fixtures"
+    },
+    "rightsStatus": "owned-generated",
+    "lastVerifiedAt": "2026-07-14"
+  },
+  {
+    "id": "product-02",
+    "handle": "rigidvault-top-loaders",
+    "title": "RigidVault Top Loaders — Fictional Concept",
+    "description": "RigidVault Top Loaders is a fictional VAULTED UI-development concept with authored demo specifications and pricing; it is not approved inventory or offered for sale.",
+    "category": "card-protection",
+    "tags": [
+      "card-protection",
+      "vaulted-generated-concept",
+      "ui-development-fixture"
+    ],
+    "featured": true,
+    "options": [
+      {
+        "name": "Pack",
+        "values": [
+          "Standard"
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "variant-02",
+        "sku": "VLT-002-STD",
+        "title": "Standard",
+        "options": {
+          "Pack": "Standard"
+        },
+        "price": {
+          "amount": 1499,
+          "currency": "USD"
+        },
+        "compareAtPrice": null,
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
+      }
+    ],
+    "materials": [
+      "Rigid PVC"
+    ],
+    "dimensions": {
+      "widthMm": 101,
+      "heightMm": 151,
+      "depthMm": 3
+    },
+    "capacity": "25 holders",
+    "compatibility": [
+      "Fictional card protection concept"
+    ],
+    "protectionFeatures": [
+      "Authored concept specification; performance has not been verified"
+    ],
+    "careInstructions": [
+      "Wipe with a clean dry microfiber cloth."
+    ],
+    "warnings": [
+      "Fictional UI-development concept only; not approved inventory or offered for sale."
+    ],
+    "media": [
+      {
+        "src": "/images/products/rigidvault-top-loaders.webp",
+        "width": 1600,
+        "height": 1600,
+        "alt": "Fictional VAULTED concept rendering of RigidVault Top Loaders on a neutral studio background"
+      }
+    ],
+    "sourceMetadata": {
+      "source": "VAULTED generated fictional concept fixture",
+      "sourceUrl": "internal://vaulted/generated-concept-fixtures"
+    },
+    "rightsStatus": "owned-generated",
+    "lastVerifiedAt": "2026-07-14"
+  },
+  {
+    "id": "product-03",
+    "handle": "maglock-35-holder",
+    "title": "MagLock 35pt Holder — Fictional Concept",
+    "description": "MagLock 35pt Holder is a fictional VAULTED UI-development concept with authored demo specifications and pricing; it is not approved inventory or offered for sale.",
+    "category": "card-protection",
+    "tags": [
+      "card-protection",
+      "vaulted-generated-concept",
+      "ui-development-fixture"
+    ],
+    "featured": true,
+    "options": [
+      {
+        "name": "Pack",
+        "values": [
+          "Standard"
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "variant-03",
+        "sku": "VLT-003-STD",
+        "title": "Standard",
+        "options": {
+          "Pack": "Standard"
+        },
+        "price": {
+          "amount": 1999,
+          "currency": "USD"
+        },
+        "compareAtPrice": null,
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
+      }
+    ],
+    "materials": [
+      "UV-resistant acrylic"
+    ],
+    "dimensions": {
+      "widthMm": 102,
+      "heightMm": 152,
+      "depthMm": 4
+    },
+    "capacity": "1 holder",
+    "compatibility": [
+      "Fictional card protection concept"
+    ],
+    "protectionFeatures": [
+      "Authored concept specification; performance has not been verified"
+    ],
+    "careInstructions": [
+      "Wipe with a clean dry microfiber cloth."
+    ],
+    "warnings": [
+      "Fictional UI-development concept only; not approved inventory or offered for sale."
+    ],
+    "media": [
+      {
+        "src": "/images/products/maglock-35-holder.webp",
+        "width": 1600,
+        "height": 1600,
+        "alt": "Fictional VAULTED concept rendering of MagLock 35pt Holder on a neutral studio background"
+      }
+    ],
+    "sourceMetadata": {
+      "source": "VAULTED generated fictional concept fixture",
+      "sourceUrl": "internal://vaulted/generated-concept-fixtures"
+    },
+    "rightsStatus": "owned-generated",
+    "lastVerifiedAt": "2026-07-14"
+  },
+  {
+    "id": "product-04",
+    "handle": "slab-archive-40",
+    "title": "Slab Archive 40 — Fictional Concept",
+    "description": "Slab Archive 40 is a fictional VAULTED UI-development concept with authored demo specifications and pricing; it is not approved inventory or offered for sale.",
+    "category": "graded-storage",
+    "tags": [
+      "graded-storage",
+      "vaulted-generated-concept",
+      "ui-development-fixture"
+    ],
+    "featured": true,
+    "options": [
+      {
+        "name": "Pack",
+        "values": [
+          "Standard"
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "variant-04",
+        "sku": "VLT-004-STD",
+        "title": "Standard",
+        "options": {
+          "Pack": "Standard"
+        },
+        "price": {
+          "amount": 6999,
+          "currency": "USD"
+        },
+        "compareAtPrice": null,
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
+      }
+    ],
+    "materials": [
+      "EVA and polyester"
+    ],
+    "dimensions": {
+      "widthMm": 103,
+      "heightMm": 153,
+      "depthMm": 5
+    },
+    "capacity": "40 graded cards",
+    "compatibility": [
+      "Fictional graded storage concept"
+    ],
+    "protectionFeatures": [
+      "Authored concept specification; performance has not been verified"
+    ],
+    "careInstructions": [
+      "Wipe with a clean dry microfiber cloth."
+    ],
+    "warnings": [
+      "Fictional UI-development concept only; not approved inventory or offered for sale."
+    ],
+    "media": [
+      {
+        "src": "/images/products/slab-archive-40.webp",
+        "width": 1600,
+        "height": 1600,
+        "alt": "Fictional VAULTED concept rendering of Slab Archive 40 on a neutral studio background"
+      }
+    ],
+    "sourceMetadata": {
+      "source": "VAULTED generated fictional concept fixture",
+      "sourceUrl": "internal://vaulted/generated-concept-fixtures"
+    },
+    "rightsStatus": "owned-generated",
+    "lastVerifiedAt": "2026-07-14"
+  },
+  {
+    "id": "product-05",
+    "handle": "slab-display-duo",
+    "title": "Slab Display Duo — Fictional Concept",
+    "description": "Slab Display Duo is a fictional VAULTED UI-development concept with authored demo specifications and pricing; it is not approved inventory or offered for sale.",
+    "category": "graded-storage",
+    "tags": [
+      "graded-storage",
+      "vaulted-generated-concept",
+      "ui-development-fixture"
+    ],
+    "featured": true,
+    "options": [
+      {
+        "name": "Pack",
+        "values": [
+          "Standard"
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "variant-05",
+        "sku": "VLT-005-STD",
+        "title": "Standard",
+        "options": {
+          "Pack": "Standard"
+        },
+        "price": {
+          "amount": 2499,
+          "currency": "USD"
+        },
+        "compareAtPrice": null,
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
+      }
+    ],
+    "materials": [
+      "Powder-coated aluminum"
+    ],
+    "dimensions": {
+      "widthMm": 104,
+      "heightMm": 154,
+      "depthMm": 6
+    },
+    "capacity": "2 graded cards",
+    "compatibility": [
+      "Fictional graded storage concept"
+    ],
+    "protectionFeatures": [
+      "Authored concept specification; performance has not been verified"
+    ],
+    "careInstructions": [
+      "Wipe with a clean dry microfiber cloth."
+    ],
+    "warnings": [
+      "Fictional UI-development concept only; not approved inventory or offered for sale."
+    ],
+    "media": [
+      {
+        "src": "/images/products/slab-display-duo.webp",
+        "width": 1600,
+        "height": 1600,
+        "alt": "Fictional VAULTED concept rendering of Slab Display Duo on a neutral studio background"
+      }
+    ],
+    "sourceMetadata": {
+      "source": "VAULTED generated fictional concept fixture",
+      "sourceUrl": "internal://vaulted/generated-concept-fixtures"
+    },
+    "rightsStatus": "owned-generated",
+    "lastVerifiedAt": "2026-07-14"
+  },
+  {
+    "id": "product-06",
+    "handle": "zipfolio-360",
+    "title": "ZipFolio 360 — Fictional Concept",
+    "description": "ZipFolio 360 is a fictional VAULTED UI-development concept with authored demo specifications and pricing; it is not approved inventory or offered for sale.",
+    "category": "binder-systems",
+    "tags": [
+      "binder-systems",
+      "vaulted-generated-concept",
+      "ui-development-fixture"
+    ],
+    "featured": true,
+    "options": [
+      {
+        "name": "Pack",
+        "values": [
+          "Standard"
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "variant-06",
+        "sku": "VLT-006-STD",
+        "title": "Standard",
+        "options": {
+          "Pack": "Standard"
+        },
+        "price": {
+          "amount": 3999,
+          "currency": "USD"
+        },
+        "compareAtPrice": null,
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
+      }
+    ],
+    "materials": [
+      "Acid-free polypropylene"
+    ],
+    "dimensions": {
+      "widthMm": 105,
+      "heightMm": 155,
+      "depthMm": 7
+    },
+    "capacity": "360 cards",
+    "compatibility": [
+      "Fictional binder systems concept"
+    ],
+    "protectionFeatures": [
+      "Authored concept specification; performance has not been verified"
+    ],
+    "careInstructions": [
+      "Wipe with a clean dry microfiber cloth."
+    ],
+    "warnings": [
+      "Fictional UI-development concept only; not approved inventory or offered for sale."
+    ],
+    "media": [
+      {
+        "src": "/images/products/zipfolio-360.webp",
+        "width": 1600,
+        "height": 1600,
+        "alt": "Fictional VAULTED concept rendering of ZipFolio 360 on a neutral studio background"
+      }
+    ],
+    "sourceMetadata": {
+      "source": "VAULTED generated fictional concept fixture",
+      "sourceUrl": "internal://vaulted/generated-concept-fixtures"
+    },
+    "rightsStatus": "owned-generated",
+    "lastVerifiedAt": "2026-07-14"
+  },
+  {
+    "id": "product-07",
+    "handle": "folio-nine-pocket",
+    "title": "Folio 9-Pocket Binder — Fictional Concept",
+    "description": "Folio 9-Pocket Binder is a fictional VAULTED UI-development concept with authored demo specifications and pricing; it is not approved inventory or offered for sale.",
+    "category": "binder-systems",
+    "tags": [
+      "binder-systems",
+      "vaulted-generated-concept",
+      "ui-development-fixture"
+    ],
+    "featured": true,
+    "options": [
+      {
+        "name": "Pack",
+        "values": [
+          "Standard"
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "variant-07",
+        "sku": "VLT-007-STD",
+        "title": "Standard",
+        "options": {
+          "Pack": "Standard"
+        },
+        "price": {
+          "amount": 2999,
+          "currency": "USD"
+        },
+        "compareAtPrice": null,
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
+      }
+    ],
+    "materials": [
+      "Polypropylene and polyester"
+    ],
+    "dimensions": {
+      "widthMm": 106,
+      "heightMm": 156,
+      "depthMm": 8
+    },
+    "capacity": "180 cards",
+    "compatibility": [
+      "Fictional binder systems concept"
+    ],
+    "protectionFeatures": [
+      "Authored concept specification; performance has not been verified"
+    ],
+    "careInstructions": [
+      "Wipe with a clean dry microfiber cloth."
+    ],
+    "warnings": [
+      "Fictional UI-development concept only; not approved inventory or offered for sale."
+    ],
+    "media": [
+      {
+        "src": "/images/products/folio-nine-pocket.webp",
+        "width": 1600,
+        "height": 1600,
+        "alt": "Fictional VAULTED concept rendering of Folio 9-Pocket Binder on a neutral studio background"
+      }
+    ],
+    "sourceMetadata": {
+      "source": "VAULTED generated fictional concept fixture",
+      "sourceUrl": "internal://vaulted/generated-concept-fixtures"
+    },
+    "rightsStatus": "owned-generated",
+    "lastVerifiedAt": "2026-07-14"
+  },
+  {
+    "id": "product-08",
+    "handle": "comic-guard-kit",
+    "title": "Comic Guard Kit — Fictional Concept",
+    "description": "Comic Guard Kit is a fictional VAULTED UI-development concept with authored demo specifications and pricing; it is not approved inventory or offered for sale.",
+    "category": "comic-protection",
+    "tags": [
+      "comic-protection",
+      "vaulted-generated-concept",
+      "ui-development-fixture"
+    ],
+    "featured": true,
+    "options": [
+      {
+        "name": "Pack",
+        "values": [
+          "Standard"
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "variant-08",
+        "sku": "VLT-008-STD",
+        "title": "Standard",
+        "options": {
+          "Pack": "Standard"
+        },
+        "price": {
+          "amount": 1899,
+          "currency": "USD"
+        },
+        "compareAtPrice": null,
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
+      }
+    ],
+    "materials": [
+      "BOPP and buffered board"
+    ],
+    "dimensions": {
+      "widthMm": 107,
+      "heightMm": 157,
+      "depthMm": 9
+    },
+    "capacity": "25 comics",
+    "compatibility": [
+      "Fictional comic protection concept"
+    ],
+    "protectionFeatures": [
+      "Authored concept specification; performance has not been verified"
+    ],
+    "careInstructions": [
+      "Wipe with a clean dry microfiber cloth."
+    ],
+    "warnings": [
+      "Fictional UI-development concept only; not approved inventory or offered for sale."
+    ],
+    "media": [
+      {
+        "src": "/images/products/comic-guard-kit.webp",
+        "width": 1600,
+        "height": 1600,
+        "alt": "Fictional VAULTED concept rendering of Comic Guard Kit on a neutral studio background"
+      }
+    ],
+    "sourceMetadata": {
+      "source": "VAULTED generated fictional concept fixture",
+      "sourceUrl": "internal://vaulted/generated-concept-fixtures"
+    },
+    "rightsStatus": "owned-generated",
+    "lastVerifiedAt": "2026-07-14"
+  },
+  {
+    "id": "product-09",
+    "handle": "comic-shell-one",
+    "title": "ComicShell One — Fictional Concept",
+    "description": "ComicShell One is a fictional VAULTED UI-development concept with authored demo specifications and pricing; it is not approved inventory or offered for sale.",
+    "category": "comic-protection",
+    "tags": [
+      "comic-protection",
+      "vaulted-generated-concept",
+      "ui-development-fixture"
+    ],
+    "featured": false,
+    "options": [
+      {
+        "name": "Pack",
+        "values": [
+          "Standard"
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "variant-09",
+        "sku": "VLT-009-STD",
+        "title": "Standard",
+        "options": {
+          "Pack": "Standard"
+        },
+        "price": {
+          "amount": 3499,
+          "currency": "USD"
+        },
+        "compareAtPrice": null,
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
+      }
+    ],
+    "materials": [
+      "PETG"
+    ],
+    "dimensions": {
+      "widthMm": 108,
+      "heightMm": 158,
+      "depthMm": 10
+    },
+    "capacity": "1 comic",
+    "compatibility": [
+      "Fictional comic protection concept"
+    ],
+    "protectionFeatures": [
+      "Authored concept specification; performance has not been verified"
+    ],
+    "careInstructions": [
+      "Wipe with a clean dry microfiber cloth."
+    ],
+    "warnings": [
+      "Fictional UI-development concept only; not approved inventory or offered for sale."
+    ],
+    "media": [
+      {
+        "src": "/images/products/comic-shell-one.webp",
+        "width": 1600,
+        "height": 1600,
+        "alt": "Fictional VAULTED concept rendering of ComicShell One on a neutral studio background"
+      }
+    ],
+    "sourceMetadata": {
+      "source": "VAULTED generated fictional concept fixture",
+      "sourceUrl": "internal://vaulted/generated-concept-fixtures"
+    },
+    "rightsStatus": "owned-generated",
+    "lastVerifiedAt": "2026-07-14"
+  },
+  {
+    "id": "product-10",
+    "handle": "numis-stamp-archive",
+    "title": "Numis & Stamp Archive — Fictional Concept",
+    "description": "Numis & Stamp Archive is a fictional VAULTED UI-development concept with authored demo specifications and pricing; it is not approved inventory or offered for sale.",
+    "category": "coin-stamp-storage",
+    "tags": [
+      "coin-stamp-storage",
+      "vaulted-generated-concept",
+      "ui-development-fixture"
+    ],
+    "featured": false,
+    "options": [
+      {
+        "name": "Pack",
+        "values": [
+          "Standard"
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "variant-10",
+        "sku": "VLT-010-STD",
+        "title": "Standard",
+        "options": {
+          "Pack": "Standard"
+        },
+        "price": {
+          "amount": 7999,
+          "currency": "USD"
+        },
+        "compareAtPrice": null,
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
+      }
+    ],
+    "materials": [
+      "Archival board and PET"
+    ],
+    "dimensions": {
+      "widthMm": 109,
+      "heightMm": 159,
+      "depthMm": 11
+    },
+    "capacity": "120 pieces",
+    "compatibility": [
+      "Fictional coin stamp storage concept"
+    ],
+    "protectionFeatures": [
+      "Authored concept specification; performance has not been verified"
+    ],
+    "careInstructions": [
+      "Wipe with a clean dry microfiber cloth."
+    ],
+    "warnings": [
+      "Fictional UI-development concept only; not approved inventory or offered for sale."
+    ],
+    "media": [
+      {
+        "src": "/images/products/numis-stamp-archive.webp",
+        "width": 1600,
+        "height": 1600,
+        "alt": "Fictional VAULTED concept rendering of Numis & Stamp Archive on a neutral studio background"
+      }
+    ],
+    "sourceMetadata": {
+      "source": "VAULTED generated fictional concept fixture",
+      "sourceUrl": "internal://vaulted/generated-concept-fixtures"
+    },
+    "rightsStatus": "owned-generated",
+    "lastVerifiedAt": "2026-07-14"
+  }
+]

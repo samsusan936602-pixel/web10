@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+
 import {
   isDeniedProductPath,
   isProhibitedCatalogCandidatePath,
@@ -273,6 +275,28 @@ const fourthReviewerProhibitedMutations = [
   "withcoins",
 ] as const;
 
+const fifthReviewerAccompanimentMutations = [
+  "cards-bundled",
+  "bundled-cards",
+  "includes-cards",
+  "contains-cards",
+  "preloaded-cards",
+  "cards-inside",
+  "coins-bundled",
+] as const;
+
+const fifthReviewerDeniedRoutePaths = [
+  "/cartarchive",
+  "/checkoutresume",
+  "/accountsecurity",
+  "/adminpermissions",
+  "/cdnimages",
+  "/recommendationsnext",
+  "/reviewsmoderate",
+  "/en-us/CARTARCHIVE",
+  "/products/%63art",
+] as const;
+
 const enabledSourceReviewerMutationPathBuilders = [
   {
     sourceId: "bcw",
@@ -339,6 +363,13 @@ const enabledSourceFourthReviewerMutationPaths =
     ),
   );
 
+const enabledSourceFifthReviewerMutationPaths =
+  enabledSourceReviewerMutationPathBuilders.flatMap(({ sourceId, makePath }) =>
+    fifthReviewerAccompanimentMutations.map(
+      (mutation) => [sourceId, makePath(mutation)] as const,
+    ),
+  );
+
 const fourthReviewerConcreteIncludedPaths = [
   ["bcw", "/thick-card-sleeves-cards-included"],
   ["ultra-pro", "/products/soft-trading-card-sleeves-cards-included"],
@@ -367,6 +398,16 @@ function sourcePatternMatches(sourceId: string, path: string) {
 }
 
 describe("sourceRegistrySchema", () => {
+  it("is native JSON.parse compatible without a UTF-8 BOM", () => {
+    const rawRegistry = readFileSync(
+      "data/catalog/source-registry.json",
+      "utf8",
+    );
+
+    expect(rawRegistry.charCodeAt(0)).not.toBe(0xfeff);
+    expect(() => JSON.parse(rawRegistry)).not.toThrow();
+  });
+
   it("rejects a source without explicit media rights status", () => {
     const result = sourceRegistrySchema.safeParse([
       { id: "bad", origin: "https://example.com" },
@@ -523,6 +564,7 @@ describe("sourceRegistrySchema", () => {
   it.each([
     ...fourthReviewerDeniedRoutePaths,
     ...generatedUnseenDeniedRoutePaths,
+    ...fifthReviewerDeniedRoutePaths,
   ])("rejects a pattern authorizing unseen route prefix %s", (path) => {
     expect(
       sourceRegistrySchema.safeParse([
@@ -746,6 +788,14 @@ describe("sourceRegistrySchema", () => {
     expect(isDeniedProductPath(path)).toBe(true);
   });
 
+  it.each(fifthReviewerAccompanimentMutations.flatMap((mutation) => [
+    `/card-holder-${mutation}`,
+    `/${mutation}-card-holder`,
+  ]))("centrally rejects actual collectible accompaniment %s", (path) => {
+    expect(isProhibitedCatalogCandidatePath(path)).toBe(true);
+    expect(isDeniedProductPath(path)).toBe(true);
+  });
+
   it.each([
     "/products/generic-card-storage-sleeves",
     "/products/storage-for-generic-card-sleeves",
@@ -753,6 +803,8 @@ describe("sourceRegistrySchema", () => {
     "/products/deckled-edge-card-holder",
     "/products/card-packaging-holder",
     "/products/card-sleeves-without-pvc",
+    "/stamp-albums-with-indices.html",
+    "/products/35pt-uv-one-touch-magnetic-holder-display-material",
   ])("keeps prohibited-semantic near miss %s", (path) => {
     expect(isProhibitedCatalogCandidatePath(path)).toBe(false);
   });
@@ -786,8 +838,20 @@ describe("sourceRegistrySchema", () => {
   it.each([
     ...fourthReviewerConcreteIncludedPaths,
     ...enabledSourceFourthReviewerMutationPaths,
+    ...enabledSourceFifthReviewerMutationPaths,
   ])("%s directly rejects fourth-review path %s", (sourceId, path) => {
     expect(sourcePatternMatches(sourceId, path)).toBe(false);
+  });
+
+  it.each([
+    ["lighthouse", "/stamp-albums-with-indices.html"],
+    [
+      "ultra-pro",
+      "/products/35pt-uv-one-touch-magnetic-holder-display-material",
+    ],
+  ])("%s keeps incidental-substring control %s", (sourceId, path) => {
+    expect(isProhibitedCatalogCandidatePath(path)).toBe(false);
+    expect(sourcePatternMatches(sourceId, path)).toBe(true);
   });
 
   it("keeps Gamegenic's reviewed trailing slash mandatory", () => {

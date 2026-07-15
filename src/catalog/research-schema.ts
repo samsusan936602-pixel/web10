@@ -110,7 +110,7 @@ const deniedRouteChallengeSuffixes = [
   "success",
 ] as const;
 
-const prohibitedCatalogCandidateStems = [
+const prohibitedCatalogCandidateTokenPrefixes = [
   "phone",
   "tablet",
   "photo",
@@ -121,39 +121,61 @@ const prohibitedCatalogCandidateStems = [
   "apparel",
   "playmat",
   "dice",
-  "deckbox",
   "random",
   "mystery",
   "booster",
-  "sealedpack",
-  "packholder",
   "licensed",
+  "lorcana",
+] as const;
+
+const prohibitedCatalogCandidateCollapsedSequences = [
+  "genericstorage",
+  "storagegeneric",
+  "deckbox",
+  "boxdeck",
+  "sealedpack",
+  "packsealed",
+  "packholder",
+  "holderpack",
   "pokemon",
   "magic",
   "yugioh",
-  "lorcana",
   "actualcollectible",
   "actualcard",
   "actualcomic",
   "actualcoin",
   "actualstamp",
-  "storagegeneric",
-  "holderpack",
-  "packsealed",
-  "boxdeck",
-  "cardsincluded",
-  "includedcards",
-  "coinsincluded",
-  "includedcoins",
-  "comicsincluded",
-  "includedcomics",
-  "stampsincluded",
-  "includedstamps",
-  "cardswith",
-  "withcards",
-  "coinswith",
-  "withcoin",
 ] as const;
+
+const collectiblePathTokens = new Set([
+  "card",
+  "cards",
+  "comic",
+  "comics",
+  "coin",
+  "coins",
+  "stamp",
+  "stamps",
+]);
+
+const accompanimentPathTokens = new Set([
+  "bundled",
+  "contains",
+  "included",
+  "includes",
+  "inside",
+  "preloaded",
+  "with",
+]);
+
+const prohibitedAccompanimentSequences = Array.from(
+  collectiblePathTokens,
+).flatMap((collectible) =>
+  Array.from(accompanimentPathTokens).flatMap((accompaniment) => [
+    `${collectible}${accompaniment}`,
+    `${accompaniment}${collectible}`,
+  ]),
+);
 
 const deniedProductPathMatrix = [
   "/cart",
@@ -277,10 +299,52 @@ function isDeniedRouteSegment(segment: string) {
 }
 
 export function isProhibitedCatalogCandidatePath(path: string) {
-  const normalizedPath = path.toLowerCase().replace(/[^a-z0-9]/gu, "");
+  const pathTokens = path
+    .toLowerCase()
+    .split(/[^a-z0-9]+/gu)
+    .filter(Boolean);
+  const collapsedPath = pathTokens.join("");
 
-  return prohibitedCatalogCandidateStems.some((stem) =>
-    normalizedPath.includes(stem),
+  if (
+    pathTokens.some((token, index) => {
+      const adjacentTokens = `${token}${pathTokens[index + 1] ?? ""}`;
+
+      return prohibitedCatalogCandidateTokenPrefixes.some(
+        (prefix) => token.startsWith(prefix) || adjacentTokens.startsWith(prefix),
+      );
+    }) ||
+    prohibitedCatalogCandidateCollapsedSequences.some((sequence) =>
+      collapsedPath.includes(sequence),
+    ) ||
+    prohibitedAccompanimentSequences.some((sequence) =>
+      collapsedPath.includes(sequence),
+    )
+  ) {
+    return true;
+  }
+
+  return pathTokens.some((token, index) => {
+    const nextToken = pathTokens[index + 1];
+    if (!nextToken) return false;
+
+    return (
+      (collectiblePathTokens.has(token) &&
+        accompanimentPathTokens.has(nextToken)) ||
+      (accompanimentPathTokens.has(token) &&
+        collectiblePathTokens.has(nextToken))
+    );
+  });
+}
+
+function patternSourceMentionsDeniedRoute(value: string) {
+  if (value.includes("%")) return true;
+
+  const normalizedSource = value
+    .toLowerCase()
+    .replace(/\\([/\-_.~;])/gu, "$1");
+
+  return deniedProductPathSegmentTokens.some((token) =>
+    normalizedSource.includes(`/${token}`),
   );
 }
 
@@ -331,7 +395,8 @@ const productPathPatternSchema = z
     if (
       !value.startsWith("^/") ||
       !hasUnescapedTerminalAnchor(value) ||
-      hasTopLevelAlternation(value)
+      hasTopLevelAlternation(value) ||
+      patternSourceMentionsDeniedRoute(value)
     ) {
       context.addIssue({
         code: "custom",

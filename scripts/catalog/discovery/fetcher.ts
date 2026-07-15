@@ -6,7 +6,7 @@ import { isAllowedByRobots, type RobotsPolicy } from "./robots";
 const userAgent = "VAULTED-CatalogResearch/1.0";
 
 export type DiscoveryFetcher = {
-  text(url: URL): Promise<string>;
+  text(url: URL, options?: { kind?: "product" | "sitemap" }): Promise<string>;
 };
 
 type FetcherDependencies = {
@@ -53,6 +53,49 @@ export function validateDiscoveryUrl(
   return url;
 }
 
+export function validateSitemapDiscoveryUrl(
+  value: string | URL,
+  expectedOrigin: string,
+) {
+  const raw = typeof value === "string" ? value : value.href;
+
+  if (
+    /[\\\u0000-\u001f\u007f]/u.test(raw) ||
+    /\/(?:\.{1,2})(?:\/|$|[?#])/u.test(raw) ||
+    /%2e/iu.test(raw)
+  ) {
+    throw new Error("Non-canonical sitemap URL rejected");
+  }
+
+  let url: URL;
+  try {
+    url = new URL(raw);
+  } catch {
+    throw new Error("Invalid sitemap URL rejected");
+  }
+
+  if (
+    raw !== url.href ||
+    url.protocol !== "https:" ||
+    url.origin !== expectedOrigin ||
+    url.username !== "" ||
+    url.password !== "" ||
+    url.hash !== ""
+  ) {
+    throw new Error("Non-canonical HTTPS sitemap URL rejected");
+  }
+
+  if (url.search !== "" && !/^\?[A-Za-z0-9=&._-]+$/u.test(url.search)) {
+    throw new Error("Sitemap URL query rejected");
+  }
+
+  if (isDeniedProductPath(url.pathname)) {
+    throw new Error("Sitemap path rejected by mandatory policy");
+  }
+
+  return url;
+}
+
 export function createDiscoveryFetcher(
   source: SourceRegistryEntry,
   robots: RobotsPolicy,
@@ -68,8 +111,11 @@ export function createDiscoveryFetcher(
   let nextAt = 0;
   let tail: Promise<void> = Promise.resolve();
 
-  async function perform(value: URL) {
-    const url = validateDiscoveryUrl(value, source.origin);
+  async function perform(value: URL, kind: "product" | "sitemap") {
+    const url =
+      kind === "sitemap"
+        ? validateSitemapDiscoveryUrl(value, source.origin)
+        : validateDiscoveryUrl(value, source.origin);
     if (!isAllowedByRobots(robots, url)) {
       throw new Error("robots.txt disallows URL");
     }
@@ -82,6 +128,7 @@ export function createDiscoveryFetcher(
       response = await fetchImpl(url, {
         redirect: "manual",
         headers: { "User-Agent": userAgent },
+        signal: AbortSignal.timeout(45_000),
       });
     } finally {
       nextAt = now() + delay;
@@ -96,8 +143,9 @@ export function createDiscoveryFetcher(
   }
 
   return {
-    text(url) {
-      const task = tail.then(() => perform(url));
+    text(url, options) {
+      const kind = options?.kind ?? "product";
+      const task = tail.then(() => perform(url, kind));
       tail = task.then(
         () => undefined,
         () => undefined,

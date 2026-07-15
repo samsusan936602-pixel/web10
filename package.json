@@ -2,7 +2,10 @@
   "name": "vaulted-storefront",
   "version": "0.1.0",
   "private": true,
-  "engines": { "node": ">=24 <25", "npm": ">=11 <12" },
+  "engines": {
+    "node": ">=24 <25",
+    "npm": ">=11 <12"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -13,11 +16,12 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "qa": "npm run lint && npm run typecheck && npm run test && npm run build && npm run test:e2e"
+    "qa": "npm run lint && npm run typecheck && npm run test && npm run build && npm run test:e2e",
+    "catalog:discover": "tsx scripts/catalog/discovery/run.ts"
   },
   "dependencies": {
-    "@fontsource/instrument-serif": "5.2.8",
     "@fontsource-variable/manrope": "5.2.8",
+    "@fontsource/instrument-serif": "5.2.8",
     "lucide-react": "1.24.0",
     "motion": "12.42.2",
     "next": "16.2.10",

@@ -158,8 +158,17 @@ function normalizedSemanticText(value: string) {
   return semanticTokens(value).join(" ");
 }
 
+const pageRootTagNames = new Set(["html", "head", "body"]);
+
 export function hasProhibitedContainerSemantics(element: AnyNode) {
   if (!("attribs" in element) || !element.attribs) return false;
+  if (
+    "tagName" in element &&
+    typeof element.tagName === "string" &&
+    pageRootTagNames.has(element.tagName.toLowerCase())
+  ) {
+    return false;
+  }
   const semanticValues: string[] = [];
   for (const [name, value] of Object.entries(element.attribs)) {
     if (name === "class" || name === "id" || name.startsWith("data-")) {

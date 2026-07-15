@@ -506,6 +506,32 @@ describe("parseProductPage", () => {
     ).toEqual({ amount: 1000, currency: "USD" });
   });
 
+  it("keeps page roots whose utility classes merely combine prohibited tokens", () => {
+    const canonical = JSON.stringify({
+      "@type": "Product",
+      name: "Body Class Fixture",
+      sku: "OWN-BODY-1",
+      brand: "Fixture Works",
+      additionalProperty: { name: "Material", value: "Board" },
+    });
+    const recommended = JSON.stringify({
+      "@type": "Product",
+      name: "Recommended",
+      sku: "OWN-BODY-REC",
+      brand: "Fixture Works",
+      additionalProperty: { name: "Material", value: "Recommendation" },
+    });
+    const html = `<html><body class="single-product woocommerce fusion-woo-related-columns-3 has-reviews">
+      <script type="application/ld+json">${canonical}</script>
+      <section class="related-products"><script type="application/ld+json">${recommended}</script></section>
+      <div data-product-specifications><table><tr><th>Material</th><td>Board</td></tr></table></div>
+    </body></html>`;
+
+    const result = parseProductPage({ ...context, html });
+    expect(result.sku).toBe("OWN-BODY-1");
+    expect(result.specs).toEqual({ Material: "Board" });
+  });
+
   it("fails closed for multiple distinct non-excluded Product identities", () => {
     const product = (sku: string, title: string) =>
       `<script type="application/ld+json">${JSON.stringify({

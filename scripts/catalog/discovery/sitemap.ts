@@ -2,7 +2,11 @@ import { XMLParser } from "fast-xml-parser";
 
 import type { SourceRegistryEntry } from "@/src/catalog/research-schema";
 
-import { type DiscoveryFetcher, validateDiscoveryUrl } from "./fetcher";
+import {
+  type DiscoveryFetcher,
+  validateDiscoveryUrl,
+  validateSitemapDiscoveryUrl,
+} from "./fetcher";
 import { isAllowedByRobots, type RobotsPolicy } from "./robots";
 
 type SitemapOptions = {
@@ -42,6 +46,14 @@ function tryValidatedUrl(value: string, origin: string) {
   }
 }
 
+function tryValidatedSitemapUrl(value: string, origin: string) {
+  try {
+    return validateSitemapDiscoveryUrl(value, origin);
+  } catch {
+    return null;
+  }
+}
+
 export async function discoverProductUrls(
   source: SourceRegistryEntry,
   robots: RobotsPolicy,
@@ -59,7 +71,7 @@ export async function discoverProductUrls(
 
   function reserveSitemap(rawUrl: string, depth: number) {
     if (depth > maxDepth || work.size >= maxUrls) return;
-    const url = tryValidatedUrl(rawUrl, source.origin);
+    const url = tryValidatedSitemapUrl(rawUrl, source.origin);
     if (!url || work.has(url.href)) return;
     work.add(url.href);
     queue.push({ depth, url });
@@ -78,7 +90,7 @@ export async function discoverProductUrls(
   while (queue.length > 0) {
     const current = queue.shift();
     if (!current) break;
-    const xml = await fetcher.text(current.url);
+    const xml = await fetcher.text(current.url, { kind: "sitemap" });
     const document = parser.parse(xml) as SitemapDocument;
 
     if (document.sitemapindex) {

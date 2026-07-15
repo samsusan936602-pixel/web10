@@ -24,6 +24,7 @@ export type NormalizationRejection = {
   title: string;
   sku: string;
   reasons: string[];
+  detail?: string;
 };
 
 export type NormalizationResult =

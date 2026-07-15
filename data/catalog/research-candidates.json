@@ -1,0 +1,1154 @@
+{
+  "generatedAt": "2026-07-15T13:31:07.584Z",
+  "sources": [
+    {
+      "id": "bcw",
+      "origin": "https://www.bcwsupplies.com",
+      "kind": "manufacturer",
+      "mediaRights": {
+        "status": "pending"
+      },
+      "enabled": true,
+      "notes": [
+        "max-products-reached",
+        "sitemap-product-urls-91"
+      ]
+    },
+    {
+      "id": "cardboard-gold",
+      "origin": "https://www.cardboardgold.com",
+      "kind": "manufacturer",
+      "mediaRights": {
+        "status": "pending"
+      },
+      "enabled": true,
+      "notes": [
+        "sitemap-product-urls-12"
+      ]
+    },
+    {
+      "id": "gamegenic",
+      "origin": "https://www.gamegenic.com",
+      "kind": "brand",
+      "mediaRights": {
+        "status": "pending"
+      },
+      "enabled": true,
+      "notes": [
+        "sitemap-product-urls-9"
+      ]
+    },
+    {
+      "id": "lighthouse",
+      "origin": "https://www.lighthouse.us",
+      "kind": "brand",
+      "mediaRights": {
+        "status": "pending"
+      },
+      "enabled": true,
+      "notes": [
+        "sitemap-product-urls-6"
+      ]
+    },
+    {
+      "id": "topps-supplies",
+      "origin": "https://www.topps.com",
+      "kind": "authorized-distributor",
+      "mediaRights": {
+        "status": "pending"
+      },
+      "enabled": false,
+      "notes": [
+        "source-disabled"
+      ]
+    },
+    {
+      "id": "ultra-pro",
+      "origin": "https://ultrapro.com",
+      "kind": "brand",
+      "mediaRights": {
+        "status": "pending"
+      },
+      "enabled": true,
+      "notes": [
+        "max-products-reached",
+        "sitemap-product-urls-70"
+      ]
+    },
+    {
+      "id": "vault-x",
+      "origin": "https://us.vaultx.com",
+      "kind": "brand",
+      "mediaRights": {
+        "status": "pending"
+      },
+      "enabled": true,
+      "notes": [
+        "max-products-reached",
+        "sitemap-product-urls-87"
+      ]
+    }
+  ],
+  "accepted": [],
+  "rejected": [
+    {
+      "status": "rejected",
+      "sourceId": "ultra-pro",
+      "sourceUrl": "https://ultrapro.com/products/100pt-uv-one-touch-magnetic-holder",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "ultra-pro",
+      "sourceUrl": "https://ultrapro.com/products/100pt-uv-one-touch-magnetic-holder-5ct",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "ultra-pro",
+      "sourceUrl": "https://ultrapro.com/products/11-inch-x-14-inch-toploaders-20ct",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "ultra-pro",
+      "sourceUrl": "https://ultrapro.com/products/11-inch-x-17-inch-toploaders-10ct",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "ultra-pro",
+      "sourceUrl": "https://ultrapro.com/products/130pt-4-card-black-border-uv-one-touch-magnetic-holder",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "ultra-pro",
+      "sourceUrl": "https://ultrapro.com/products/130pt-black-border-one-touch-magnetic-holder",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "ultra-pro",
+      "sourceUrl": "https://ultrapro.com/products/130pt-black-border-uv-one-touch-magnetic-holders-5ct",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "ultra-pro",
+      "sourceUrl": "https://ultrapro.com/products/130pt-rookie-one-touch-magnetic-holder",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "ultra-pro",
+      "sourceUrl": "https://ultrapro.com/products/130pt-uv-one-touch-magnetic-holder",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "ultra-pro",
+      "sourceUrl": "https://ultrapro.com/products/130pt-uv-one-touch-magnetic-holder-5-count-retail-pack",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "ultra-pro",
+      "sourceUrl": "https://ultrapro.com/products/16-inch-x-20-inch-toploaders-10ct",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "ultra-pro",
+      "sourceUrl": "https://ultrapro.com/products/175pt-vertical-booklet-card-uv-one-touch-magnetic-holder",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "ultra-pro",
+      "sourceUrl": "https://ultrapro.com/products/18-inch-x-24-inch-toploader-1ct",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "ultra-pro",
+      "sourceUrl": "https://ultrapro.com/products/180pt-rookie-uv-one-touch-magnetic-holder",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "fetch-failed"
+      ]
+    },
+    {
+      "status": "rejected",
+      "sourceId": "ultra-pro",
+      "sourceUrl": "https://ultrapro.com/products/180pt-uv-one-touch-magnetic-holder",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "ultra-pro",
+      "sourceUrl": "https://ultrapro.com/products/200pt-uv-one-touch-magnetic-holder",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "ultra-pro",
+      "sourceUrl": "https://ultrapro.com/products/23pt-black-border-uv-one-touch-magnetic-holder",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "ultra-pro",
+      "sourceUrl": "https://ultrapro.com/products/23pt-uv-one-touch-magnetic-holder",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "ultra-pro",
+      "sourceUrl": "https://ultrapro.com/products/260pt-uv-one-touch-magnetic-holder",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "ultra-pro",
+      "sourceUrl": "https://ultrapro.com/products/3-inch-x-5-inch-toploaders-25ct",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "ultra-pro",
+      "sourceUrl": "https://ultrapro.com/products/35pt-2-card-black-border-uv-one-touch-magnetic-holder",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "vault-x",
+      "sourceUrl": "https://us.vaultx.com/products/12-pocket-exo-tec-zip-binder",
+      "brand": "Vault X",
+      "title": "12-Pocket Exo-Tec® Zip Binder",
+      "sku": "VX-EX01-12BK",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "[ { \"code\": \"custom\", \"path\": [ \"specs\" ], \"message\": \"At least one verified value is required\" } ]"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "vault-x",
+      "sourceUrl": "https://us.vaultx.com/products/12-pocket-exo-tec-zip-binder-anniversary-edition",
+      "brand": "Vault X",
+      "title": "12-Pocket Exo-Tec® Zip Binder Anniversary Edition",
+      "sku": "SV-EX01-12151",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "[ { \"code\": \"custom\", \"path\": [ \"specs\" ], \"message\": \"At least one verified value is required\" } ]"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "vault-x",
+      "sourceUrl": "https://us.vaultx.com/products/12-pocket-exo-tec-zip-binder-just-pink",
+      "brand": "Vault X",
+      "title": "12-Pocket Exo-Tec® Zip Binder Just Pink",
+      "sku": "VX-EX01-12MPK",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "[ { \"code\": \"custom\", \"path\": [ \"specs\" ], \"message\": \"At least one verified value is required\" } ]"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "vault-x",
+      "sourceUrl": "https://us.vaultx.com/products/12-pocket-exo-tec-zip-binder-just-purple",
+      "brand": "Vault X",
+      "title": "12-Pocket Exo-Tec® Zip Binder Just Purple",
+      "sku": "VX-EX01-12MPR",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "[ { \"code\": \"custom\", \"path\": [ \"specs\" ], \"message\": \"At least one verified value is required\" } ]"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "vault-x",
+      "sourceUrl": "https://us.vaultx.com/products/12-pocket-exo-tec-zip-binder-me1",
+      "brand": "Vault X",
+      "title": "12-Pocket Exo-Tec® Zip Binder ME1",
+      "sku": "ME-EX01-1201U",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "[ { \"code\": \"custom\", \"path\": [ \"specs\" ], \"message\": \"At least one verified value is required\" } ]"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "vault-x",
+      "sourceUrl": "https://us.vaultx.com/products/12-pocket-exo-tec-zip-binder-me2",
+      "brand": "Vault X",
+      "title": "12-Pocket Exo-Tec® Zip Binder ME2",
+      "sku": "ME-EX01-1202",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "[ { \"code\": \"custom\", \"path\": [ \"specs\" ], \"message\": \"At least one verified value is required\" } ]"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "vault-x",
+      "sourceUrl": "https://us.vaultx.com/products/12-pocket-exo-tec-zip-binder-me3",
+      "brand": "Vault X",
+      "title": "12-Pocket Exo-Tec® Zip Binder ME3",
+      "sku": "ME-EX01-1203",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "[ { \"code\": \"custom\", \"path\": [ \"specs\" ], \"message\": \"At least one verified value is required\" } ]"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "vault-x",
+      "sourceUrl": "https://us.vaultx.com/products/12-pocket-exo-tec-zip-binder-me4",
+      "brand": "Vault X",
+      "title": "12-Pocket Exo-Tec® Zip Binder ME4",
+      "sku": "ME-EX01-1204",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "[ { \"code\": \"custom\", \"path\": [ \"specs\" ], \"message\": \"At least one verified value is required\" } ]"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "vault-x",
+      "sourceUrl": "https://us.vaultx.com/products/12-pocket-exo-tec-zip-binder-me5",
+      "brand": "Vault X",
+      "title": "12-Pocket Exo-Tec® Zip Binder ME5",
+      "sku": "ME-EX01-1205U",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "[ { \"code\": \"custom\", \"path\": [ \"specs\" ], \"message\": \"At least one verified value is required\" } ]"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "vault-x",
+      "sourceUrl": "https://us.vaultx.com/products/12-pocket-exo-tec-zip-binder-metallic-green",
+      "brand": "Vault X",
+      "title": "12-Pocket Exo-Tec Zip Binder Metallic Green",
+      "sku": "VX-EX01-12GNMT",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "[ { \"code\": \"custom\", \"path\": [ \"specs\" ], \"message\": \"At least one verified value is required\" } ]"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "vault-x",
+      "sourceUrl": "https://us.vaultx.com/products/12-pocket-exo-tec-zip-binder-metallic-red",
+      "brand": "Vault X",
+      "title": "12-Pocket Exo-Tec® Zip Binder Metallic Red",
+      "sku": "VX-EX01-12RDMT",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "[ { \"code\": \"custom\", \"path\": [ \"specs\" ], \"message\": \"At least one verified value is required\" } ]"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "vault-x",
+      "sourceUrl": "https://us.vaultx.com/products/12-pocket-exo-tec-zip-binder-mint-green",
+      "brand": "Vault X",
+      "title": "12-Pocket Exo-Tec® Zip Binder Mint Green",
+      "sku": "VX-EX01-12MGNP",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "[ { \"code\": \"custom\", \"path\": [ \"specs\" ], \"message\": \"At least one verified value is required\" } ]"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "vault-x",
+      "sourceUrl": "https://us.vaultx.com/products/12-pocket-exo-tec-zip-binder-neon-blue",
+      "brand": "Vault X",
+      "title": "12-Pocket Exo-Tec® Zip Binder Neon Blue",
+      "sku": "VX-EX01-12MBLN",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "[ { \"code\": \"custom\", \"path\": [ \"specs\" ], \"message\": \"At least one verified value is required\" } ]"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "vault-x",
+      "sourceUrl": "https://us.vaultx.com/products/12-pocket-exo-tec-zip-binder-neon-green",
+      "brand": "Vault X",
+      "title": "12-Pocket Exo-Tec® Zip Binder Neon Green",
+      "sku": "VX-EX01-12MGNN",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "[ { \"code\": \"custom\", \"path\": [ \"specs\" ], \"message\": \"At least one verified value is required\" } ]"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "vault-x",
+      "sourceUrl": "https://us.vaultx.com/products/12-pocket-exo-tec-zip-binder-neon-orange",
+      "brand": "Vault X",
+      "title": "12-Pocket Exo-Tec® Zip Binder Neon Orange",
+      "sku": "VX-EX01-12MORN",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "[ { \"code\": \"custom\", \"path\": [ \"specs\" ], \"message\": \"At least one verified value is required\" } ]"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "vault-x",
+      "sourceUrl": "https://us.vaultx.com/products/12-pocket-exo-tec-zip-binder-neon-pink",
+      "brand": "Vault X",
+      "title": "12-Pocket Exo-Tec® Zip Binder Neon Pink",
+      "sku": "VX-EX01-12MPKN",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "[ { \"code\": \"custom\", \"path\": [ \"specs\" ], \"message\": \"At least one verified value is required\" } ]"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "vault-x",
+      "sourceUrl": "https://us.vaultx.com/products/12-pocket-exo-tec-zip-binder-neon-yellow",
+      "brand": "Vault X",
+      "title": "12-Pocket Exo-Tec® Zip Binder Neon Yellow",
+      "sku": "VX-EX01-12MYLN",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "[ { \"code\": \"custom\", \"path\": [ \"specs\" ], \"message\": \"At least one verified value is required\" } ]"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "vault-x",
+      "sourceUrl": "https://us.vaultx.com/products/12-pocket-exo-tec-zip-binder-pastel-blue",
+      "brand": "Vault X",
+      "title": "12-Pocket Exo-Tec® Zip Binder Pastel Blue",
+      "sku": "VX-EX01-12MBLP",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "[ { \"code\": \"custom\", \"path\": [ \"specs\" ], \"message\": \"At least one verified value is required\" } ]"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "vault-x",
+      "sourceUrl": "https://us.vaultx.com/products/12-pocket-exo-tec-zip-binder-pastel-yellow",
+      "brand": "Vault X",
+      "title": "12-Pocket Exo-Tec® Zip Binder Pastel Yellow",
+      "sku": "VX-EX01-12MYLP",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "[ { \"code\": \"custom\", \"path\": [ \"specs\" ], \"message\": \"At least one verified value is required\" } ]"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "vault-x",
+      "sourceUrl": "https://us.vaultx.com/products/12-pocket-exo-tec-zip-binder-set1",
+      "brand": "Vault X",
+      "title": "12-Pocket Exo-Tec® Zip Binder SET1",
+      "sku": "DL-EX01-1201",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "[ { \"code\": \"custom\", \"path\": [ \"specs\" ], \"message\": \"At least one verified value is required\" } ]"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "bcw",
+      "sourceUrl": "https://www.bcwsupplies.com/100-count-card-sleeve-and-toploader-combo-pack",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "bcw",
+      "sourceUrl": "https://www.bcwsupplies.com/2-row-coin-snap-box",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "bcw",
+      "sourceUrl": "https://www.bcwsupplies.com/200-count-card-sleeve-and-toploader-combo-pack",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "bcw",
+      "sourceUrl": "https://www.bcwsupplies.com/2x2-coin-snap-dime-black",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "bcw",
+      "sourceUrl": "https://www.bcwsupplies.com/2x2-coin-snap-dollar-black",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "bcw",
+      "sourceUrl": "https://www.bcwsupplies.com/2x2-coin-snap-half-dollar-black",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "bcw",
+      "sourceUrl": "https://www.bcwsupplies.com/2x2-coin-snap-nickel-black",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "bcw",
+      "sourceUrl": "https://www.bcwsupplies.com/2x2-coin-snap-penny-black",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "bcw",
+      "sourceUrl": "https://www.bcwsupplies.com/2x2-coin-snap-quarter-black",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "bcw",
+      "sourceUrl": "https://www.bcwsupplies.com/2x2-coin-snap-small-dollar-black",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "bcw",
+      "sourceUrl": "https://www.bcwsupplies.com/3x4-thick-card-topload-holder-108-pt",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "bcw",
+      "sourceUrl": "https://www.bcwsupplies.com/3x4-thick-card-topload-holder-138-pt",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "bcw",
+      "sourceUrl": "https://www.bcwsupplies.com/3x4-thick-card-topload-holder-168-pt",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "bcw",
+      "sourceUrl": "https://www.bcwsupplies.com/3x4-thick-card-topload-holder-197-pt",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "bcw",
+      "sourceUrl": "https://www.bcwsupplies.com/3x4-thick-card-topload-holder-240-pt",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "bcw",
+      "sourceUrl": "https://www.bcwsupplies.com/3x4-thick-card-topload-holder-360-pt",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "bcw",
+      "sourceUrl": "https://www.bcwsupplies.com/3x4-thick-card-topload-holder-79-pt",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "bcw",
+      "sourceUrl": "https://www.bcwsupplies.com/3x4-topload-card-holder",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "bcw",
+      "sourceUrl": "https://www.bcwsupplies.com/3x4-topload-card-holder-59-pt",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "bcw",
+      "sourceUrl": "https://www.bcwsupplies.com/3x4-topload-card-holder-black-border",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "cardboard-gold",
+      "sourceUrl": "https://www.cardboardgold.com/3x4-top-load-sleeve-100ct.html",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "cardboard-gold",
+      "sourceUrl": "https://www.cardboardgold.com/card-saver-1-sleeves.html",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "cardboard-gold",
+      "sourceUrl": "https://www.cardboardgold.com/card-saver-1.html",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "cardboard-gold",
+      "sourceUrl": "https://www.cardboardgold.com/card-saver-2.html",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "cardboard-gold",
+      "sourceUrl": "https://www.cardboardgold.com/card-saver-3.html",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "cardboard-gold",
+      "sourceUrl": "https://www.cardboardgold.com/card-saver-4.html",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "cardboard-gold",
+      "sourceUrl": "https://www.cardboardgold.com/soft-card-sleeves.html",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "cardboard-gold",
+      "sourceUrl": "https://www.cardboardgold.com/top-load-3x4-3mm-120pt.html",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "cardboard-gold",
+      "sourceUrl": "https://www.cardboardgold.com/toploader-3x4-2mm-80point.html",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "cardboard-gold",
+      "sourceUrl": "https://www.cardboardgold.com/toploader-3x4-for-real-thick-cards-25mm-openning-342525.html",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "cardboard-gold",
+      "sourceUrl": "https://www.cardboardgold.com/toploader-3x4-for-standard-size-cards-25-c3425.html",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "cardboard-gold",
+      "sourceUrl": "https://www.cardboardgold.com/toploader-3x4-for-thick-cards-15mm-openning-341525.html",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "gamegenic",
+      "sourceUrl": "https://www.gamegenic.com/product/mini-american-card-holder-60/",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "gamegenic",
+      "sourceUrl": "https://www.gamegenic.com/product/premium-toploading-exoshields/",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "gamegenic",
+      "sourceUrl": "https://www.gamegenic.com/product/prime-d-ring-binder/",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "gamegenic",
+      "sourceUrl": "https://www.gamegenic.com/product/prime-playset-d-ring-binder/",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "gamegenic",
+      "sourceUrl": "https://www.gamegenic.com/product/ultrasonic-9-pocket-pages-side-loading-10-pages-bag/",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "gamegenic",
+      "sourceUrl": "https://www.gamegenic.com/product/ultrasonic-9-pocket-pages-side-loading-50-pages-display/",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "gamegenic",
+      "sourceUrl": "https://www.gamegenic.com/product/ultrasonic-9-pocket-pages-top-loading-10-pages-bag/",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "gamegenic",
+      "sourceUrl": "https://www.gamegenic.com/product/ultrasonic-9-pocket-pages-top-loading-50-pages-display/",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "gamegenic",
+      "sourceUrl": "https://www.gamegenic.com/product/zip-up-ring-binder-slim/",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "lighthouse",
+      "sourceUrl": "https://www.lighthouse.us/coin-album-for-up-to-200-coin-flips.html",
+      "brand": "LIGHTHOUSE",
+      "title": "Coin Album for up to 200 Coin Flips",
+      "sku": "345988",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "[ { \"code\": \"custom\", \"path\": [ \"specs\" ], \"message\": \"At least one verified value is required\" } ]"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "lighthouse",
+      "sourceUrl": "https://www.lighthouse.us/coin-album-vista-for-euros-volume-2-new-members.html",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "lighthouse",
+      "sourceUrl": "https://www.lighthouse.us/coin-capsules-for-one-euro-coin-set.html",
+      "brand": "LIGHTHOUSE",
+      "title": "Coin Capsules for one Euro Coin set",
+      "sku": "302469",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "[ { \"code\": \"custom\", \"path\": [ \"specs\" ], \"message\": \"At least one verified value is required\" } ]"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "lighthouse",
+      "sourceUrl": "https://www.lighthouse.us/coin-sheets-optima.html",
+      "brand": "",
+      "title": "",
+      "sku": "",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "No verified Product with SKU or MPN found"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "lighthouse",
+      "sourceUrl": "https://www.lighthouse.us/double-pocket-coin-flips-2x2.html",
+      "brand": "LIGHTHOUSE",
+      "title": "Double pocket coin flips 2x2\"",
+      "sku": "302448",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "[ { \"code\": \"custom\", \"path\": [ \"specs\" ], \"message\": \"At least one verified value is required\" } ]"
+    },
+    {
+      "status": "rejected",
+      "sourceId": "lighthouse",
+      "sourceUrl": "https://www.lighthouse.us/numis-coin-sheets-1-space-for-coin-sets.html",
+      "brand": "LIGHTHOUSE",
+      "title": "NUMIS Coin Sheets 1 space for Coin Sets",
+      "sku": "304653",
+      "reasons": [
+        "parse-failed"
+      ],
+      "detail": "[ { \"code\": \"custom\", \"path\": [ \"specs\" ], \"message\": \"At least one verified value is required\" } ]"
+    }
+  ],
+  "rejectionSummary": {
+    "fetch-failed": 1,
+    "parse-failed": 87
+  }
+}

@@ -7,6 +7,7 @@ import {
 import {
   createDiscoveryFetcher,
   validateDiscoveryUrl,
+  validateSitemapDiscoveryUrl,
 } from "@/scripts/catalog/discovery/fetcher";
 import { discoverProductUrls } from "@/scripts/catalog/discovery/sitemap";
 
@@ -352,6 +353,31 @@ describe("sitemap product discovery", () => {
       .join("")}</sitemapindex>`;
   }
 
+  it("recurses Shopify-style sitemap children with bounded query strings", async () => {
+    const root = `${origin}/sitemap.xml`;
+    const child = `${origin}/sitemap_products_1.xml?from=1&to=99`;
+    const { fetcher, requested } = fixtureFetcher({
+      [root]: sitemapIndex(child),
+      [child]: urlSet(`${origin}/products/card-sleeves`),
+    });
+
+    await expect(
+      discoverProductUrls(makeSource(), allowAllRobots, fetcher),
+    ).resolves.toEqual([`${origin}/products/card-sleeves`]);
+    expect(requested).toContain(child);
+  });
+
+  it("still excludes product URLs with query strings", async () => {
+    const root = `${origin}/sitemap.xml`;
+    const { fetcher } = fixtureFetcher({
+      [root]: urlSet(`${origin}/products/card-sleeves?variant=1`),
+    });
+
+    await expect(
+      discoverProductUrls(makeSource(), allowAllRobots, fetcher),
+    ).resolves.toEqual([]);
+  });
+
   it("reads namespace-prefixed URL sets", async () => {
     const root = `${origin}/sitemap.xml`;
     const { fetcher } = fixtureFetcher({
@@ -524,5 +550,53 @@ describe("sitemap product discovery", () => {
         fetcher,
       ),
     ).resolves.toEqual([]);
+  });
+});
+
+describe("validateSitemapDiscoveryUrl", () => {
+  it("accepts same-origin sitemap URLs with bounded query strings", () => {
+    expect(
+      validateSitemapDiscoveryUrl(
+        `${origin}/sitemap_products_1.xml?from=123&to=456`,
+        origin,
+      ).href,
+    ).toBe(`${origin}/sitemap_products_1.xml?from=123&to=456`);
+  });
+
+  it.each([
+    ["https://other.example/sitemap.xml?from=1", "cross origin"],
+    [`https://user:pass@catalog.example/sitemap.xml?from=1`, "credentials"],
+    [`${origin}/sitemap.xml?from=1#frag`, "fragment"],
+    [`${origin}/sitemap.xml?from=%2e%2e`, "encoded traversal"],
+    [`${origin}/sitemap.xml?redirect=https://evil.example/`, "exotic query"],
+    [`${origin}/checkout/sitemap.xml?from=1`, "denied path"],
+    ["http://catalog.example/sitemap.xml?from=1", "plain http"],
+  ])("rejects %s (%s)", (url) => {
+    expect(() => validateSitemapDiscoveryUrl(url, origin)).toThrow();
+  });
+
+  it("keeps the strict product validator rejecting query strings", () => {
+    expect(() =>
+      validateDiscoveryUrl(`${origin}/products/card-sleeves?variant=1`, origin),
+    ).toThrow();
+  });
+
+  it("lets the live fetcher fetch sitemap URLs only in sitemap mode", async () => {
+    const url = new URL(`${origin}/sitemap_products_1.xml?from=1&to=9`);
+    const calls: string[] = [];
+    const fetcher = createDiscoveryFetcher(makeSource(), allowAllRobots, {
+      fetch: async (input) => {
+        calls.push(String(input));
+        return response("<urlset></urlset>");
+      },
+      now: () => 0,
+      sleep: async () => undefined,
+    });
+
+    await expect(fetcher.text(url)).rejects.toThrow();
+    await expect(fetcher.text(url, { kind: "sitemap" })).resolves.toBe(
+      "<urlset></urlset>",
+    );
+    expect(calls).toEqual([url.href]);
   });
 });

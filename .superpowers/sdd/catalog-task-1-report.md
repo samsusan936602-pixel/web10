@@ -99,3 +99,58 @@ Additional checks: `git diff --check` passed, `npm ls --all` exited 0, `npm audi
 - The records reference planned local product image paths required by the schema, but C1 adds no image files, copied media, licensed media, or generated media. Media production remains C2.
 - C1 validates the concept catalog at runtime but does not add the later production-import gate. The implementation plan assigns rejection of generated concepts in production to the ingestion phase.
 - Playwright emitted the existing environment warning that `NO_COLOR` is ignored when `FORCE_COLOR` is set; both browser projects and the full QA command still exited successfully.
+
+## C1 review-fix evidence
+
+The review fixes preserved the approved `Product` fields while making rights and inventory state type-safe with discriminated unions. Generated and imported provenance now select distinct canonical source and local-media schemas. Reusable trimmed known-value schemas reject blank values and the common sentinels `unknown`, `n/a`, `not available`, `tbd`, `to be determined`, `unspecified`, and `pending` across critical specifications, option names and values, media alt text, and source/evidence identifiers.
+
+Focused RED was recorded before the schema changes:
+
+```text
+npm test -- tests/unit/product-schema.test.ts
+Test Files: 1 failed
+Tests: 39 failed, 28 passed, 67 total
+```
+
+The expected failures covered media edges below 1600 pixels; empty, traversal, encoded-traversal, nested, mixed-separator, and wrong-directory generated/imported media; blank/sentinel critical values and provenance; trimming; malformed internal sources; inconsistent inventory; and a future UTC verification date.
+
+Focused GREEN and standalone type validation:
+
+```text
+npm test -- tests/unit/product-schema.test.ts
+Test Files: 1 passed
+Tests: 67 passed
+
+npm run typecheck
+Next route type generation: PASS
+tsc --noEmit: PASS
+```
+
+The generated catalog was seeded twice after the final schema refactor. Both runs parsed successfully and produced the original committed bytes, so `src/data/catalog.generated.json` has no diff:
+
+```text
+SHA-256 run 1: 94711F102CD1B52E7984B81D664085FE93FCB20228B75B2D1B47B83CB443F7C6
+SHA-256 run 2: 94711F102CD1B52E7984B81D664085FE93FCB20228B75B2D1B47B83CB443F7C6
+Bytes run 1: 20082
+Bytes run 2: 20082
+Records: 10
+Featured: 8
+Approved illustrative in-stock/50 demo inventory: valid
+Runtime JSON boundary parse: valid
+```
+
+Final runtime-critical project gate:
+
+```text
+npm run qa: exit 0
+ESLint: PASS
+Next route type generation and TypeScript: PASS
+Vitest: 6 files, 95 tests passed
+Next production build: PASS; `/` prerendered as static content
+Playwright: Desktop Chrome and Pixel 7, 2/2 passed
+Port 3000 listeners before QA: 0
+Port 3000 listeners after QA: 0
+git diff --check: PASS (Windows line-ending notices only)
+```
+
+Playwright again emitted the existing `NO_COLOR`/`FORCE_COLOR` environment warning; both browser projects and the complete QA command exited successfully. No C2 media files or work were added.

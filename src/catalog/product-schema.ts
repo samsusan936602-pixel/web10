@@ -13,105 +13,157 @@ const moneySchema = z.object({
   currency: z.literal("USD"),
 });
 
-const mediaSchema = z.object({
-  src: z.string().regex(/^\/(?:images\/products|media\/products\/imported)\//),
-  width: z.number().int().positive(),
-  height: z.number().int().positive(),
-  alt: z.string().min(12),
-});
+const unavailableValues = new Set([
+  "unknown",
+  "n/a",
+  "not available",
+  "tbd",
+  "to be determined",
+  "unspecified",
+  "pending",
+]);
 
-export const variantSchema = z.object({
+function knownValueString(minimumLength = 1) {
+  return z
+    .string()
+    .trim()
+    .min(minimumLength)
+    .refine((value) => !unavailableValues.has(value.toLowerCase()), {
+      message: "A verified value is required",
+    });
+}
+
+export const knownValueStringSchema = knownValueString();
+
+const variantFields = {
   id: z.string().min(3),
   sku: z.string().min(2).regex(/^\S+$/),
   title: z.string().min(1),
-  options: z.record(z.string(), z.string()),
+  options: z.record(knownValueStringSchema, knownValueStringSchema),
   price: moneySchema,
   compareAtPrice: moneySchema.nullable(),
-  inventoryStatus: z.enum(["in-stock", "low-stock", "out-of-stock"]),
-  availableQuantity: z.number().int().nonnegative(),
+};
+
+export const variantSchema = z.discriminatedUnion("inventoryStatus", [
+  z.object({
+    ...variantFields,
+    inventoryStatus: z.literal("in-stock"),
+    availableQuantity: z.number().int().positive(),
+  }),
+  z.object({
+    ...variantFields,
+    inventoryStatus: z.literal("low-stock"),
+    availableQuantity: z.number().int().positive(),
+  }),
+  z.object({
+    ...variantFields,
+    inventoryStatus: z.literal("out-of-stock"),
+    availableQuantity: z.literal(0),
+  }),
+]);
+
+const safeImageFilename =
+  "[a-z0-9]+(?:[._-][a-z0-9]+)*\\.(?:avif|jpe?g|png|webp)";
+
+const mediaFields = {
+  width: z.number().int().min(1600),
+  height: z.number().int().min(1600),
+  alt: knownValueString(12),
+};
+
+const generatedMediaSchema = z.object({
+  src: z.string().regex(new RegExp(`^/images/products/${safeImageFilename}$`)),
+  ...mediaFields,
 });
 
-export const productSchema = z
-  .object({
-    id: z.string().min(3),
-    handle: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
-    title: z.string().min(3),
-    description: z.string().min(30),
-    category: categorySchema,
-    tags: z.array(z.string()).min(1),
-    featured: z.boolean(),
-    options: z.array(
-      z.object({ name: z.string(), values: z.array(z.string()).min(1) }),
-    ),
-    variants: z.array(variantSchema).min(1),
-    materials: z.array(z.string()).min(1),
-    dimensions: z.object({
-      widthMm: z.number().positive(),
-      heightMm: z.number().positive(),
-      depthMm: z.number().positive(),
-    }),
-    capacity: z.string().min(1),
-    compatibility: z.array(z.string()).min(1),
-    protectionFeatures: z.array(z.string()).min(1),
-    careInstructions: z.array(z.string()).min(1),
-    warnings: z.array(z.string()),
-    media: z.array(mediaSchema).min(1),
-    sourceMetadata: z.object({
-      source: z.string().min(2),
-      sourceProductId: z.string().min(1).optional(),
-      sourceUrl: z.union([z.url(), z.string().startsWith("internal://")]),
-      authorizationEvidence: z.string().min(8).optional(),
-    }),
-    rightsStatus: z.enum([
-      "owned-generated",
-      "owned-import",
-      "licensed-import",
-    ]),
-    lastVerifiedAt: z.iso.date(),
-  })
-  .superRefine((product, context) => {
-    const imported =
-      product.rightsStatus === "owned-import" ||
-      product.rightsStatus === "licensed-import";
+const importedMediaSchema = z.object({
+  src: z
+    .string()
+    .regex(new RegExp(`^/media/products/imported/${safeImageFilename}$`)),
+  ...mediaFields,
+});
 
-    if (
-      imported &&
-      (!product.sourceMetadata.sourceProductId ||
-        !product.sourceMetadata.authorizationEvidence ||
-        !product.sourceMetadata.sourceUrl.startsWith("https://"))
-    ) {
-      context.addIssue({
-        code: "custom",
-        path: ["sourceMetadata"],
-        message:
-          "Imported products require an HTTPS source, source product ID, and authorization evidence",
-      });
-    }
+const internalSourceUrlSchema = z.string().regex(
+  /^internal:\/\/[a-z0-9]+(?:[.-][a-z0-9]+)*(?:\/[a-z0-9]+(?:[._-][a-z0-9]+)*)*$/,
+  "Generated concepts require a canonical internal source record",
+);
 
-    if (
-      imported &&
-      product.media.some(
-        (item) => !item.src.startsWith("/media/products/imported/"),
-      )
-    ) {
-      context.addIssue({
-        code: "custom",
-        path: ["media"],
-        message: "Imported products require reviewed local imported media",
-      });
-    }
-
-    if (
-      !imported &&
-      !product.sourceMetadata.sourceUrl.startsWith("internal://")
-    ) {
-      context.addIssue({
-        code: "custom",
-        path: ["sourceMetadata", "sourceUrl"],
-        message: "Generated concepts require an internal source record",
-      });
-    }
+const httpsSourceUrlSchema = z
+  .url()
+  .refine((value) => value.startsWith("https://"), {
+    message: "Imported products require an HTTPS source URL",
   });
+
+const generatedSourceMetadataSchema = z.object({
+  source: knownValueString(2),
+  sourceProductId: knownValueString().optional(),
+  sourceUrl: internalSourceUrlSchema,
+  authorizationEvidence: knownValueString(8).optional(),
+});
+
+const importedSourceMetadataSchema = z.object({
+  source: knownValueString(2),
+  sourceProductId: knownValueString(),
+  sourceUrl: httpsSourceUrlSchema,
+  authorizationEvidence: knownValueString(8),
+});
+
+const productFields = {
+  id: z.string().min(3),
+  handle: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+  title: z.string().min(3),
+  description: z.string().min(30),
+  category: categorySchema,
+  tags: z.array(z.string()).min(1),
+  featured: z.boolean(),
+  options: z.array(
+    z.object({
+      name: knownValueStringSchema,
+      values: z.array(knownValueStringSchema).min(1),
+    }),
+  ),
+  variants: z.array(variantSchema).min(1),
+  materials: z.array(knownValueStringSchema).min(1),
+  dimensions: z.object({
+    widthMm: z.number().positive(),
+    heightMm: z.number().positive(),
+    depthMm: z.number().positive(),
+  }),
+  capacity: knownValueStringSchema,
+  compatibility: z.array(knownValueStringSchema).min(1),
+  protectionFeatures: z.array(knownValueStringSchema).min(1),
+  careInstructions: z.array(knownValueStringSchema).min(1),
+  warnings: z.array(z.string()),
+};
+
+const lastVerifiedAtSchema = z.iso.date().refine(
+  (value) => value <= new Date().toISOString().slice(0, 10),
+  "Verification date cannot be in the future",
+);
+
+export const productSchema = z.discriminatedUnion("rightsStatus", [
+  z.object({
+    ...productFields,
+    media: z.array(generatedMediaSchema).min(1),
+    sourceMetadata: generatedSourceMetadataSchema,
+    rightsStatus: z.literal("owned-generated"),
+    lastVerifiedAt: lastVerifiedAtSchema,
+  }),
+  z.object({
+    ...productFields,
+    media: z.array(importedMediaSchema).min(1),
+    sourceMetadata: importedSourceMetadataSchema,
+    rightsStatus: z.literal("owned-import"),
+    lastVerifiedAt: lastVerifiedAtSchema,
+  }),
+  z.object({
+    ...productFields,
+    media: z.array(importedMediaSchema).min(1),
+    sourceMetadata: importedSourceMetadataSchema,
+    rightsStatus: z.literal("licensed-import"),
+    lastVerifiedAt: lastVerifiedAtSchema,
+  }),
+]);
 
 export const catalogSchema = z
   .array(productSchema)

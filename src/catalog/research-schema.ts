@@ -176,11 +176,26 @@ const accompanimentFillerPathTokens = new Set([
   "actual",
   "an",
   "bonus",
+  "dozen",
+  "eight",
+  "five",
+  "four",
   "free",
+  "nine",
   "of",
+  "one",
   "real",
+  "seven",
+  "six",
+  "ten",
   "the",
+  "three",
+  "two",
 ]);
+
+function isAccompanimentFillerPathToken(token: string) {
+  return accompanimentFillerPathTokens.has(token) || /^\d+$/u.test(token);
+}
 
 const prohibitedAccompanimentSequences = Array.from(
   collectiblePathTokens,
@@ -358,8 +373,10 @@ export function isProhibitedCatalogCandidatePath(path: string) {
       cursor += 1
     ) {
       const candidate = pathTokens[cursor];
-      if (collectiblePathTokens.has(candidate)) return true;
-      if (!accompanimentFillerPathTokens.has(candidate)) return false;
+      if (collectiblePathTokens.has(candidate)) {
+        return pathTokens[cursor + 1] !== "capacity";
+      }
+      if (!isAccompanimentFillerPathToken(candidate)) return false;
     }
 
     return false;

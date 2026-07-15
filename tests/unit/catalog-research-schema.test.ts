@@ -294,6 +294,13 @@ const sixthReviewerAccompanimentMutations = [
   "cards-loaded",
 ] as const;
 
+const seventhReviewerQuantityAccompanimentMutations = [
+  "bundle-of-2-cards",
+  "includes-one-card",
+  "with-2-free-cards",
+  "contains-three-cards",
+] as const;
+
 const fifthReviewerDeniedRoutePaths = [
   "/cartarchive",
   "/checkoutresume",
@@ -382,6 +389,13 @@ const enabledSourceFifthReviewerMutationPaths =
 const enabledSourceSixthReviewerMutationPaths =
   enabledSourceReviewerMutationPathBuilders.flatMap(({ sourceId, makePath }) =>
     sixthReviewerAccompanimentMutations.map(
+      (mutation) => [sourceId, makePath(mutation)] as const,
+    ),
+  );
+
+const enabledSourceSeventhReviewerMutationPaths =
+  enabledSourceReviewerMutationPathBuilders.flatMap(({ sourceId, makePath }) =>
+    seventhReviewerQuantityAccompanimentMutations.map(
       (mutation) => [sourceId, makePath(mutation)] as const,
     ),
   );
@@ -820,6 +834,14 @@ describe("sourceRegistrySchema", () => {
     expect(isDeniedProductPath(path)).toBe(true);
   });
 
+  it.each(seventhReviewerQuantityAccompanimentMutations.flatMap((mutation) => [
+    `/card-holder-${mutation}`,
+    `/${mutation}-card-holder`,
+  ]))("centrally rejects quantity accompaniment %s", (path) => {
+    expect(isProhibitedCatalogCandidatePath(path)).toBe(true);
+    expect(isDeniedProductPath(path)).toBe(true);
+  });
+
   it.each([
     "/products/generic-card-storage-sleeves",
     "/products/storage-for-generic-card-sleeves",
@@ -866,6 +888,7 @@ describe("sourceRegistrySchema", () => {
     ...enabledSourceFourthReviewerMutationPaths,
     ...enabledSourceFifthReviewerMutationPaths,
     ...enabledSourceSixthReviewerMutationPaths,
+    ...enabledSourceSeventhReviewerMutationPaths,
   ])("%s directly rejects fourth-review path %s", (sourceId, path) => {
     expect(sourcePatternMatches(sourceId, path)).toBe(false);
   });
@@ -879,6 +902,13 @@ describe("sourceRegistrySchema", () => {
   ])("%s keeps incidental-substring control %s", (sourceId, path) => {
     expect(isProhibitedCatalogCandidatePath(path)).toBe(false);
     expect(sourcePatternMatches(sourceId, path)).toBe(true);
+  });
+
+  it("keeps a source-level card-capacity control", () => {
+    const path = "/products/soft-trading-card-sleeves-with-100-card-capacity";
+
+    expect(isProhibitedCatalogCandidatePath(path)).toBe(false);
+    expect(sourcePatternMatches("ultra-pro", path)).toBe(true);
   });
 
   it("keeps Gamegenic's reviewed trailing slash mandatory", () => {

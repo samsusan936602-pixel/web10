@@ -1,4 +1,5 @@
-import { load } from "cheerio";
+import { load, type CheerioAPI } from "cheerio";
+import type { AnyNode } from "domhandler";
 
 type PlainRecord = Record<string, unknown>;
 
@@ -26,6 +27,88 @@ const maxGraphNodes = 500;
 const unavailable =
   /^(?:unknown|n\/?a|not available|tbd|to be determined|unspecified|pending)$/iu;
 const dangerousKeys = new Set(["__proto__", "constructor", "prototype"]);
+const prohibitedFactLabelTokens = new Set([
+  "customer",
+  "description",
+  "faq",
+  "faqs",
+  "marketing",
+  "photo",
+  "photos",
+  "rating",
+  "ratings",
+  "recommendation",
+  "recommendations",
+  "review",
+  "reviews",
+  "story",
+  "testimonial",
+  "testimonials",
+]);
+const prohibitedContainerTokens = new Set([
+  "faq",
+  "faqs",
+  "photo",
+  "photos",
+  "rating",
+  "ratings",
+  "recommendation",
+  "recommendations",
+  "review",
+  "reviews",
+  "testimonial",
+  "testimonials",
+  "ugc",
+  "usercontent",
+]);
+const factualLabelAliases = new Map<string, string>([
+  ["dimension", "Dimensions"],
+  ["dimensions", "Dimensions"],
+  ["overall dimensions", "Dimensions"],
+  ["product dimension", "Dimensions"],
+  ["product dimensions", "Dimensions"],
+  ["width", "Width"],
+  ["product width", "Width"],
+  ["height", "Height"],
+  ["product height", "Height"],
+  ["depth", "Depth"],
+  ["product depth", "Depth"],
+  ["thickness", "Thickness"],
+  ["product thickness", "Thickness"],
+  ["size", "Size"],
+  ["product size", "Size"],
+  ["material", "Material"],
+  ["materials", "Material"],
+  ["product material", "Material"],
+  ["product materials", "Material"],
+  ["capacity", "Capacity"],
+  ["card capacity", "Capacity"],
+  ["storage capacity", "Capacity"],
+  ["count", "Count"],
+  ["item count", "Count"],
+  ["piece count", "Count"],
+  ["pack count", "Pack quantity"],
+  ["pack qty", "Pack quantity"],
+  ["pack quantity", "Pack quantity"],
+  ["quantity per pack", "Pack quantity"],
+  ["units per pack", "Pack quantity"],
+  ["compatibility", "Compatibility"],
+  ["compatible with", "Compatibility"],
+  ["card compatibility", "Compatibility"],
+  ["fit", "Compatibility"],
+  ["fits", "Compatibility"],
+  ["card type", "Card type"],
+  ["card types", "Card type"],
+  ["finish", "Finish"],
+  ["surface finish", "Finish"],
+  ["color", "Color"],
+  ["colour", "Color"],
+  ["uv", "UV protection"],
+  ["uv blocking", "UV protection"],
+  ["uv protection", "UV protection"],
+  ["uv resistance", "UV protection"],
+  ["uv resistant", "UV protection"],
+]);
 
 function isPlainRecord(value: unknown): value is PlainRecord {
   if (value === null || typeof value !== "object" || Array.isArray(value)) {
@@ -42,6 +125,51 @@ function factualText(value: unknown) {
     .replace(/\s+/gu, " ")
     .trim();
   return text !== "" && !unavailable.test(text) ? text : null;
+}
+
+function semanticTokens(value: string) {
+  return (
+    value
+      .replace(/([A-Z]+)([A-Z][a-z])/gu, "$1 $2")
+      .replace(/([a-z0-9])([A-Z])/gu, "$1 $2")
+      .toLowerCase()
+      .match(/[a-z0-9]+/gu) ?? []
+  );
+}
+
+function normalizedSemanticText(value: string) {
+  return semanticTokens(value).join(" ");
+}
+
+function hasProhibitedContainerSemantics(element: AnyNode) {
+  if (!("attribs" in element) || !element.attribs) return false;
+  const semanticValues: string[] = [];
+  for (const [name, value] of Object.entries(element.attribs)) {
+    if (name === "class" || name === "id" || name.startsWith("data-")) {
+      semanticValues.push(name, value);
+    }
+  }
+  const tokens = semanticTokens(semanticValues.join(" "));
+  const tokenSet = new Set(tokens);
+  return (
+    tokens.some((token) => prohibitedContainerTokens.has(token)) ||
+    (tokenSet.has("related") &&
+      (tokenSet.has("product") || tokenSet.has("products"))) ||
+    (tokenSet.has("customer") &&
+      (tokenSet.has("photo") ||
+        tokenSet.has("photos") ||
+        tokenSet.has("review") ||
+        tokenSet.has("reviews"))) ||
+    (tokenSet.has("user") && tokenSet.has("content"))
+  );
+}
+
+export function removeProhibitedDomSubtrees($: CheerioAPI) {
+  const prohibited: AnyNode[] = [];
+  $("*").each((_index, element) => {
+    if (hasProhibitedContainerSemantics(element)) prohibited.push(element);
+  });
+  for (const element of prohibited) $(element).remove();
 }
 
 function hasProductType(value: unknown) {
@@ -113,15 +241,66 @@ function values(value: unknown) {
   return Array.isArray(value) ? value : value === undefined ? [] : [value];
 }
 
-function addFact(
+function normalizedFactualLabel(value: unknown) {
+  const label = factualText(value);
+  if (!label) throw new Error("Verified factual label required");
+  const tokens = semanticTokens(label);
+  if (tokens.some((token) => prohibitedFactLabelTokens.has(token))) {
+    throw new Error(`Prohibited factual label: ${label}`);
+  }
+  const canonical = factualLabelAliases.get(normalizedSemanticText(label));
+  if (!canonical) throw new Error(`Unsupported factual label: ${label}`);
+  return canonical;
+}
+
+function boundedFactualValue(label: string, value: unknown) {
+  const fact = factualText(value);
+  if (!fact) throw new Error(`Verified factual value required for ${label}`);
+  const tokens = semanticTokens(fact);
+  if (label === "UV protection") {
+    const uvMatch =
+      /^(?:yes|no|none|uv[ -]?(?:blocking|protected|protection|resistance|resistant)|(\d{1,3}(?:\.\d+)?)% (?:uv )?(?:blocking|protection|resistance))$/iu.exec(
+        fact,
+      );
+    if (!uvMatch || (uvMatch[1] !== undefined && Number(uvMatch[1]) > 100)) {
+      throw new Error("Explicit factual UV value required");
+    }
+  }
+  if (
+    fact.length > 160 ||
+    tokens.length > 20 ||
+    /https?:\/\//iu.test(fact) ||
+    tokens.some((token) =>
+      [
+        "amazing",
+        "best",
+        "exclusive",
+        "guarantee",
+        "guaranteed",
+        "innovative",
+        "love",
+        "loved",
+        "marketing",
+        "perfect",
+        "premium",
+        "superior",
+        "ultimate",
+      ].includes(token),
+    )
+  ) {
+    throw new Error(`Unbounded factual value for ${label}`);
+  }
+  return fact;
+}
+
+export function addReviewedFactualProperty(
   record: Record<string, string>,
   seenLabels: Map<string, string>,
   labelValue: unknown,
   factValue: unknown,
 ) {
-  const label = factualText(labelValue);
-  const value = factualText(factValue);
-  if (!label || !value) return;
+  const label = normalizedFactualLabel(labelValue);
+  const value = boundedFactualValue(label, factValue);
   if (dangerousKeys.has(label.toLowerCase())) {
     throw new Error("Malicious specification label rejected");
   }
@@ -143,7 +322,7 @@ function extractProperties(value: unknown) {
   const seen = new Map<string, string>();
   for (const property of values(value)) {
     if (!isPlainRecord(property)) continue;
-    addFact(record, seen, property.name, property.value);
+    addReviewedFactualProperty(record, seen, property.name, property.value);
   }
   return record;
 }
@@ -321,6 +500,7 @@ function extractProduct(node: PlainRecord): ExtractedProductFacts | null {
 
 export function extractProductJsonLd(html: string) {
   const $ = load(html);
+  removeProhibitedDomSubtrees($);
   const products: ExtractedProductFacts[] = [];
   const pageBudget = { nodes: 0 };
 

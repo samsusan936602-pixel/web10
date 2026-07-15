@@ -32,12 +32,12 @@ describe("extractProductJsonLd", () => {
         {
           sku: "OWN-SLV-100-STD",
           title: "Standard",
-          options: { Fit: "Standard card" },
+          options: { Compatibility: "Standard card" },
         },
         {
           sku: "OWN-SLV-100-TALL",
           title: "Tall",
-          options: { Fit: "Tall card" },
+          options: { Compatibility: "Tall card" },
         },
       ],
       remoteMedia: [
@@ -184,6 +184,110 @@ describe("extractProductJsonLd", () => {
     expect(() => extractProductJsonLd(maliciousKey)).toThrow(/malicious/i);
     expect(({} as { polluted?: boolean }).polluted).toBeUndefined();
   });
+
+  it("allows only normalized factual specification and variant-option labels", () => {
+    const html = `<script type="application/ld+json">${JSON.stringify({
+      "@type": "Product",
+      name: "Factual Label Fixture",
+      sku: "OWN-LABEL-1",
+      brand: "Fixture Works",
+      additionalProperty: [
+        { name: " product dimensions ", value: "3 × 4 in" },
+        { name: "WIDTH", value: "3 in" },
+        { name: "height", value: "4 in" },
+        { name: "depth", value: "1 in" },
+        { name: "thickness", value: "35 pt" },
+        { name: "size", value: "Standard" },
+        { name: "materials", value: "Polypropylene" },
+        { name: "capacity", value: "20 cards" },
+        { name: "count", value: "20" },
+        { name: "pack qty", value: "2" },
+        { name: "compatible with", value: "Standard cards" },
+        { name: "card type", value: "Trading card" },
+        { name: "finish", value: "Clear" },
+        { name: "colour", value: "Clear" },
+        { name: "UV protection", value: "99% UV blocking" },
+      ],
+      hasVariant: {
+        "@type": "Product",
+        name: "Blue",
+        sku: "OWN-LABEL-1-BLUE",
+        additionalProperty: [
+          { name: "color", value: "Blue" },
+          { name: "fit", value: "Standard card" },
+        ],
+      },
+    })}</script>`;
+
+    expect(extractProductJsonLd(html)[0]).toMatchObject({
+      specs: {
+        Dimensions: "3 × 4 in",
+        Width: "3 in",
+        Height: "4 in",
+        Depth: "1 in",
+        Thickness: "35 pt",
+        Size: "Standard",
+        Material: "Polypropylene",
+        Capacity: "20 cards",
+        Count: "20",
+        "Pack quantity": "2",
+        Compatibility: "Standard cards",
+        "Card type": "Trading card",
+        Finish: "Clear",
+        Color: "Clear",
+        "UV protection": "99% UV blocking",
+      },
+      variants: [
+        {
+          sku: "OWN-LABEL-1-BLUE",
+          options: { Color: "Blue", Compatibility: "Standard card" },
+        },
+      ],
+    });
+  });
+
+  it("rejects prohibited, unknown, and unbounded additionalProperty facts", () => {
+    const page = (name: string, value: string) =>
+      `<script type="application/ld+json">${JSON.stringify({
+        "@type": "Product",
+        name: "Rejected Fact Fixture",
+        sku: "OWN-REJECT-1",
+        brand: "Fixture Works",
+        additionalProperty: { name, value },
+      })}</script>`;
+
+    for (const label of [
+      "Customer review",
+      "Rating",
+      "Testimonial",
+      "Marketing story",
+      "Description",
+      "FAQ answer",
+      "Recommendation",
+      "Customer photo",
+    ]) {
+      expect(() => extractProductJsonLd(page(label, "Five stars"))).toThrow(
+        /prohibited factual label/i,
+      );
+    }
+    expect(() => extractProductJsonLd(page("Shelf appeal", "High"))).toThrow(
+      /unsupported factual label/i,
+    );
+    expect(() =>
+      extractProductJsonLd(
+        page(
+          "Material",
+          "This deliberately long invented paragraph contains far too many words to be a bounded specification value and continues with promotional narrative that cannot be treated as a verified factual product attribute in the research catalog.",
+        ),
+      ),
+    ).toThrow(/bounded factual value/i);
+    expect(() =>
+      extractProductJsonLd(page("UV protection", "Best protection ever")),
+    ).toThrow(/factual UV value/i);
+    expect(() => extractProductJsonLd(page("UV", "101% UV blocking"))).toThrow(
+      /factual UV value/i,
+    );
+  });
 });
 
 describe("parseProductPage", () => {
@@ -278,5 +382,90 @@ describe("parseProductPage", () => {
     expect(
       parseProductPage({ ...context, html: missingCurrency }).price,
     ).toBeNull();
+  });
+
+  it("removes compound prohibited subtrees before Product JSON-LD and specification parsing", () => {
+    const recommendedProduct = JSON.stringify({
+      "@type": "Product",
+      name: "Recommended Product",
+      sku: "OWN-REC-1",
+      brand: "Fixture Works",
+      additionalProperty: { name: "Material", value: "Recommendation" },
+    });
+    const canonicalProduct = JSON.stringify({
+      "@type": "Product",
+      name: "Canonical Product",
+      sku: "OWN-CANON-1",
+      brand: "Fixture Works",
+      additionalProperty: { name: "Material", value: "Acid-free board" },
+    });
+    const html = `
+      <section class="product-recommendations"><script type="application/ld+json">${recommendedProduct}</script></section>
+      <section id="customerReviews"><script type="application/ld+json">${recommendedProduct}</script></section>
+      <section data-section-type="related-products"><script type="application/ld+json">${recommendedProduct}</script></section>
+      <section class="FAQAccordion"><script type="application/ld+json">${recommendedProduct}</script></section>
+      <script type="application/ld+json">${canonicalProduct}</script>
+      <div data-product-specifications>
+        <table><tr><th>Material</th><td>Acid-free board <span class="customerReviews">Five stars</span><span data-section="testimonials">Loved it</span></td></tr></table>
+      </div>`;
+
+    const result = parseProductPage({ ...context, html });
+    expect(result.sku).toBe("OWN-CANON-1");
+    expect(result.specs.Material).toBe("Acid-free board");
+
+    expect(() =>
+      parseProductPage({
+        ...context,
+        html: `<section class="product-recommendations"><script type="application/ld+json">${recommendedProduct}</script></section>`,
+      }),
+    ).toThrow(/no verified Product/i);
+  });
+
+  it("fails closed for multiple distinct non-excluded Product identities", () => {
+    const product = (sku: string, title: string) =>
+      `<script type="application/ld+json">${JSON.stringify({
+        "@type": "Product",
+        name: title,
+        sku,
+        brand: "Fixture Works",
+        additionalProperty: { name: "Material", value: "Board" },
+      })}</script>`;
+
+    expect(() =>
+      parseProductPage({
+        ...context,
+        html: product("OWN-FIRST", "First") + product("OWN-SECOND", "Second"),
+      }),
+    ).toThrow(/multiple distinct Product identities/i);
+
+    expect(
+      parseProductPage({
+        ...context,
+        html: product("OWN-SAME", "Same") + product("OWN-SAME", "Same"),
+      }).sku,
+    ).toBe("OWN-SAME");
+  });
+
+  it("collects every reviewed HTML SKU and rejects distinct conflicts", () => {
+    const product = `<script type="application/ld+json">${JSON.stringify({
+      "@type": "Product",
+      name: "SKU Fixture",
+      sku: "OWN-SKU-1",
+      brand: "Fixture Works",
+      additionalProperty: { name: "Material", value: "Board" },
+    })}</script>`;
+
+    expect(
+      parseProductPage({
+        ...context,
+        html: `${product}<span itemprop="sku"> OWN-SKU-1 </span><span itemprop="sku">OWN-SKU-1</span><section id="customerReviews"><span itemprop="sku">IGNORED-REVIEW-SKU</span></section>`,
+      }).sku,
+    ).toBe("OWN-SKU-1");
+    expect(() =>
+      parseProductPage({
+        ...context,
+        html: `${product}<span itemprop="sku">OWN-SKU-1</span><span itemprop="sku">OWN-SKU-2</span>`,
+      }),
+    ).toThrow(/conflicting reviewed product SKU/i);
   });
 });

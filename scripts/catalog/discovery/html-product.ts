@@ -3,7 +3,11 @@ import type { AnyNode } from "domhandler";
 
 import { rawDiscoveredProductSchema } from "@/src/catalog/research-schema";
 
-import { extractProductJsonLd } from "./json-ld";
+import {
+  addReviewedFactualProperty,
+  extractProductJsonLd,
+  removeProhibitedDomSubtrees,
+} from "./json-ld";
 
 type ParseProductPageContext = {
   sourceId: string;
@@ -32,7 +36,6 @@ const excludedContainers = [
 ].join(", ");
 const unavailable =
   /^(?:unknown|n\/?a|not available|tbd|to be determined|unspecified|pending)$/iu;
-const dangerousKeys = new Set(["__proto__", "constructor", "prototype"]);
 
 function textOf(element: Cheerio<AnyNode>) {
   const text = element.text().replace(/\s+/gu, " ").trim();
@@ -50,19 +53,7 @@ function mergeFact(
   value: string | null,
 ) {
   if (!label || !value) return;
-  if (dangerousKeys.has(label.toLowerCase())) {
-    throw new Error("Malicious specification label rejected");
-  }
-  const identity = label.toLocaleLowerCase("en-US");
-  const previousLabel = seen.get(identity);
-  if (previousLabel) {
-    if (facts[previousLabel] !== value) {
-      throw new Error(`Specification conflict for ${label}`);
-    }
-    return;
-  }
-  seen.set(identity, label);
-  facts[label] = value;
+  addReviewedFactualProperty(facts, seen, label, value);
 }
 
 function reviewedSpecifications(
@@ -130,22 +121,39 @@ function usdMetaPrice($: CheerioAPI) {
 }
 
 function reviewedSku($: CheerioAPI) {
-  let sku: string | null = null;
+  const skus = new Map<string, string>();
   $('[itemprop="sku"]').each((_index, element) => {
-    if (sku || isExcluded($, element)) return;
-    sku = textOf($(element));
+    if (isExcluded($, element)) return;
+    const sku = textOf($(element));
+    if (sku) skus.set(sku.toLocaleLowerCase("en-US"), sku);
   });
-  return sku;
+  if (skus.size > 1) throw new Error("Conflicting reviewed product SKU");
+  return [...skus.values()][0] ?? null;
 }
 
 export function parseProductPage(context: ParseProductPageContext) {
   const $ = load(context.html);
-  const products = extractProductJsonLd(context.html);
+  removeProhibitedDomSubtrees($);
+  const products = extractProductJsonLd($.html());
+  const productIdentities = new Set(
+    products.map((candidate) =>
+      [candidate.brand, candidate.sku, candidate.title]
+        .map((value) => value.toLocaleLowerCase("en-US"))
+        .join("\u0000"),
+    ),
+  );
+  if (productIdentities.size > 1) {
+    throw new Error("Multiple distinct Product identities found");
+  }
   const product = products[0];
   if (!product) throw new Error("No verified Product with SKU or MPN found");
 
   const htmlSku = reviewedSku($);
-  if (htmlSku && htmlSku !== product.sku) {
+  if (
+    htmlSku &&
+    htmlSku.toLocaleLowerCase("en-US") !==
+      product.sku.toLocaleLowerCase("en-US")
+  ) {
     throw new Error("Conflicting reviewed product SKU");
   }
 

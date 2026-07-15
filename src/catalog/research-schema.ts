@@ -84,30 +84,6 @@ const deniedProductPathSegmentTokens = [
   "_next",
 ] as const;
 
-const deniedProductPathSegments = new Set<string>(
-  deniedProductPathSegmentTokens,
-);
-
-const deniedRouteActionSuffixes = [
-  "add",
-  "files",
-  "panel",
-  "settings",
-  "shop",
-  "success",
-] as const;
-
-const deniedRouteChallengeTokens = [
-  "cart",
-  "checkout",
-  "account",
-  "recommendations",
-  "reviews",
-  "customer-photos",
-  "admin",
-  "cdn",
-] as const;
-
 const deniedRouteChallengeSuffixes = [
   "-action",
   "_action",
@@ -116,7 +92,22 @@ const deniedRouteChallengeSuffixes = [
   ";action",
   "2",
   "v2",
-  ...deniedRouteActionSuffixes,
+  "add",
+  "assets",
+  "clear",
+  "complete",
+  "feed",
+  "files",
+  "futureaction",
+  "list",
+  "login",
+  "panel",
+  "profile",
+  "remove",
+  "results",
+  "settings",
+  "shop",
+  "success",
 ] as const;
 
 const prohibitedCatalogCandidateStems = [
@@ -146,6 +137,21 @@ const prohibitedCatalogCandidateStems = [
   "actualcomic",
   "actualcoin",
   "actualstamp",
+  "storagegeneric",
+  "holderpack",
+  "packsealed",
+  "boxdeck",
+  "cardsincluded",
+  "includedcards",
+  "coinsincluded",
+  "includedcoins",
+  "comicsincluded",
+  "includedcomics",
+  "stampsincluded",
+  "includedstamps",
+  "cardswith",
+  "withcards",
+  "coinswith",
   "withcoin",
 ] as const;
 
@@ -195,8 +201,11 @@ const deniedProductPathMatrix = [
   "/customer-photos-v2",
   "/admin-panel",
   "/cdn-shop/files",
-  ...deniedRouteChallengeTokens.flatMap((token) =>
-    deniedRouteChallengeSuffixes.map((suffix) => `/${token}${suffix}`),
+  ...deniedProductPathSegmentTokens.flatMap((token) =>
+    deniedRouteChallengeSuffixes.flatMap((suffix) => [
+      `/${token}${suffix}`,
+      `/en-us/${token.toUpperCase()}${suffix.toUpperCase()}`,
+    ]),
   ),
 ];
 
@@ -262,17 +271,9 @@ function canonicalUrl(value: string) {
 function isDeniedRouteSegment(segment: string) {
   const normalizedSegment = segment.toLowerCase();
 
-  return deniedProductPathSegments.has(normalizedSegment) ||
-    deniedProductPathSegmentTokens.some((token) => {
-      if (!normalizedSegment.startsWith(token)) return false;
-
-      const suffix = normalizedSegment.slice(token.length);
-      if (/^[-_.~;]/u.test(suffix) || /^v?\d+(?:$|[-_.~;])/u.test(suffix)) {
-        return true;
-      }
-
-      return deniedRouteActionSuffixes.some((action) => suffix === action);
-    });
+  return deniedProductPathSegmentTokens.some((token) =>
+    normalizedSegment.startsWith(token),
+  );
 }
 
 export function isProhibitedCatalogCandidatePath(path: string) {

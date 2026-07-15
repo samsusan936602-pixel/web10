@@ -156,6 +156,74 @@ const reviewerDeniedRoutePaths = [
   "/cdn-shop/files",
 ] as const;
 
+const allDeniedStructuralRouteTokens = [
+  "account",
+  "accounts",
+  "admin",
+  "ajax",
+  "api",
+  "assets",
+  "basket",
+  "cart",
+  "cdn",
+  "cdn-cgi",
+  "checkout",
+  "customer",
+  "customer-photos",
+  "customers",
+  "graphql",
+  "login",
+  "logout",
+  "orders",
+  "recommendation",
+  "recommendations",
+  "recommended",
+  "register",
+  "review",
+  "reviews",
+  "search",
+  "static",
+  "ugc",
+  "user-content",
+  "wishlist",
+  "wp-json",
+  "_next",
+] as const;
+
+const unseenCollapsedRouteSuffixes = [
+  "clear",
+  "remove",
+  "complete",
+  "profile",
+  "login",
+  "assets",
+  "feed",
+  "list",
+  "results",
+  "futureaction",
+] as const;
+
+const fourthReviewerDeniedRoutePaths = [
+  "/cartclear",
+  "/cartremove",
+  "/checkoutcomplete",
+  "/accountprofile",
+  "/adminlogin",
+  "/cdnassets",
+  "/recommendationsfeed",
+  "/reviewslist",
+  "/searchresults",
+  "/en-us/CARTCLEAR",
+] as const;
+
+const generatedUnseenDeniedRoutePaths = allDeniedStructuralRouteTokens.flatMap(
+  (token) =>
+    unseenCollapsedRouteSuffixes.flatMap((suffix) => [
+      `/${token}${suffix}`,
+      `/en-us/${token.toUpperCase()}${suffix.toUpperCase()}`,
+    ]),
+);
+
 const reviewerProhibitedMutations = [
   "phonecase",
   "tabletcase",
@@ -180,6 +248,29 @@ const reviewerProhibitedMutations = [
   "lorcanaset",
   "actualcards",
   "with-coins",
+] as const;
+
+const fourthReviewerProhibitedMutations = [
+  "genericstorage",
+  "storagegeneric",
+  "packholder",
+  "holderpack",
+  "sealedpack",
+  "packsealed",
+  "deckbox",
+  "boxdeck",
+  "cardsincluded",
+  "includedcards",
+  "coinsincluded",
+  "includedcoins",
+  "comicsincluded",
+  "includedcomics",
+  "stampsincluded",
+  "includedstamps",
+  "cardswith",
+  "withcards",
+  "coinswith",
+  "withcoins",
 ] as const;
 
 const enabledSourceReviewerMutationPathBuilders = [
@@ -240,6 +331,25 @@ const enabledSourceReviewerMutationPaths =
         ]),
       ),
   );
+
+const enabledSourceFourthReviewerMutationPaths =
+  enabledSourceReviewerMutationPathBuilders.flatMap(({ sourceId, makePath }) =>
+    fourthReviewerProhibitedMutations.map(
+      (mutation) => [sourceId, makePath(mutation)] as const,
+    ),
+  );
+
+const fourthReviewerConcreteIncludedPaths = [
+  ["bcw", "/thick-card-sleeves-cards-included"],
+  ["ultra-pro", "/products/soft-trading-card-sleeves-cards-included"],
+  ["lighthouse", "/coin-albums-coins-included.html"],
+  ["vault-x", "/products/4-pocket-binder-cards-included"],
+  ["gamegenic", "/product/zip-up-ring-binder-cards-included/"],
+  [
+    "cardboard-gold",
+    "/toploader-3x4-for-standard-size-cards-cards-included.html",
+  ],
+] as const;
 
 function exactPathPattern(path: string) {
   return `^${path.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}$`;
@@ -411,6 +521,17 @@ describe("sourceRegistrySchema", () => {
   );
 
   it.each([
+    ...fourthReviewerDeniedRoutePaths,
+    ...generatedUnseenDeniedRoutePaths,
+  ])("rejects a pattern authorizing unseen route prefix %s", (path) => {
+    expect(
+      sourceRegistrySchema.safeParse([
+        makeSource({ productPathPatterns: [exactPathPattern(path)] }),
+      ]).success,
+    ).toBe(false);
+  });
+
+  it.each([
     "products/holder",
     "^/cart/",
     "^/checkout/",
@@ -569,11 +690,27 @@ describe("sourceRegistrySchema", () => {
   );
 
   it.each([
+    ...fourthReviewerDeniedRoutePaths,
+    ...generatedUnseenDeniedRoutePaths,
+  ])("centrally denies unseen route prefix %s", (path) => {
+    expect(isDeniedProductPath(path)).toBe(true);
+  });
+
+  it.each([
     "/products/35pt-magnetic-holder",
     "/en/products/35pt-magnetic-holder",
     "/product/zip-up-ring-binder-slim/",
     "/coin-capsules-for-one-euro-coin-set.html",
   ])("does not deny structurally safe product path %s", (path) => {
+    expect(isDeniedProductPath(path)).toBe(false);
+  });
+
+  it.each([
+    "/catalog/discart-card-holder",
+    "/catalog/research-card-holder",
+    "/catalog/preview-card-holder",
+    "/catalog/superadmin-card-holder",
+  ])("does not deny a non-prefix structural token near miss %s", (path) => {
     expect(isDeniedProductPath(path)).toBe(false);
   });
 
@@ -594,6 +731,29 @@ describe("sourceRegistrySchema", () => {
     "/coin-capsules-for-one-euro-coin-set.html",
     "/product/zip-up-ring-binder-slim/",
   ])("keeps relevant candidate path %s", (path) => {
+    expect(isProhibitedCatalogCandidatePath(path)).toBe(false);
+  });
+
+  it.each(
+    fourthReviewerProhibitedMutations.flatMap((mutation) =>
+      catalogMutationVariants(mutation).flatMap((variant) => [
+        `/card-holder-${variant}`,
+        `/${variant}-card-holder`,
+      ]),
+    ),
+  )("centrally rejects bidirectional prohibited semantics %s", (path) => {
+    expect(isProhibitedCatalogCandidatePath(path)).toBe(true);
+    expect(isDeniedProductPath(path)).toBe(true);
+  });
+
+  it.each([
+    "/products/generic-card-storage-sleeves",
+    "/products/storage-for-generic-card-sleeves",
+    "/products/sealed-edge-card-sleeves",
+    "/products/deckled-edge-card-holder",
+    "/products/card-packaging-holder",
+    "/products/card-sleeves-without-pvc",
+  ])("keeps prohibited-semantic near miss %s", (path) => {
     expect(isProhibitedCatalogCandidatePath(path)).toBe(false);
   });
 
@@ -622,6 +782,13 @@ describe("sourceRegistrySchema", () => {
       expect(sourcePatternMatches(sourceId, path)).toBe(false);
     },
   );
+
+  it.each([
+    ...fourthReviewerConcreteIncludedPaths,
+    ...enabledSourceFourthReviewerMutationPaths,
+  ])("%s directly rejects fourth-review path %s", (sourceId, path) => {
+    expect(sourcePatternMatches(sourceId, path)).toBe(false);
+  });
 
   it("keeps Gamegenic's reviewed trailing slash mandatory", () => {
     const gamegenic = sourceRegistrySchema

@@ -52,6 +52,78 @@ function makeRawProduct(overrides: Record<string, unknown> = {}) {
   };
 }
 
+const enabledSourceAdversarialPathBuilders = [
+  {
+    sourceId: "bcw",
+    makePath: (term: string) => `/magnetic-card-holder-${term}-case`,
+  },
+  {
+    sourceId: "ultra-pro",
+    makePath: (term: string) => `/products/${term}-card-holder-case`,
+  },
+  {
+    sourceId: "lighthouse",
+    makePath: (term: string) => `/${term}-coin-holders-case.html`,
+  },
+  {
+    sourceId: "vault-x",
+    makePath: (term: string) => `/products/${term}-pocket-binder`,
+  },
+  {
+    sourceId: "gamegenic",
+    makePath: (term: string) => `/product/${term}-card-holder/`,
+  },
+  {
+    sourceId: "cardboard-gold",
+    makePath: (term: string) => `/toploader-3x4-${term}-case.html`,
+  },
+] as const;
+
+const prohibitedFirstStageTerms = [
+  "phone",
+  "tablet",
+  "photo",
+  "record",
+  "poster",
+  "magazine",
+  "generic-storage",
+  "apparel",
+  "playmat",
+  "dice",
+  "deck-box",
+  "random",
+  "mystery",
+  "booster",
+  "sealed-pack",
+  "pack-holder",
+  "licensed",
+  "pokemon",
+  "magic",
+  "yu-gi-oh",
+  "lorcana",
+  "actual-collectible",
+  "actual-card",
+  "actual-comic",
+  "actual-coin",
+  "actual-stamp",
+] as const;
+
+const enabledSourceAdversarialPaths = enabledSourceAdversarialPathBuilders.flatMap(
+  ({ sourceId, makePath }) =>
+    prohibitedFirstStageTerms.map((term) => [sourceId, makePath(term)] as const),
+);
+
+function sourcePatternMatches(sourceId: string, path: string) {
+  const source = sourceRegistrySchema
+    .parse(sourceRegistry)
+    .find((entry) => entry.id === sourceId);
+
+  expect(source).toBeDefined();
+  return source?.productPathPatterns.some((pattern) =>
+    new RegExp(pattern).test(path),
+  );
+}
+
 describe("sourceRegistrySchema", () => {
   it("rejects a source without explicit media rights status", () => {
     const result = sourceRegistrySchema.safeParse([
@@ -144,6 +216,25 @@ describe("sourceRegistrySchema", () => {
   });
 
   it.each([
+    [
+      "unreserved encoding",
+      "https://www.bcwsupplies.com/sitemap.xml",
+      "https://www.bcwsupplies.com/%73itemap.xml",
+    ],
+    [
+      "remaining percent hex case",
+      "https://www.bcwsupplies.com/maps/%2Froot.xml",
+      "https://www.bcwsupplies.com/maps/%2froot.xml",
+    ],
+  ])("rejects duplicate sitemap URLs after %s normalization", (_label, a, b) => {
+    expect(
+      sourceRegistrySchema.safeParse([
+        makeSource({ sitemapUrls: [a, b] }),
+      ]).success,
+    ).toBe(false);
+  });
+
+  it.each([
     "^/products/",
     "^/products/.*",
     "^/products/.*\\$",
@@ -164,6 +255,10 @@ describe("sourceRegistrySchema", () => {
     "^/recommendations/products$",
     "^/api/catalog/products$",
     "^/cdn/shop/files/product.webp$",
+    "^/cart\\.js$",
+    "^/checkout\\.php$",
+    "^/account;foo$",
+    "^/products/%2563art$",
   ])("rejects a pattern that accepts denied path %s", (productPathPattern) => {
     expect(
       sourceRegistrySchema.safeParse([
@@ -309,6 +404,13 @@ describe("sourceRegistrySchema", () => {
     "/products\\holder",
     "/products/%5cholder",
     "/products/%00holder",
+    "/cart.js",
+    "/checkout.php",
+    "/account;foo",
+    "/en/cart.json",
+    "/products/%2563art",
+    "/products/%252563art",
+    "/products/%2572ecommendations",
     "/products/%zz",
     "/products/holder?variant=1",
     "/products/holder#reviews",
@@ -324,6 +426,24 @@ describe("sourceRegistrySchema", () => {
   ])("does not deny structurally safe product path %s", (path) => {
     expect(isDeniedProductPath(path)).toBe(false);
   });
+
+  it.each([
+    ["bcw", "/magnetic-card-holder-phone-case"],
+    ["ultra-pro", "/products/phone-card-holder-case"],
+    ["lighthouse", "/phone-coin-holders-case.html"],
+    ["vault-x", "/products/pokemon-pocket-binder"],
+    ["gamegenic", "/product/random-pack-card-holder/"],
+    ["cardboard-gold", "/toploader-3x4-phone-case.html"],
+  ])("rejects required %s false-positive path %s", (sourceId, path) => {
+    expect(sourcePatternMatches(sourceId, path)).toBe(false);
+  });
+
+  it.each(enabledSourceAdversarialPaths)(
+    "%s rejects prohibited first-stage path %s",
+    (sourceId, path) => {
+      expect(sourcePatternMatches(sourceId, path)).toBe(false);
+    },
+  );
 
   it("keeps Gamegenic's reviewed trailing slash mandatory", () => {
     const gamegenic = sourceRegistrySchema

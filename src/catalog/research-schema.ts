@@ -113,6 +113,13 @@ const deniedProductPathMatrix = [
   "/products\\holder",
   "/products/%5cholder",
   "/products/%00holder",
+  "/cart.js",
+  "/checkout.php",
+  "/account;foo",
+  "/en/cart.json",
+  "/products/%2563art",
+  "/products/%252563art",
+  "/products/%2572ecommendations",
   "/products/holder?variant=1",
   "/products/holder#reviews",
 ];
@@ -166,7 +173,14 @@ function hasTopLevelAlternation(pattern: string) {
 function canonicalUrl(value: string) {
   const url = new URL(value);
   url.hash = "";
-  return url.href;
+
+  return url.href.replace(/%([0-9a-f]{2})/giu, (_escape, hex: string) => {
+    const character = String.fromCharCode(Number.parseInt(hex, 16));
+
+    return /^[a-z0-9\-._~]$/iu.test(character)
+      ? character
+      : `%${hex.toUpperCase()}`;
+  });
 }
 
 export function isDeniedProductPath(path: string) {
@@ -175,33 +189,32 @@ export function isDeniedProductPath(path: string) {
     path.startsWith("//") ||
     path.includes("?") ||
     path.includes("#") ||
-    /[\\\u0000-\u001f\u007f]/u.test(path) ||
-    /%(?:0[0-9a-f]|1[0-9a-f]|2e|2f|5c|7f)/iu.test(path)
+    path.includes(";") ||
+    path.includes("%") ||
+    /[\\\u0000-\u001f\u007f]/u.test(path)
   ) {
     return true;
   }
 
-  let decodedPath: string;
-  try {
-    decodedPath = decodeURIComponent(path);
-  } catch {
-    return true;
-  }
+  if (/\s/u.test(path)) return true;
 
-  if (/\s/u.test(decodedPath)) return true;
-
-  const segments = decodedPath.split("/").slice(1);
+  const segments = path.split("/").slice(1);
   if (segments.at(-1) === "") segments.pop();
 
   if (
     segments.length === 0 ||
     segments.some(
-      (segment) =>
-        segment === "" ||
-        segment === "." ||
-        segment === ".." ||
-        deniedProductPathSegments.has(segment.toLowerCase()) ||
-        /^(?:api|admin)(?:[-_.]?v?\d+)?$/iu.test(segment),
+      (segment) => {
+        const routeSegment = segment.split(".", 1)[0].toLowerCase();
+
+        return (
+          segment === "" ||
+          segment === "." ||
+          segment === ".." ||
+          deniedProductPathSegments.has(routeSegment) ||
+          /^(?:api|admin)(?:[-_.]?v?\d+)?$/iu.test(routeSegment)
+        );
+      },
     )
   ) {
     return true;

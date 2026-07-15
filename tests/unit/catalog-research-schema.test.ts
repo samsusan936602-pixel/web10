@@ -285,6 +285,15 @@ const fifthReviewerAccompanimentMutations = [
   "coins-bundled",
 ] as const;
 
+const sixthReviewerAccompanimentMutations = [
+  "bundle-of-cards",
+  "includes-a-card",
+  "with-a-free-card",
+  "contains-real-cards",
+  "coins-supplied",
+  "cards-loaded",
+] as const;
+
 const fifthReviewerDeniedRoutePaths = [
   "/cartarchive",
   "/checkoutresume",
@@ -366,6 +375,13 @@ const enabledSourceFourthReviewerMutationPaths =
 const enabledSourceFifthReviewerMutationPaths =
   enabledSourceReviewerMutationPathBuilders.flatMap(({ sourceId, makePath }) =>
     fifthReviewerAccompanimentMutations.map(
+      (mutation) => [sourceId, makePath(mutation)] as const,
+    ),
+  );
+
+const enabledSourceSixthReviewerMutationPaths =
+  enabledSourceReviewerMutationPathBuilders.flatMap(({ sourceId, makePath }) =>
+    sixthReviewerAccompanimentMutations.map(
       (mutation) => [sourceId, makePath(mutation)] as const,
     ),
   );
@@ -796,6 +812,14 @@ describe("sourceRegistrySchema", () => {
     expect(isDeniedProductPath(path)).toBe(true);
   });
 
+  it.each(sixthReviewerAccompanimentMutations.flatMap((mutation) => [
+    `/card-holder-${mutation}`,
+    `/${mutation}-card-holder`,
+  ]))("centrally rejects stopword accompaniment %s", (path) => {
+    expect(isProhibitedCatalogCandidatePath(path)).toBe(true);
+    expect(isDeniedProductPath(path)).toBe(true);
+  });
+
   it.each([
     "/products/generic-card-storage-sleeves",
     "/products/storage-for-generic-card-sleeves",
@@ -805,6 +829,8 @@ describe("sourceRegistrySchema", () => {
     "/products/card-sleeves-without-pvc",
     "/stamp-albums-with-indices.html",
     "/products/35pt-uv-one-touch-magnetic-holder-display-material",
+    "/products/card-sleeves-with-100-card-capacity",
+    "/products/card-sleeves-without-cards",
   ])("keeps prohibited-semantic near miss %s", (path) => {
     expect(isProhibitedCatalogCandidatePath(path)).toBe(false);
   });
@@ -839,6 +865,7 @@ describe("sourceRegistrySchema", () => {
     ...fourthReviewerConcreteIncludedPaths,
     ...enabledSourceFourthReviewerMutationPaths,
     ...enabledSourceFifthReviewerMutationPaths,
+    ...enabledSourceSixthReviewerMutationPaths,
   ])("%s directly rejects fourth-review path %s", (sourceId, path) => {
     expect(sourcePatternMatches(sourceId, path)).toBe(false);
   });

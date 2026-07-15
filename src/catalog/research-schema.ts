@@ -159,13 +159,27 @@ const collectiblePathTokens = new Set([
 ]);
 
 const accompanimentPathTokens = new Set([
+  "bundle",
   "bundled",
   "contains",
   "included",
   "includes",
   "inside",
+  "loaded",
   "preloaded",
+  "supplied",
   "with",
+]);
+
+const accompanimentFillerPathTokens = new Set([
+  "a",
+  "actual",
+  "an",
+  "bonus",
+  "free",
+  "of",
+  "real",
+  "the",
 ]);
 
 const prohibitedAccompanimentSequences = Array.from(
@@ -327,12 +341,28 @@ export function isProhibitedCatalogCandidatePath(path: string) {
     const nextToken = pathTokens[index + 1];
     if (!nextToken) return false;
 
-    return (
+    if (
       (collectiblePathTokens.has(token) &&
         accompanimentPathTokens.has(nextToken)) ||
       (accompanimentPathTokens.has(token) &&
         collectiblePathTokens.has(nextToken))
-    );
+    ) {
+      return true;
+    }
+
+    if (!accompanimentPathTokens.has(token)) return false;
+
+    for (
+      let cursor = index + 1;
+      cursor < Math.min(pathTokens.length, index + 5);
+      cursor += 1
+    ) {
+      const candidate = pathTokens[cursor];
+      if (collectiblePathTokens.has(candidate)) return true;
+      if (!accompanimentFillerPathTokens.has(candidate)) return false;
+    }
+
+    return false;
   });
 }
 

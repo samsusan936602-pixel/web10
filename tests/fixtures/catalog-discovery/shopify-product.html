@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script type="application/ld+json">
+      { this block is deliberately malformed }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          { "@type": "BreadcrumbList", "name": "Invented trail" },
+          {
+            "@type": ["Thing", "Product"],
+            "name": "Invented Clear Card Sleeve",
+            "sku": "OWN-SLV-100",
+            "brand": { "@type": "Brand", "name": "Fixture Works" },
+            "offers": {
+              "@type": "AggregateOffer",
+              "lowPrice": "12.34",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock"
+            },
+            "additionalProperty": [
+              {
+                "@type": "PropertyValue",
+                "name": " Material ",
+                "value": " Archival polymer "
+              },
+              {
+                "@type": "PropertyValue",
+                "name": " Capacity ",
+                "value": " 100 sleeves "
+              }
+            ],
+            "image": [
+              {
+                "@type": "ImageObject",
+                "url": "https://fixtures.example.test/media/sleeve-front.webp",
+                "width": 1600,
+                "height": 1600
+              }
+            ],
+            "hasVariant": [
+              {
+                "@type": "Product",
+                "name": "Standard",
+                "sku": "OWN-SLV-100-STD",
+                "additionalProperty": {
+                  "@type": "PropertyValue",
+                  "name": "Fit",
+                  "value": "Standard card"
+                },
+                "offers": { "price": "12.34", "priceCurrency": "USD" }
+              },
+              {
+                "@type": "Product",
+                "name": "Tall",
+                "sku": "OWN-SLV-100-TALL",
+                "additionalProperty": {
+                  "@type": "PropertyValue",
+                  "name": "Fit",
+                  "value": "Tall card"
+                },
+                "offers": { "price": "13.00", "priceCurrency": "USD" }
+              }
+            ],
+            "description": "Invented marketing copy that must not be retained.",
+            "review": { "author": "Fixture Person", "reviewBody": "Ignore me" },
+            "aggregateRating": { "ratingValue": "5" }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <section class="recommendations">
+      <table>
+        <tr>
+          <th>UV protection</th>
+          <td>Unverified</td>
+        </tr>
+      </table>
+    </section>
+    <section class="customer-photos">
+      <div>Invented customer-photo placeholder to ignore</div>
+    </section>
+  </body>
+</html>

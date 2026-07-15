@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta property="og:product:price:amount" content="24.50" />
+    <meta property="product:price:currency" content="USD" />
+    <script type="application/ld+json">
+      [
+        {
+          "@type": "FAQPage",
+          "mainEntity": [{ "name": "Ignore this fixture question" }]
+        },
+        {
+          "@graph": {
+            "@type": "Product",
+            "name": "Invented Slab Storage Case",
+            "mpn": "OWN-SLAB-24",
+            "brand": "Fixture Works",
+            "offers": { "price": "not-a-price", "priceCurrency": "USD" },
+            "image": "https://fixtures.example.test/media/slab-case.webp"
+          }
+        }
+      ]
+    </script>
+  </head>
+  <body>
+    <span itemprop="sku"> OWN-SLAB-24 </span>
+    <div id="product-specifications">
+      <table>
+        <tr>
+          <th>Material</th>
+          <td>Acid-free board</td>
+        </tr>
+        <tr>
+          <th>Capacity</th>
+          <td>24 graded slabs</td>
+        </tr>
+        <tr>
+          <th>Compatibility</th>
+          <td><strong>Standard graded slabs</strong></td>
+        </tr>
+      </table>
+    </div>
+    <table class="marketing-table">
+      <tr>
+        <th>UV protection</th>
+        <td>Unverified claim</td>
+      </tr>
+    </table>
+    <section class="reviews">
+      <div data-product-specifications>
+        <table>
+          <tr>
+            <th>Material</th>
+            <td>Review text</td>
+          </tr>
+        </table>
+      </div>
+    </section>
+    <section class="recommendations">
+      <div data-product-specs>
+        <table>
+          <tr>
+            <th>Capacity</th>
+            <td>Recommended item</td>
+          </tr>
+        </table>
+      </div>
+    </section>
+  </body>
+</html>

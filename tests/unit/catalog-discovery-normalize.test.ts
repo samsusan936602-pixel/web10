@@ -97,6 +97,12 @@ describe("classifyResearchCategory", () => {
     ).toEqual({ category: "binder-systems" });
     expect(
       classifyResearchCategory({
+        title: "12-Pocket Exo-Tec Zip Binder",
+        evidence: ["standard size gaming cards"],
+      }),
+    ).toEqual({ category: "binder-systems" });
+    expect(
+      classifyResearchCategory({
         title: "Comic Book Bags",
         evidence: ["Current age comics"],
       }),
@@ -105,6 +111,66 @@ describe("classifyResearchCategory", () => {
       classifyResearchCategory({
         title: "Coin Capsules",
         evidence: ["39 mm coins"],
+      }),
+    ).toEqual({ category: "coin-stamp-storage" });
+    expect(
+      classifyResearchCategory({
+        title: "CARGO L12 Coin Case for Flips or QUADRUM",
+        evidence: ["2x2 coin holders"],
+      }),
+    ).toEqual({ category: "coin-stamp-storage" });
+    expect(
+      classifyResearchCategory({
+        title: "Graded Card Bumper PSA",
+        evidence: ["Protects PSA graded card slabs"],
+      }),
+    ).toEqual({ category: "graded-storage" });
+    expect(
+      classifyResearchCategory({
+        title: "4-Pocket Page for Graded PSA Slabs",
+        evidence: ["Stores four PSA graded card slabs"],
+      }),
+    ).toEqual({ category: "graded-storage" });
+    expect(
+      classifyResearchCategory({
+        title: "Medium Sized BGS Slabmags Case - Matte Black",
+        evidence: ["BGS graded card slabs up to 11.5mm thickness"],
+      }),
+    ).toEqual({ category: "graded-storage" });
+    expect(
+      classifyResearchCategory({
+        title: "Current Comic Book Mylar Bag",
+        evidence: ["Archival protection for current comics"],
+      }),
+    ).toEqual({ category: "comic-protection" });
+    expect(
+      classifyResearchCategory({
+        title: "Silver Age Size Comic Preservers (10ct)",
+        evidence: ["Silver Age size comic books"],
+      }),
+    ).toEqual({ category: "comic-protection" });
+    expect(
+      classifyResearchCategory({
+        title: "White Comic Dividers (25ct)",
+        evidence: ["Fits most comic storage boxes"],
+      }),
+    ).toEqual({ category: "comic-protection" });
+    expect(
+      classifyResearchCategory({
+        title: "Flexible Current and Silver Age Size Comic Pages (100ct)",
+        evidence: ["Current and Silver Age comics"],
+      }),
+    ).toEqual({ category: "comic-protection" });
+    expect(
+      classifyResearchCategory({
+        title: "Coin Boxes for Coin Capsules",
+        evidence: ["Storage for coin capsules"],
+      }),
+    ).toEqual({ category: "coin-stamp-storage" });
+    expect(
+      classifyResearchCategory({
+        title: "Basic Stamp Stockbook",
+        evidence: ["Archival pages for stamps"],
       }),
     ).toEqual({ category: "coin-stamp-storage" });
   });
@@ -138,6 +204,23 @@ describe("classifyResearchCategory", () => {
 });
 
 describe("findProhibitedProductTerm", () => {
+  it("allows reviewed magazine-size comic protection supplies", () => {
+    expect(
+      findProhibitedProductTerm([
+        "Magazine Size Comic Bags (100ct)",
+        "Magazine Size Resealable Comic Bags (100ct)",
+        "Life Magazine Size Comic Boards (100ct)",
+        "Magazine size comics",
+      ]),
+    ).toBeNull();
+    expect(
+      findProhibitedProductTerm([
+        "Magazine Size Resealable Comic Bags (100ct)",
+        "Magazine size magazines and comics",
+      ]),
+    ).toBeNull();
+  });
+
   it.each([
     ["Booster Pack Holder"],
     ["Blind Box Surprise Sleeve"],
@@ -203,6 +286,19 @@ describe("normalizeResearchProduct", () => {
         ],
         [
           makeRaw({
+            title: "Slab Bumpers - PSA Card - Black",
+            sku: "1-GSB-PSA-BLK",
+            specs: {
+              Material: "Flexible silicone",
+              Dimensions: "5.5 x 3.25 x 0.25 in",
+              Capacity: "6 bumpers",
+              Compatibility: "Standard PSA slabs made after 2017",
+            },
+          }),
+          "graded-storage",
+        ],
+        [
+          makeRaw({
             title: "9-Pocket Card Binder",
             sku: "1-BND-9P",
             specs: {
@@ -236,6 +332,32 @@ describe("normalizeResearchProduct", () => {
               Dimensions: "39 mm",
               Capacity: "10 capsules",
               Compatibility: "39 mm coins",
+            },
+          }),
+          "coin-stamp-storage",
+        ],
+        [
+          makeRaw({
+            title: "NOBILE Box for Certified Coin Slabs",
+            sku: "LH-NOBILE-SLAB",
+            specs: {
+              Material: "Leatherette",
+              Dimensions: "7 x 5 x 2 in",
+              Capacity: "4 slabs",
+              Compatibility: "Certified coin slabs",
+            },
+          }),
+          "coin-stamp-storage",
+        ],
+        [
+          makeRaw({
+            title: "RETRO Stamp Box",
+            sku: "LH-RETRO-STAMP",
+            specs: {
+              Material: "Cardboard",
+              Dimensions: "14 x 10 x 4 in",
+              Capacity: "10 stockbooks",
+              Compatibility: "Stamps",
             },
           }),
           "coin-stamp-storage",
@@ -392,6 +514,9 @@ describe("normalizeResearchProduct", () => {
     expect(rejectionReasons(makeRaw({ price: null }))).toContain(
       "missing-usd-price",
     );
+    expect(
+      rejectionReasons(makeRaw({ price: { amount: 0, currency: "USD" } })),
+    ).toContain("invalid-price");
   });
 
   it("composes dimensions from verified width and height without guessing", () => {

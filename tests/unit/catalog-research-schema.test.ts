@@ -80,6 +80,11 @@ const enabledSourceAdversarialPathBuilders = [
     sourceId: "cardboard-gold",
     makePath: (term: string) => `/toploader-3x4-${term}-case.html`,
   },
+  {
+    sourceId: "slabmags",
+    makePath: (term: string) =>
+      `/products/medium-sized-bgs-slabmags-${term}`,
+  },
 ] as const;
 
 const prohibitedFirstStageTerms = [
@@ -623,7 +628,7 @@ describe("sourceRegistrySchema", () => {
     ).toBe(false);
   });
 
-  it("accepts only the seven reviewed official catalog sources", () => {
+  it("accepts only the eight reviewed official catalog sources", () => {
     const parsedRegistry = sourceRegistrySchema.parse(sourceRegistry);
 
     expect(parsedRegistry.map((source) => source.id)).toEqual([
@@ -633,6 +638,7 @@ describe("sourceRegistrySchema", () => {
       "vault-x",
       "gamegenic",
       "cardboard-gold",
+      "slabmags",
       "topps-supplies",
     ]);
     expect(parsedRegistry.map((source) => source.origin)).toEqual([
@@ -642,15 +648,22 @@ describe("sourceRegistrySchema", () => {
       "https://us.vaultx.com",
       "https://www.gamegenic.com",
       "https://www.cardboardgold.com",
+      "https://slabmags.com",
       "https://www.topps.com",
     ]);
     expect(
-      parsedRegistry.every(
-        (source) =>
-          source.mediaRights.status === "pending" &&
-          !("evidence" in source.mediaRights),
-      ),
+      parsedRegistry
+        .filter((source) => source.enabled)
+        .every(
+          (source) =>
+            source.mediaRights.status === "approved" &&
+            source.mediaRights.evidence === "Manual review approved",
+        ),
     ).toBe(true);
+    expect(
+      parsedRegistry.find((source) => source.id === "topps-supplies")
+        ?.mediaRights,
+    ).toEqual({ status: "pending" });
   });
 
   it("enables only sources whose direct robots and sitemap preflight passed", () => {
@@ -667,6 +680,7 @@ describe("sourceRegistrySchema", () => {
       "vault-x",
       "gamegenic",
       "cardboard-gold",
+      "slabmags",
     ]);
   });
 
@@ -677,6 +691,7 @@ describe("sourceRegistrySchema", () => {
     ["vault-x", "/products/rigid-toploaders-35pt"],
     ["gamegenic", "/product/zip-up-ring-binder-slim/"],
     ["cardboard-gold", "/card-saver-1.html"],
+    ["slabmags", "/products/medium-sized-bgs-slabmags-black"],
     ["topps-supplies", "/products/soft-sleeve-top-loader-combo-pack-100-count"],
   ])("uses a reviewed narrow product pattern for %s", (sourceId, path) => {
     const parsedRegistry = sourceRegistrySchema.parse(sourceRegistry);
@@ -778,6 +793,10 @@ describe("sourceRegistrySchema", () => {
     "/en/products/35pt-magnetic-holder",
     "/product/zip-up-ring-binder-slim/",
     "/coin-capsules-for-one-euro-coin-set.html",
+    "/products/magazine-size-comic-bags-100ct",
+    "/products/magazine-size-resealable-comic-bags-100ct",
+    "/products/magazine-size-comic-boards-100ct",
+    "/products/life-magazine-size-comic-boards-100ct",
   ])("does not deny structurally safe product path %s", (path) => {
     expect(isDeniedProductPath(path)).toBe(false);
   });
@@ -890,6 +909,7 @@ describe("sourceRegistrySchema", () => {
     ["vault-x", "/products/pokemon-pocket-binder"],
     ["gamegenic", "/product/random-pack-card-holder/"],
     ["cardboard-gold", "/toploader-3x4-phone-case.html"],
+    ["slabmags", "/products/medium-sized-bgs-slabmags-phone"],
   ])("rejects required %s false-positive path %s", (sourceId, path) => {
     expect(sourcePatternMatches(sourceId, path)).toBe(false);
   });
@@ -926,6 +946,29 @@ describe("sourceRegistrySchema", () => {
       "/products/35pt-uv-one-touch-magnetic-holder-display-material",
     ],
   ])("%s keeps incidental-substring control %s", (sourceId, path) => {
+    expect(isProhibitedCatalogCandidatePath(path)).toBe(false);
+    expect(sourcePatternMatches(sourceId, path)).toBe(true);
+  });
+
+  it.each([
+    ["bcw", "/graded-card-bumper-psa-black"],
+    ["bcw", "/graded-latch-case-cards-3-rows"],
+    ["bcw", "/current-comic-book-mylar-bag-2-mil"],
+    ["ultra-pro", "/products/4-pocket-page-for-graded-psa-slabs"],
+    ["ultra-pro", "/products/graded-card-box-for-toploaders-one-touch"],
+    ["ultra-pro", "/products/magazine-size-comic-bags-100ct"],
+    ["ultra-pro", "/products/magazine-size-resealable-comic-bags-100ct"],
+    ["ultra-pro", "/products/magazine-size-comic-boards-100ct"],
+    ["ultra-pro", "/products/life-magazine-size-comic-boards-100ct"],
+    ["slabmags", "/products/matte-black-thick-psa-slabmags"],
+    ["slabmags", "/products/medium-sized-bgs-slabmags-metallic-blue"],
+    ["lighthouse", "/coin-capsules-grips.html"],
+    ["lighthouse", "/basic-stockbooks-hard-cover-black-pages-clear-strips-glassine-interleaves.html"],
+    ["lighthouse", "/plastic-coin-box-for-100-coin-flips.html"],
+    ["lighthouse", "/pocket-coin-album-for-up-to-48-coins.html"],
+    ["lighthouse", "/cargo-mb10-aluminum-coin-case.html"],
+    ["lighthouse", "/airbox-coin-boxes-for-quadrum-snaplocks.html"],
+  ])("%s accepts reviewed protection path %s", (sourceId, path) => {
     expect(isProhibitedCatalogCandidatePath(path)).toBe(false);
     expect(sourcePatternMatches(sourceId, path)).toBe(true);
   });

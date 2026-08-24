@@ -5,11 +5,14 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/src/components/ui/button";
 
 const mobileLinks = [
-  ["Shop", "/collections/all/"],
-  ["Collections", "/collections/"],
-  ["Protection Guide", "/guides/protection/"],
-  ["Journal", "/journal/"],
-  ["Account", "/account/"],
+  ["All protection", "/collections/all/"],
+  ["Categories", "/#categories"],
+  ["Search", "/search/"],
+  ["Protection guide", "/protection-guide/"],
+  ["Sign in", "/login/"],
+  ["Create account", "/register/"],
+  ["Contact", "/contact/"],
+  ["About", "/#about"],
 ] as const;
 
 type CloseReason = "dismiss" | "navigation";
@@ -95,11 +98,11 @@ export function MobileNavigation() {
   }, [open]);
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         ref={menuButtonRef}
         type="button"
-        className="min-h-11 rounded-[10px] bg-transparent px-3 py-3 font-semibold underline-offset-4 hover:underline"
+        className="min-h-11 rounded-full bg-transparent px-3 py-3 text-sm font-bold underline-offset-4 hover:underline"
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => {
@@ -119,7 +122,7 @@ export function MobileNavigation() {
           role="dialog"
           aria-modal="true"
           aria-label="Navigation"
-          className="fixed inset-0 z-50 bg-[var(--obsidian)] p-6 text-[var(--warm-white)]"
+          className="fixed inset-0 z-50 bg-[var(--warm-white)] p-6 text-[var(--ink)]"
         >
           <Button
             tone="quiet"
@@ -128,7 +131,7 @@ export function MobileNavigation() {
           >
             Close menu
           </Button>
-          <nav aria-label="Mobile" className="mt-12 grid gap-6 text-3xl">
+          <nav aria-label="Mobile" className="mt-12 grid gap-5 text-4xl leading-none tracking-[-0.04em]">
             {mobileLinks.map(([label, href]) => (
               <Link
                 key={href}

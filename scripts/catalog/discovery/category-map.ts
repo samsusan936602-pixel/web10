@@ -94,6 +94,8 @@ export const categoryRules: readonly CategoryRule[] = [
       "trading cards",
       "standard card",
       "standard cards",
+      "standard size card",
+      "standard size cards",
       "sports card",
       "sports cards",
       "tall card",
@@ -107,20 +109,52 @@ export const categoryRules: readonly CategoryRule[] = [
       "slab boxes",
       "slab case",
       "slab cases",
+      "slabmags case",
+      "slabmags cases",
       "slab stand",
       "slab stands",
+      "slab bumper",
+      "slab bumpers",
       "graded card box",
       "graded card boxes",
       "graded card case",
       "graded card cases",
       "graded card stand",
       "graded card stands",
+      "graded card bumper",
+      "graded card bumpers",
+      "graded card sleeve",
+      "graded card sleeves",
+      "graded card page",
+      "graded card pages",
+      "graded card frame",
+      "graded card frames",
+      "graded card bin",
+      "graded card bins",
+      "graded card catalog",
+      "graded card catalogs",
+      "graded latch case",
+      "graded latch cases",
+      "slab page",
+      "slab pages",
+      "pocket page",
+      "pocket pages",
     ],
     compatibilityTerms: [
       "graded slab",
       "graded slabs",
       "graded card",
       "graded cards",
+      "psa slab",
+      "psa slabs",
+      "bgs slab",
+      "bgs slabs",
+      "bgs graded card slab",
+      "bgs graded card slabs",
+      "psa graded card slab",
+      "psa graded card slabs",
+      "sgc slab",
+      "sgc slabs",
     ],
   },
   {
@@ -128,6 +162,8 @@ export const categoryRules: readonly CategoryRule[] = [
     productTypeTerms: [
       "pocket binder",
       "pocket binders",
+      "zip binder",
+      "zip binders",
       "card binder",
       "card binders",
       "toploader binder",
@@ -140,6 +176,8 @@ export const categoryRules: readonly CategoryRule[] = [
       "trading cards",
       "standard card",
       "standard cards",
+      "standard size gaming card",
+      "standard size gaming cards",
       "card pocket",
       "card pockets",
       "toploader",
@@ -163,10 +201,24 @@ export const categoryRules: readonly CategoryRule[] = [
       "comic holders",
       "comic book holder",
       "comic book holders",
+      "comic preserver",
+      "comic preservers",
+      "comic divider",
+      "comic dividers",
+      "comic page",
+      "comic pages",
       "comic storage box",
       "comic storage boxes",
       "comic book storage box",
       "comic book storage boxes",
+      "comic mylar bag",
+      "comic mylar bags",
+      "comic book mylar bag",
+      "comic book mylar bags",
+      "comic bin",
+      "comic bins",
+      "comic book bin",
+      "comic book bins",
     ],
     compatibilityTerms: ["comic", "comics", "comic book", "comic books"],
   },
@@ -177,10 +229,27 @@ export const categoryRules: readonly CategoryRule[] = [
       "coin albums",
       "coin capsule",
       "coin capsules",
+      "coin case",
+      "coin cases",
+      "coin box",
+      "coin boxes",
       "coin holder",
       "coin holders",
       "coin page",
       "coin pages",
+      "coin sheet",
+      "coin sheets",
+      "coin flip",
+      "coin flips",
+      "coin pocket",
+      "coin pockets",
+      "coin showcase",
+      "coin showcases",
+      "album coins",
+      "box for certified coin slab",
+      "box for certified coin slabs",
+      "stamp box",
+      "stamp boxes",
       "stamp album",
       "stamp albums",
       "stamp holder",
@@ -189,6 +258,10 @@ export const categoryRules: readonly CategoryRule[] = [
       "stamp mounts",
       "stamp page",
       "stamp pages",
+      "stamp stockbook",
+      "stamp stockbooks",
+      "stockbook",
+      "stockbooks",
     ],
     compatibilityTerms: ["coin", "coins", "stamp", "stamps"],
   },
@@ -231,9 +304,28 @@ function includesTerm(tokens: readonly string[], term: string): boolean {
 export function findProhibitedProductTerm(
   texts: readonly string[],
 ): string | null {
+  const hasReviewedMagazineComicSupply = texts.some((text) => {
+    const tokens = semanticTokens(text);
+    return (
+      (includesTokenSequence(tokens, ["magazine", "size", "comic"]) ||
+        includesTokenSequence(tokens, [
+          "magazine",
+          "size",
+          "resealable",
+          "comic",
+        ])) &&
+      (tokens.includes("bags") || tokens.includes("boards"))
+    );
+  });
   for (const text of texts) {
     const tokens = semanticTokens(text);
     for (const term of prohibitedProductTerms) {
+      if (
+        (term === "magazine" || term === "magazines") &&
+        hasReviewedMagazineComicSupply
+      ) {
+        continue;
+      }
       if (includesTerm(tokens, term)) return term;
     }
   }

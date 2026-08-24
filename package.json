@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "next dev",
+    "prebuild": "tsx scripts/build-checkout-catalog.ts",
     "build": "next build",
     "catalog:seed": "tsx scripts/seed-catalog.ts",
     "lint": "eslint .",
@@ -17,16 +18,23 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "qa": "npm run lint && npm run typecheck && npm run test && npm run build && npm run test:e2e",
-    "catalog:discover": "tsx scripts/catalog/discovery/run.ts"
+    "catalog:discover": "tsx scripts/catalog/discovery/run.ts",
+    "catalog:media": "tsx scripts/catalog/localize-approved-media.ts",
+    "catalog:publish": "tsx scripts/catalog/publish-real-catalog.ts",
+    "verify:static": "tsx scripts/verify-static-export.ts"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "5.2.8",
     "@fontsource/instrument-serif": "5.2.8",
+    "@stripe/stripe-js": "^9.12.1",
     "lucide-react": "1.24.0",
     "motion": "12.42.2",
     "next": "16.2.10",
     "react": "19.2.7",
     "react-dom": "19.2.7",
+    "react-icons": "5.7.0",
+    "sharp": "0.34.5",
+    "stripe": "^22.4.0",
     "zod": "4.4.3",
     "zustand": "5.0.14"
   },

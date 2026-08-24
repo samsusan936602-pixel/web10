@@ -3,6 +3,7 @@ import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 import {
+  isDeniedProductPath,
   sourceRegistrySchema,
   type ResearchProduct,
   type SourceRegistryEntry,
@@ -28,6 +29,8 @@ const maxConsecutiveBlocks = 2;
 export type DiscoveryArgs = {
   sourceIds: string[];
   maxProducts: number;
+  productUrls: string[];
+  mergeExisting: boolean;
 };
 
 export function parseDiscoveryArgs(
@@ -36,7 +39,9 @@ export function parseDiscoveryArgs(
 ): DiscoveryArgs {
   const knownIds = new Set(registry.map((source) => source.id));
   const sourceIds: string[] = [];
+  const productUrls: string[] = [];
   let maxProducts = 100;
+  let mergeExisting = false;
 
   for (let index = 0; index < argv.length; index += 1) {
     const argument = argv[index];
@@ -65,13 +70,45 @@ export function parseDiscoveryArgs(
       maxProducts = parsed;
       continue;
     }
+    if (argument === "--product-url") {
+      const value = argv[index + 1];
+      index += 1;
+      if (!value || productUrls.includes(value)) {
+        throw new Error("Invalid or duplicate --product-url");
+      }
+      productUrls.push(value);
+      continue;
+    }
+    if (argument === "--merge-existing") {
+      mergeExisting = true;
+      continue;
+    }
     throw new Error(`Unknown argument: ${argument}`);
   }
 
   if (sourceIds.length === 0) {
     throw new Error("At least one --source <configured-id> is required");
   }
-  return { sourceIds, maxProducts };
+  for (const rawUrl of productUrls) {
+    let url: URL;
+    try {
+      url = new URL(rawUrl);
+    } catch {
+      throw new Error(`Invalid --product-url: ${rawUrl}`);
+    }
+    const source = registry.find(
+      (candidate) =>
+        sourceIds.includes(candidate.id) && candidate.origin === url.origin,
+    );
+    if (
+      !source ||
+      isDeniedProductPath(url.pathname) ||
+      !source.productPathPatterns.some((pattern) => new RegExp(pattern).test(url.pathname))
+    ) {
+      throw new Error(`Unapproved --product-url: ${rawUrl}`);
+    }
+  }
+  return { sourceIds, maxProducts, productUrls, mergeExisting };
 }
 
 type ExportInput = {
@@ -275,6 +312,7 @@ async function withSingleRetry<T>(
 async function discoverSource(
   source: SourceRegistryEntry,
   maxProducts: number,
+  directProductUrls: readonly string[],
   accepted: ResearchProduct[],
   rejected: NormalizationRejection[],
   notes: string[],
@@ -295,19 +333,23 @@ async function discoverSource(
   const robots = parseRobots(await robotsResponse.text(), userAgent);
   const fetcher = createDiscoveryFetcher(source, robots);
 
-  let productUrls: string[];
-  try {
-    productUrls = await withSingleRetry(
-      () => discoverProductUrls(source, robots, fetcher),
-      source.crawlDelayMs,
-    );
-  } catch (error) {
-    notes.push(
-      `sitemap-failed:${error instanceof Error ? error.message : "unknown"}`,
-    );
-    return;
+  let productUrls = [...directProductUrls];
+  if (productUrls.length > 0) {
+    notes.push(`direct-product-urls-${productUrls.length}`);
+  } else {
+    try {
+      productUrls = await withSingleRetry(
+        () => discoverProductUrls(source, robots, fetcher),
+        source.crawlDelayMs,
+      );
+    } catch (error) {
+      notes.push(
+        `sitemap-failed:${error instanceof Error ? error.message : "unknown"}`,
+      );
+      return;
+    }
+    notes.push(`sitemap-product-urls-${productUrls.length}`);
   }
-  notes.push(`sitemap-product-urls-${productUrls.length}`);
 
   let parsedPages = 0;
   let consecutiveBlocks = 0;
@@ -376,9 +418,35 @@ async function main(): Promise<void> {
   );
   const args = parseDiscoveryArgs(process.argv.slice(2), registry);
 
-  const accepted: ResearchProduct[] = [];
-  const rejected: NormalizationRejection[] = [];
+  let accepted: ResearchProduct[] = [];
+  let rejected: NormalizationRejection[] = [];
   const sourceNotes: Record<string, string[]> = {};
+
+  if (args.mergeExisting) {
+    const existing = JSON.parse(readFileSync(candidatesPath, "utf8")) as {
+      accepted?: ResearchProduct[];
+      rejected?: NormalizationRejection[];
+      sources?: Array<{ id?: string; notes?: string[] }>;
+    };
+    if (!Array.isArray(existing.accepted) || !Array.isArray(existing.rejected)) {
+      throw new Error("Existing research export is invalid");
+    }
+    accepted = existing.accepted.filter(
+      (product) => !args.sourceIds.includes(product.sourceId),
+    );
+    rejected = existing.rejected.filter(
+      (record) => !args.sourceIds.includes(record.sourceId),
+    );
+    for (const source of existing.sources ?? []) {
+      if (
+        source.id &&
+        !args.sourceIds.includes(source.id) &&
+        Array.isArray(source.notes)
+      ) {
+        sourceNotes[source.id] = source.notes;
+      }
+    }
+  }
 
   for (const sourceId of args.sourceIds) {
     const source = registry.find((entry) => entry.id === sourceId);
@@ -391,7 +459,14 @@ async function main(): Promise<void> {
     }
     console.log(`Discovering ${sourceId} (${source.origin})...`);
     try {
-      await discoverSource(source, args.maxProducts, accepted, rejected, notes);
+      await discoverSource(
+        source,
+        args.maxProducts,
+        args.productUrls.filter((url) => new URL(url).origin === source.origin),
+        accepted,
+        rejected,
+        notes,
+      );
     } catch (error) {
       notes.push(
         `source-failed:${error instanceof Error ? error.message : "unknown"}`,

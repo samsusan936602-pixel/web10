@@ -152,6 +152,8 @@ export function normalizeResearchProduct(
   if (!capacity) completenessReasons.push("missing-capacity");
   if (product.price === null || product.price.currency !== "USD") {
     completenessReasons.push("missing-usd-price");
+  } else if (product.price.amount <= 0) {
+    completenessReasons.push("invalid-price");
   }
   if (completenessReasons.length > 0) {
     return rejection(rawRecord, completenessReasons);

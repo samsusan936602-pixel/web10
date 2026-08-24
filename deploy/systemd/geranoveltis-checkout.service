@@ -1,0 +1,15 @@
+[Unit]
+Description=Geranoveltis Stripe checkout sidecar
+After=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/opt/geranoveltis-checkout/current
+EnvironmentFile=/etc/geranoveltis-checkout.env
+ExecStart=/usr/local/bin/node server/index.mjs
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,1 @@
+export function createCheckoutServer(input?: { env?: Record<string, string | undefined> }): { handle(request: { method: string; path: string; rawBody?: string; headers?: Record<string, string> }): Promise<{ status: number; body: unknown }> };

@@ -17,6 +17,35 @@ const context = {
 };
 
 describe("extractProductJsonLd", () => {
+  it("accepts an explicit reviewed brand fallback without weakening the default identity gate", () => {
+    const html = `<script type="application/ld+json">${JSON.stringify({
+      "@context": "http://schema.org/",
+      "@type": "Product",
+      name: "Coin Capsules GRIPS",
+      sku: "800200",
+      additionalProperty: { name: "Material", value: "Acrylic" },
+      image: "https://www.lighthouse.us/media/grips.jpg",
+      offers: {
+        "@type": "Offer",
+        price: "6.50",
+        priceCurrency: "USD",
+        availability: "http://schema.org/InStock",
+      },
+    })}</script>`;
+
+    expect(extractProductJsonLd(html)).toEqual([]);
+    expect(
+      extractProductJsonLd(html, { reviewedBrandFallback: "LIGHTHOUSE" }),
+    ).toEqual([
+      expect.objectContaining({
+        brand: "LIGHTHOUSE",
+        title: "Coin Capsules GRIPS",
+        sku: "800200",
+        price: { amount: 650, currency: "USD" },
+      }),
+    ]);
+  });
+
   it("skips malformed blocks and extracts nested Product arrays and graphs", () => {
     const products = extractProductJsonLd(fixture("shopify-product.html"));
 
@@ -78,6 +107,25 @@ describe("extractProductJsonLd", () => {
         '<script type="application/ld+json">{"@type":"ProductGroup","sku":"GROUP-1"}</script>',
       ),
     ).toEqual([]);
+  });
+
+  it("accepts a ProductGroup that directly supplies a verified SKU", () => {
+    const html = `<script type="application/ld+json">${JSON.stringify({
+      "@type": "ProductGroup",
+      name: "Graded Card Case",
+      sku: "UP-16221",
+      brand: "Ultra PRO",
+      offers: { price: "95.99", priceCurrency: "USD" },
+      image: "https://fixtures.example.test/media/graded-case.webp",
+    })}</script>`;
+
+    expect(extractProductJsonLd(html)).toEqual([
+      expect.objectContaining({
+        title: "Graded Card Case",
+        sku: "UP-16221",
+        brand: "Ultra PRO",
+      }),
+    ]);
   });
 
   it("requires a verified SKU or MPN and accepts Product type case-insensitively", () => {
@@ -291,6 +339,197 @@ describe("extractProductJsonLd", () => {
 });
 
 describe("parseProductPage", () => {
+  it("uses only the configured official-source brand fallback for LIGHTHOUSE JSON-LD", () => {
+    const html = `<script type="application/ld+json">${JSON.stringify({
+      "@context": "http://schema.org/",
+      "@type": "Product",
+      name: "Coin Capsules GRIPS",
+      sku: "800200",
+      additionalProperty: { name: "Material", value: "Acrylic" },
+      image: "https://www.lighthouse.us/media/grips.jpg",
+      offers: {
+        "@type": "Offer",
+        price: "6.50",
+        priceCurrency: "USD",
+        availability: "http://schema.org/InStock",
+      },
+    })}</script>`;
+
+    expect(
+      parseProductPage({
+        sourceId: "lighthouse",
+        sourceUrl: "https://www.lighthouse.us/coin-capsules-grips.html",
+        fetchedAt: context.fetchedAt,
+        html,
+      }),
+    ).toMatchObject({
+      brand: "LIGHTHOUSE",
+      title: "Coin Capsules GRIPS",
+      sku: "800200",
+      price: { amount: 650, currency: "USD" },
+    });
+  });
+
+  it("extracts bounded LIGHTHOUSE facts from the official title and primary description", () => {
+    const html = `<script type="application/ld+json">${JSON.stringify({
+      "@context": "http://schema.org/",
+      "@type": "Product",
+      name: "Pocket Coin Album up to 48 Coins",
+      sku: "314775",
+      image: "https://www.lighthouse.us/media/pocket-album.jpg",
+      offers: {
+        "@type": "Offer",
+        price: "12.95",
+        priceCurrency: "USD",
+        availability: "http://schema.org/InStock",
+      },
+    })}</script>
+      <div class="product-description">
+        <div id="product-descriptions">
+          <p>Sturdy leatherette cover with 8 clear PVC pages. Overall size: 5 1/2 x 4 x 1/2 in.</p>
+        </div>
+      </div>`;
+
+    expect(
+      parseProductPage({
+        sourceId: "lighthouse",
+        sourceUrl: "https://www.lighthouse.us/pocket-coin-album-up-to-48-coins.html",
+        fetchedAt: context.fetchedAt,
+        html,
+      }).specs,
+    ).toEqual({
+      Material: "leatherette",
+      Dimensions: "5 1/2 x 4 x 1/2 in",
+      Capacity: "48 coins",
+      Compatibility: "coins",
+    });
+  });
+
+  it("reads explicit LIGHTHOUSE count and two-axis dimensions from a fixed product title", () => {
+    const html = `<script type="application/ld+json">${JSON.stringify({
+      "@type": "Product",
+      name: "Double Pocket Coin Flips 2x2 in",
+      sku: "302448",
+      offers: {
+        "@type": "Offer",
+        price: "19.95",
+        priceCurrency: "USD",
+      },
+    })}</script>
+      <div class="product-description"><p>Made from rigid unplasticized vinyl. Pack of 100 flips.</p></div>`;
+
+    expect(
+      parseProductPage({
+        sourceId: "lighthouse",
+        sourceUrl: "https://www.lighthouse.us/double-pocket-coin-flips-2x2.html",
+        fetchedAt: context.fetchedAt,
+        html,
+      }).specs,
+    ).toMatchObject({
+      Material: "rigid unplasticized vinyl",
+      Dimensions: "2x2 in",
+      Capacity: "100 flips",
+      Compatibility: "coins",
+    });
+  });
+
+  it.each([
+    [
+      "CARGO MB5 Aluminum Coin Cases",
+      "Coin cases made of aluminum, holds 5 MB or 3 MBXL coin boxes. Overall size: 12 x 10 x 5 in.",
+      "5 coin boxes",
+    ],
+    [
+      "CLASSIC GRANDE Album for QUADRUM Square Coin Capsules",
+      "Elegant leatherette cover with 5 coin album pages for up to 100 QUADRUM snaplocks. Overall size: 11 x 13 x 3 in.",
+      "100 QUADRUM snaplocks",
+    ],
+    [
+      "VOLTERRA Display Coin Case for Certified Coin Slabs",
+      "Coin case with 3 wooden trays, each holds 8 slabs. Dimensions: 13 x 10 x 2 in.",
+      "8 slabs",
+    ],
+    [
+      'Classic GRANDE Album with M12K Sheets for 2.5 x2.5" coin holders',
+      'Elegant leatherette cover, complete with 10 M12K clear coin sheets for up to 120 2.5 x2.5" holders. Overall size: 9.5 x 12 in.',
+      "120 holders",
+    ],
+  ])("reads reviewed LIGHTHOUSE capacity wording for %s", (title, copy, capacity) => {
+    const html = `<script type="application/ld+json">${JSON.stringify({
+      "@type": "Product",
+      name: title,
+      sku: `LH-${capacity}`,
+      offers: {
+        "@type": "Offer",
+        price: "49.95",
+        priceCurrency: "USD",
+      },
+    })}</script>
+      <div class="product-description"><div id="product-descriptions"><p>${copy}</p></div></div>`;
+
+    expect(
+      parseProductPage({
+        sourceId: "lighthouse",
+        sourceUrl: "https://www.lighthouse.us/reviewed-coin-case.html",
+        fetchedAt: context.fetchedAt,
+        html,
+      }).specs.Capacity,
+    ).toBe(capacity);
+  });
+
+  it("reads a BCW product identity only from the reviewed primary product container", () => {
+    const html = `
+      <main>
+        <div class="product-info-main">
+          <h1><span itemprop="name">Graded Trading Card Box</span></h1>
+          <meta itemprop="sku" content="1-BX-GRADED" />
+          <a class="brands-link"><span class="review_sub_title">BCW</span></a>
+          <div class="price-box"><span class="custom_price">$12.99</span></div>
+          <div class="stock available"></div>
+          <div class="product attribute overview">
+            <div itemprop="description"><ul>
+              <li>Holds 50 standard graded card slabs</li>
+              <li>Made of acid-free corrugated board</li>
+              <li>Inside dimensions: 12 1/4 x 5 3/4 x 3 7/8 in.</li>
+            </ul></div>
+          </div>
+        </div>
+        <div class="product media">
+          <div class="gallery-placeholder">
+            <img class="gallery-placeholder__image" src="https://www.bcwsupplies.com/media/graded-box.jpg" />
+          </div>
+        </div>
+      </main>`;
+
+    expect(
+      parseProductPage({
+        sourceId: "bcw",
+        sourceUrl: "https://www.bcwsupplies.com/graded-trading-card-box",
+        fetchedAt: context.fetchedAt,
+        html,
+      }),
+    ).toMatchObject({
+      brand: "BCW",
+      title: "Graded Trading Card Box",
+      sku: "1-BX-GRADED",
+      price: { amount: 1299, currency: "USD" },
+      availability: "in-stock",
+      specs: {
+        Capacity: "50 standard graded card slabs",
+        Compatibility: "standard graded card slabs",
+        Material: "acid-free corrugated board",
+        Dimensions: "12 1/4 x 5 3/4 x 3 7/8 in",
+      },
+      remoteMedia: [
+        {
+          url: "https://www.bcwsupplies.com/media/graded-box.jpg",
+          width: null,
+          height: null,
+        },
+      ],
+    });
+  });
+
   it("returns a schema-valid Shopify factual record with explicit context", () => {
     const result = parseProductPage({
       ...context,
@@ -322,6 +561,411 @@ describe("parseProductPage", () => {
     expect(JSON.stringify(result)).not.toMatch(
       /review text|recommended item|unverified claim/i,
     );
+  });
+
+  it("reads labeled tables from a product specifications section", () => {
+    const html = `<script type="application/ld+json">${JSON.stringify({
+      "@type": "Product",
+      name: "12-Pocket Exo-Tec Zip Binder",
+      sku: "VX-EX01-12BK",
+      brand: "Vault X",
+    })}</script>
+      <section class="product-specifications-section">
+        <table class="dimensions">
+          <tr><td class="label">Height</td><td class="value">350mm</td></tr>
+          <tr><td class="label">Width</td><td class="value">330mm</td></tr>
+          <tr><td class="label">Depth</td><td class="value">30-45mm</td></tr>
+          <tr><td class="label">Capacity</td><td class="value">480 Cards</td></tr>
+        </table>
+      </section>`;
+
+    expect(parseProductPage({ ...context, html }).specs).toEqual({
+      Height: "350mm",
+      Width: "330mm",
+      Depth: "30-45mm",
+      Capacity: "480 Cards",
+    });
+  });
+
+  it("extracts facts from Vault X's current product description markup", () => {
+    const html = `<script type="application/ld+json">${JSON.stringify({
+      "@type": "Product",
+      name: "Seamless Rigid Toploaders 35pt",
+      sku: "VX-PR01-00CL25",
+      brand: "Vault X",
+      image: "https://us.vaultx.com/media/toploader.jpg",
+      offers: {
+        "@type": "Offer",
+        price: "7.99",
+        priceCurrency: "USD",
+      },
+    })}</script>
+      <div id="product-description" class="product__description">
+        <p>The Vault X Rigid Toploaders provide premium protection for all standard size sports and trading cards up to 35pt.</p>
+        <ul>
+          <li>Made from stationery-grade, archival-safe PVC, free from plasticisers and stearates</li>
+        </ul>
+        <p>The internal dimensions are 70mm x 98mm (2.8&quot; x 3.8&quot;), these protectors are made from durable, thick PVC.</p>
+      </div>
+      <fieldset>
+        <input type="radio" name="Pack Size" value="25 Pack" checked />
+      </fieldset>`;
+
+    expect(parseProductPage({ ...context, html }).specs).toEqual({
+      Compatibility: "standard size sports and trading cards",
+      Material: "stationery-grade, archival-safe PVC",
+      Dimensions: '70mm x 98mm (2.8" x 3.8")',
+      Capacity: "25 Pack",
+    });
+  });
+
+  it("extracts Vault X magnetic-holder fit and internal dimensions", () => {
+    const html = `<script type="application/ld+json">${JSON.stringify({
+      "@type": "Product",
+      name: "Magnetic Card Holders 35pt",
+      sku: "VX-PR02-00CL5",
+      brand: "Vault X",
+      offers: {
+        "@type": "Offer",
+        price: "9.99",
+        priceCurrency: "USD",
+      },
+    })}</script>
+      <div class="product__description"><ul>
+        <li>For standard-size cards up to 35pt thickness (64mm x 89mm internal size)</li>
+        <li>Made from stationery-grade, non-PVC materials</li>
+      </ul></div>
+      <input type="radio" name="Pack Size" value="5 Pack" checked />`;
+
+    expect(parseProductPage({ ...context, html }).specs).toEqual({
+      Compatibility: "standard-size cards up to 35pt thickness",
+      Dimensions: "64mm x 89mm",
+      Material: "stationery-grade, non-PVC materials",
+      Capacity: "5 Pack",
+    });
+  });
+
+  it("maps explicit material and fit feature rows inside a specifications section", () => {
+    const html = `<script type="application/ld+json">${JSON.stringify({
+      "@type": "Product",
+      name: "12-Pocket Exo-Tec Zip Binder",
+      sku: "VX-EX01-12BK",
+      brand: "Vault X",
+    })}</script>
+      <section class="product-specifications-section">
+        <table>
+          <tr><td class="label">Width</td><td class="value">330mm</td></tr>
+          <tr><td class="label">Height</td><td class="value">350mm</td></tr>
+          <tr><td class="label">Capacity</td><td class="value">480 Cards</td></tr>
+        </table>
+        <table class="features">
+          <tr><td class="feature-icon"></td><td>Water-resistant Exo-Tec material</td></tr>
+          <tr><td class="feature-icon"></td><td>Fits standard size gaming cards</td></tr>
+        </table>
+      </section>`;
+
+    expect(parseProductPage({ ...context, html }).specs).toMatchObject({
+      Material: "Water-resistant Exo-Tec material",
+      Compatibility: "standard size gaming cards",
+    });
+  });
+
+  it("extracts bounded facts from a main product-description bullet list", () => {
+    const html = `<script type="application/ld+json">${JSON.stringify({
+      "@type": "ProductGroup",
+      name: "Graded Card Case",
+      sku: "UP-16221",
+      brand: "Ultra PRO",
+    })}</script>
+      <div class="product-description">
+        <ul>
+          <li>Graded Card Case for securely storing and transporting up to 100 graded card slabs</li>
+          <li>Made of extra-thick ABS with an IP67 waterproof and dustproof rating</li>
+          <li>Measures 14.6 in x 14 in x 7 in and includes handle for easy transport</li>
+        </ul>
+      </div>`;
+
+    expect(parseProductPage({ ...context, html }).specs).toEqual({
+      Capacity: "100 graded card slabs",
+      Compatibility: "graded card slabs",
+      Material: "extra-thick ABS",
+      Dimensions: "14.6 in x 14 in x 7 in",
+    });
+  });
+
+  it("extracts Ultra PRO ONE-TOUCH material, fit, dimensions, and thickness", () => {
+    const html = `<script type="application/ld+json">${JSON.stringify({
+      "@type": "ProductGroup",
+      name: "35PT UV ONE-TOUCH Magnetic Holder (5ct)",
+      sku: "81575",
+      brand: "Ultra PRO",
+      offers: {
+        "@type": "Offer",
+        price: "3.99",
+        priceCurrency: "USD",
+      },
+    })}</script>
+      <div class="product-description">
+        <p>The holder is made with non-PVC materials to provide acid-free protection. This model can hold standard cards (2-1/2&quot; X 3-1/2&quot;) up to 35pt in thickness.</p>
+      </div>`;
+
+    expect(parseProductPage({ ...context, html }).specs).toEqual({
+      Material: "non-PVC materials",
+      Compatibility: "standard cards",
+      Dimensions: '2-1/2" X 3-1/2"',
+      Capacity: "35pt thickness",
+    });
+  });
+
+  it("extracts a reviewed Slabmags product identity and graded-slab facts", () => {
+    const html = `
+      <meta property="og:title" content="Medium Sized BGS Slabmags Case - Matte Black - Slabmags" />
+      <meta property="og:image" content="https://slabmags.com/cdn/shop/files/SM-BGS-M-BLA.jpg" />
+      <meta property="product:price:amount" content="24.99" />
+      <meta property="product:price:currency" content="USD" />
+      <variant-sku>SKU: SM-BGS-M-BLA</variant-sku>
+      <div class="product-info__description">
+        <p>
+          <strong>Features</strong><br />
+          • Aluminum Alloy Frame<br />
+          • Full Front / Back Crack Resistant Tempered Glass<br />
+          • 3.50 L x 0.57 W x 5.38 H inch<br />
+          • Compatible card thickness: 11.5mm Size And Under<br />
+          <strong>What's in the box</strong><br />
+          • 1 Slabmags® Case
+        </p>
+      </div>`;
+
+    expect(
+      parseProductPage({
+        sourceId: "slabmags",
+        sourceUrl:
+          "https://slabmags.com/products/medium-sized-bgs-slabmags-black",
+        fetchedAt: context.fetchedAt,
+        html,
+      }),
+    ).toMatchObject({
+      brand: "Slabmags",
+      title: "Medium Sized BGS Slabmags Case - Matte Black",
+      sku: "SM-BGS-M-BLA",
+      price: { amount: 2499, currency: "USD" },
+      specs: {
+        Material: "Aluminum Alloy Frame",
+        Dimensions: "3.50 L x 0.57 W x 5.38 H inch",
+        Capacity: "1 graded card slab",
+        Compatibility: "BGS graded card slabs up to 11.5mm thickness",
+      },
+      remoteMedia: [
+        {
+          url: "https://slabmags.com/cdn/shop/files/SM-BGS-M-BLA.jpg",
+          width: null,
+          height: null,
+        },
+      ],
+    });
+  });
+
+  it("extracts comic bag facts from explicit product copy", () => {
+    const html = `<script type="application/ld+json">${JSON.stringify({
+      "@type": "ProductGroup",
+      name: "Current Size Comic Bags (100ct)",
+      sku: "81975",
+      brand: "Ultra PRO",
+    })}</script>
+      <div class="product-description">
+        <p>Ultra-clear bags. 100 per pack, acid-free, and no PVC.</p>
+        <ul>
+          <li>Stores Current size comics up to 6-7/8 in x 10-1/2 in</li>
+          <li>High quality 2 mil archival-safe polypropylene</li>
+          <li>Acid-Free / No PVC</li>
+        </ul>
+      </div>`;
+
+    expect(parseProductPage({ ...context, html }).specs).toEqual({
+      Capacity: "100 per pack",
+      Compatibility: "Current size comics",
+      Dimensions: "6-7/8 in x 10-1/2 in",
+      Material: "2 mil archival-safe polypropylene",
+    });
+  });
+
+  it("extracts comic board material, size, compatibility, and title count", () => {
+    const html = `<script type="application/ld+json">${JSON.stringify({
+      "@type": "ProductGroup",
+      name: "Current Size Comic Boards (100ct)",
+      sku: "80250",
+      brand: "Ultra PRO",
+    })}</script>
+      <div class="product-description">
+        <p>Current size comic boards. 100 per pack. Size: 6-3/4&quot; x 10-1/2&quot;. 24 point board.</p>
+        <ul>
+        <li>Current comic board size 6-3/4&quot; x 10-1/2&quot;</li>
+        <li>24 Points, white on both sides, coated on one side</li>
+        <li>Archival-safe, non-PVC materials</li>
+        </ul>
+      </div>`;
+
+    expect(parseProductPage({ ...context, html }).specs).toEqual({
+      Dimensions: '6-3/4" x 10-1/2"',
+      Compatibility: "Current size comics",
+      Material: "Archival-safe, non-PVC materials",
+      Capacity: "100 per pack",
+    });
+  });
+
+  it("extracts comic preserver facts from explicit product copy", () => {
+    const html = `<script type="application/ld+json">${JSON.stringify({
+      "@type": "ProductGroup",
+      name: "Silver Age Size Comic Preservers (10ct)",
+      sku: "85343",
+      brand: "Ultra PRO",
+    })}</script>
+      <div class="product-description">
+        <p>The ultimate bag and board combination is available in a 10 count pack.</p>
+        <ul>
+          <li>For comic books measuring up to 7-1/4&quot; x 10-1/2&quot;</li>
+          <li>Heavy gauge and archival safe polypropylene film (Acid-free / No PVC)</li>
+        </ul>
+      </div>`;
+
+    expect(parseProductPage({ ...context, html }).specs).toEqual({
+      Capacity: "10 per pack",
+      Compatibility: "comic books",
+      Dimensions: '7-1/4" x 10-1/2"',
+      Material: "Heavy gauge and archival safe polypropylene film",
+    });
+  });
+
+  it("extracts flexible comic page facts without inferring a material", () => {
+    const html = `<script type="application/ld+json">${JSON.stringify({
+      "@type": "ProductGroup",
+      name: "Flexible Current and Silver Age Size Comic Pages (100ct)",
+      sku: "81697",
+      brand: "Ultra PRO",
+    })}</script>
+      <div class="product-description">
+        <p>Ultra-clear, archival-safe pages designed to hold comics with 7-1/4&quot; x 10-1/2&quot; dimensions or smaller. Fits both Current and Silver Age comics.</p>
+        <ul>
+          <li>Stores Current and Silver Age size comic books</li>
+          <li>Fits 3-Ring binders</li>
+          <li>Acid-Free/ No PVC</li>
+        </ul>
+      </div>`;
+
+    expect(parseProductPage({ ...context, html }).specs).toEqual({
+      Dimensions: '7-1/4" x 10-1/2"',
+      Compatibility: "Current and Silver Age comics",
+      Material: "Acid-Free/ No PVC",
+      Capacity: "100 per pack",
+    });
+  });
+
+  it("extracts Life Magazine board material from its explicit board weight", () => {
+    const html = `<script type="application/ld+json">${JSON.stringify({
+      "@type": "ProductGroup",
+      name: "Life Magazine Size Comic Boards (100ct)",
+      sku: "80255",
+      brand: "Ultra PRO",
+    })}</script>
+      <div class="product-description">
+        <p>Life Magazine size boards. 100 per pack. Size: 10-7/8&quot; x 15&quot;. 24 point board.</p>
+        <ul>
+          <li>Life Magazine Board size 10-7/8&quot; x 15&quot;</li>
+          <li>24 Points, white on both sides, coated on one side</li>
+        </ul>
+      </div>`;
+
+    expect(parseProductPage({ ...context, html }).specs).toEqual({
+      Capacity: "100 per pack",
+      Compatibility: "Life Magazine size comics",
+      Dimensions: '10-7/8" x 15"',
+      Material: "24 point board",
+    });
+  });
+
+  it("extracts Signature Series comic cover facts", () => {
+    const html = `<script type="application/ld+json">${JSON.stringify({
+      "@type": "ProductGroup",
+      name: "Signature Series Comic Bags (10ct)",
+      sku: "84825",
+      brand: "Ultra PRO",
+    })}</script>
+      <div class="product-description"><ul>
+        <li>Sized for &quot;Current&quot; size comics, sized up to 6-7/8&quot; x 10-1/2&quot;</li>
+        <li>Ten (10) archival-safe, acid-free polypropylene covers per pack</li>
+      </ul></div>`;
+
+    expect(parseProductPage({ ...context, html }).specs).toEqual({
+      Compatibility: "Current size comics",
+      Dimensions: '6-7/8" x 10-1/2"',
+      Material: "archival-safe, acid-free polypropylene",
+      Capacity: "10 per pack",
+    });
+  });
+
+  it("extracts comic divider fit and overall dimensions", () => {
+    const html = `<script type="application/ld+json">${JSON.stringify({
+      "@type": "ProductGroup",
+      name: "White Comic Dividers (25ct)",
+      sku: "81112",
+      brand: "Ultra PRO",
+    })}</script>
+      <div class="product-description">
+        <p>Constructed from rigid, acid-free material with no PVC and fits in most comic storage boxes.</p>
+        <ul>
+          <li>Overall dimension of 7-1/2&quot; x 11&quot; (190.5mm x 279.4mm)</li>
+          <li>25 per pack, 12 packs per case</li>
+        </ul>
+      </div>`;
+
+    expect(parseProductPage({ ...context, html }).specs).toEqual({
+      Material: "rigid, acid-free material",
+      Compatibility: "most comic storage boxes",
+      Dimensions: '7-1/2" x 11" (190.5mm x 279.4mm)',
+      Capacity: "25 per pack",
+    });
+  });
+
+  it("extracts coin case facts only from explicit product detail copy", () => {
+    const html = `<script type="application/ld+json">${JSON.stringify({
+      "@type": "Product",
+      name: "CARGO L12 Coin Case for Flips or QUADRUM",
+      sku: "339227",
+      brand: "LIGHTHOUSE",
+    })}</script>
+      <div class="product-details"><p>Aluminum coin case complete with 12 trays for up to 180 flips or QUADRUM.</p></div>
+      <div class="product-description">
+        <p>Coin case CARGO L12 with 12 trays for 180 2x2 '' coinholders. Lined throughout in blue velour.</p>
+        <p>Dimensions (L/W/H): 16 x 9-3/8 x 5 in.</p>
+      </div>`;
+
+    expect(parseProductPage({ ...context, html }).specs).toEqual({
+      Material: "Aluminum",
+      Capacity: "180 coin holders",
+      Compatibility: "2x2 coin holders",
+      Dimensions: "16 x 9-3/8 x 5 in",
+    });
+  });
+
+  it("extracts leatherette coin case facts from explicit product copy", () => {
+    const html = `<script type="application/ld+json">${JSON.stringify({
+      "@type": "Product",
+      name: "PRESIDIO Coin Case for Coin Flips or QUADRUM",
+      sku: "340969",
+      brand: "LIGHTHOUSE",
+    })}</script>
+      <div class="product-details"><p>Leatherette coin case with padded lid, fabric inner lining, black. Holds up to 100 coin flips or snaplocks.</p></div>
+      <div class="product-description">
+        <p>Stylish black leatherette coin case with padded lid, finely stitched seams and black fabric inner lining. Holds up to100 QUADRUM snaplocks or 2x2 coin flips. The enclosed stoppers support partially filled rows.</p>
+        <p>Dimensions: 8 5/8 x 5 7/8 x 2 1/2 in.</p>
+      </div>`;
+
+    expect(parseProductPage({ ...context, html }).specs).toEqual({
+      Material: "Leatherette",
+      Capacity: "100 coin holders",
+      Compatibility: "QUADRUM snaplocks or 2x2 coin flips",
+      Dimensions: "8 5/8 x 5 7/8 x 2 1/2 in",
+    });
   });
 
   it("ignores generic tables and prohibited review, UGC, recommendation, and customer-photo containers", () => {

@@ -338,6 +338,13 @@ function isDeniedRouteSegment(segment: string) {
 }
 
 export function isProhibitedCatalogCandidatePath(path: string) {
+  if (
+    /^\/products\/(?:magazine-size-(?:resealable-)?comic-bags-100ct|(?:life-)?magazine-size-comic-boards-100ct)$/u.test(
+      path.toLowerCase(),
+    )
+  ) {
+    return false;
+  }
   const pathTokens = path
     .toLowerCase()
     .split(/[^a-z0-9]+/gu)

@@ -266,8 +266,13 @@ function collectProductNodes(
   if ("@graph" in value) {
     collectProductNodes(value["@graph"], output, budget, depth + 1);
   }
-  if (hasProductGroupType(value["@type"]) && "hasVariant" in value) {
-    collectProductNodes(value.hasVariant, output, budget, depth + 1);
+  if (hasProductGroupType(value["@type"])) {
+    if ("hasVariant" in value) {
+      collectProductNodes(value.hasVariant, output, budget, depth + 1);
+    }
+    if ("sku" in value || "mpn" in value) {
+      output.push(value);
+    }
   }
 }
 
@@ -511,8 +516,12 @@ function variantAvailability(value: unknown) {
   return "unknown" as const;
 }
 
-function extractProduct(node: PlainRecord): ExtractedProductFacts | null {
-  const brand = extractBrand(node.brand);
+function extractProduct(
+  node: PlainRecord,
+  reviewedBrandFallback?: string,
+): ExtractedProductFacts | null {
+  const brand =
+    extractBrand(node.brand) ?? factualText(reviewedBrandFallback);
   const title = factualText(node.name);
   const sku = factualText(node.sku) ?? factualText(node.mpn);
   if (!brand || !title || !sku) return null;
@@ -532,7 +541,10 @@ function extractProduct(node: PlainRecord): ExtractedProductFacts | null {
   };
 }
 
-export function extractProductJsonLd(html: string) {
+export function extractProductJsonLd(
+  html: string,
+  options: { reviewedBrandFallback?: string } = {},
+) {
   const $ = load(html);
   removeProhibitedDomSubtrees($);
   const products: ExtractedProductFacts[] = [];
@@ -551,7 +563,7 @@ export function extractProductJsonLd(html: string) {
     const nodes: PlainRecord[] = [];
     collectProductNodes(parsed, nodes, pageBudget);
     for (const node of nodes) {
-      const product = extractProduct(node);
+      const product = extractProduct(node, options.reviewedBrandFallback);
       if (product) products.push(product);
     }
   });

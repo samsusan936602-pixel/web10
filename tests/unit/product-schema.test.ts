@@ -126,13 +126,23 @@ describe("productSchema", () => {
     expect(productSchema.safeParse(makeProduct(1)).success).toBe(true);
   });
 
-  it.each([998, 10_000, 999.5])(
-    "rejects a non-catalog price amount of %s cents",
+  it.each([0, -1, 999.5])(
+    "rejects a non-positive or fractional price amount of %s cents",
     (amount) => {
       const product = makeProduct(1);
       product.variants[0].price.amount = amount;
 
       expect(productSchema.safeParse(product).success).toBe(false);
+    },
+  );
+
+  it.each([299, 10_000])(
+    "accepts a real positive catalog price amount of %s cents",
+    (amount) => {
+      const product = makeProduct(1);
+      product.variants[0].price.amount = amount;
+
+      expect(productSchema.safeParse(product).success).toBe(true);
     },
   );
 
@@ -164,13 +174,13 @@ describe("productSchema", () => {
   });
 
   it.each([
-    ["width", 1599],
-    ["height", 1599],
-  ])("rejects product media with %s below 1600 pixels", (field, value) => {
+    ["width", 700],
+    ["height", 700],
+  ])("accepts verified product media with positive %s", (field, value) => {
     const product = makeProduct(1);
     product.media[0] = { ...product.media[0], [field]: value };
 
-    expect(productSchema.safeParse(product).success).toBe(false);
+    expect(productSchema.safeParse(product).success).toBe(true);
   });
 
   it.each([
@@ -426,33 +436,35 @@ describe("generated catalog", () => {
     expect(catalogSchema.parse(rawCatalog)).toEqual(catalog);
   });
 
-  it("emits ten clearly identified VAULTED fictional concepts with no more than eight featured", () => {
-    expect(catalog).toHaveLength(10);
-    expect(catalog.filter((product) => product.featured)).toHaveLength(8);
+  it("emits a publishable real catalog across all five approved categories", () => {
+    expect(catalog.length).toBeGreaterThanOrEqual(10);
+    expect(new Set(catalog.map((product) => product.category)).size).toBe(5);
     expect(
       catalog.every(
         (product) =>
-          product.rightsStatus === "owned-generated" &&
-          product.sourceMetadata.source ===
-            "VAULTED generated fictional concept fixture" &&
-          product.sourceMetadata.sourceUrl ===
-            "internal://vaulted/generated-concept-fixtures" &&
-          product.description.includes(
-            "fictional VAULTED UI-development concept",
+          product.rightsStatus === "licensed-import" &&
+          product.sourceMetadata.sourceUrl.startsWith("https://") &&
+          product.media.every((media) =>
+            media.src.startsWith("/media/products/imported/"),
           ),
       ),
     ).toBe(true);
   });
 
-  it("uses the approved illustrative demo inventory values for every concept variant", () => {
-    expect(
-      catalog.every((product) =>
-        product.variants.every(
-          (variant) =>
-            variant.inventoryStatus === "in-stock" &&
-            variant.availableQuantity === 50,
-        ),
-      ),
-    ).toBe(true);
+  it("keeps all published product and variant identifiers unique", () => {
+    const variants = catalog.flatMap((product) => product.variants);
+
+    expect(new Set(catalog.map((product) => product.id)).size).toBe(
+      catalog.length,
+    );
+    expect(new Set(catalog.map((product) => product.handle)).size).toBe(
+      catalog.length,
+    );
+    expect(new Set(variants.map((variant) => variant.id)).size).toBe(
+      variants.length,
+    );
+    expect(new Set(variants.map((variant) => variant.sku)).size).toBe(
+      variants.length,
+    );
   });
 });

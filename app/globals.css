@@ -1,19 +1,26 @@
 @import "tailwindcss";
 
 :root {
-  --obsidian: #0a0b0d;
-  --graphite: #15181d;
-  --warm-white: #f5f2ea;
-  --paper-white: #fbfaf6;
-  --ink: #16181c;
-  --ultraviolet: #7c5cff;
-  --icy-cyan: #78e8ff;
-  --focus: #7c5cff;
-  color-scheme: light dark;
+  --obsidian: #202733;
+  --graphite: #414a58;
+  --warm-white: #f4f1e9;
+  --paper-white: #ffffff;
+  --ink: #1e2633;
+  --ultraviolet: #6750a4;
+  --icy-cyan: #ddecef;
+  --archive-sage: #dde4da;
+  --archive-clay: #e3d2c2;
+  --archive-line: #d8d3c9;
+  --focus: #6750a4;
+  color-scheme: light;
 }
 
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
 body {
   margin: 0;
   background: var(--warm-white);
@@ -21,13 +28,50 @@ body {
   font-family: "Manrope Variable", Inter, Arial, sans-serif;
   text-rendering: optimizeLegibility;
 }
-h1, h2, .font-display { font-family: "Instrument Serif", Georgia, serif; }
-a { color: inherit; text-decoration: none; }
-button, input, select, textarea { font: inherit; }
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-.container { width: min(100% - 32px, 1280px); margin-inline: auto; }
-.skip-link { position: fixed; left: 16px; top: -64px; z-index: 100; }
-.skip-link:focus { top: 16px; }
+h1,
+h2,
+.font-display {
+  font-family: "Instrument Serif", Georgia, serif;
+}
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+::selection {
+  background: var(--archive-sage);
+}
+.container {
+  width: min(100% - 32px, 1280px);
+  margin-inline: auto;
+}
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: -64px;
+  z-index: 100;
+  border-radius: 999px;
+  background: var(--paper-white);
+  padding: 12px 18px;
+  color: var(--ink);
+}
+.skip-link:focus {
+  top: 16px;
+}
+.category-entry {
+  grid-template-rows: auto minmax(4.5rem, auto) minmax(7rem, 1fr) auto;
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

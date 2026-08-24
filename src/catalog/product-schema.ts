@@ -9,7 +9,7 @@ export const categorySchema = z.enum([
 ]);
 
 const moneySchema = z.object({
-  amount: z.number().int().min(999).max(9999),
+  amount: z.number().int().positive(),
   currency: z.literal("USD"),
 });
 
@@ -66,8 +66,8 @@ const safeImageFilename =
   "[a-z0-9]+(?:[._-][a-z0-9]+)*\\.(?:avif|jpe?g|png|webp)";
 
 const mediaFields = {
-  width: z.number().int().min(1600),
-  height: z.number().int().min(1600),
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
   alt: knownValueString(12),
 };
 

@@ -1,5 +1,6 @@
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
+import { pathToFileURL } from "node:url";
 
 import { z } from "zod";
 
@@ -10,6 +11,7 @@ import {
 } from "@/src/catalog/research-schema";
 import {
   catalogSchema,
+  categorySchema,
   type Product,
   type ProductVariant,
 } from "@/src/catalog/product-schema";
@@ -43,7 +45,11 @@ export type PublishOptions = {
   mediaRightsPath: string;
   outputPath: string;
   selectedIds: string[];
-  requireAtLeast: { products: number; categories: number };
+  requireAtLeast: {
+    products: number;
+    categories: number;
+    productsPerCategory: number;
+  };
 };
 
 export type PublishResult = {
@@ -63,20 +69,61 @@ function parseDimensions(text: string): {
   heightMm: number;
   depthMm: number;
 } {
-  const normalized = text.replace(/\u00d7/gu, "x");
-  const numbers = normalized.match(/\d+(?:\.\d+)?/gu);
-  const unitMatch = normalized.match(/\b(in|mm|cm)\b/iu);
-  const unit = unitMatch ? unitMatch[1].toLowerCase() : "in";
-  if (!numbers || numbers.length < 2) {
+  const normalized = text
+    .replace(/\u00d7/gu, "x")
+    .replace(/[\u201c\u201d]/gu, '"')
+    .replace(/[\u2018\u2019]/gu, "'")
+    .trim();
+  const metricAlternative = [...normalized.matchAll(/\(([^()]*(?:mm|cm)[^()]*)\)/giu)]
+    .map((match) => match[1])
+    .find((value) => value.split(/\s*x\s*/iu).length >= 2);
+  const value = metricAlternative ?? normalized.replace(/\s*\([^()]*\)\s*$/u, "");
+  const axes = value.split(/\s*x\s*/iu).map((axis) => axis.trim());
+  if (axes.length < 2 || axes.length > 3) {
     throw new Error(`Cannot parse dimensions from: ${text}`);
   }
-  const toMm = (val: string) => {
-    const num = parseFloat(val);
+
+  const sharedUnit = (() => {
+    const units = [...value.matchAll(/(?:^|[^a-z])(mm|cm|in(?:ches?)?)(?=$|[^a-z])/giu)];
+    if (units.length > 0) return units.at(-1)?.[1].toLowerCase();
+    if (/['"]/u.test(value)) return "in";
+    return "in";
+  })();
+
+  const numericValue = (axis: string): number => {
+    const cleaned = axis
+      .replace(/(?:mm|cm|in(?:ches?)?)/giu, "")
+      .replace(/['"]/gu, "")
+      .trim();
+    const mixed = /^(\d+(?:\.\d+)?)\s*(?:-|\s)\s*(\d+)\s*\/\s*(\d+)/u.exec(
+      cleaned,
+    );
+    if (mixed) {
+      const denominator = Number(mixed[3]);
+      if (denominator === 0) throw new Error(`Cannot parse dimensions from: ${text}`);
+      return Number(mixed[1]) + Number(mixed[2]) / denominator;
+    }
+    const fraction = /^(\d+)\s*\/\s*(\d+)/u.exec(cleaned);
+    if (fraction) {
+      const denominator = Number(fraction[2]);
+      if (denominator === 0) throw new Error(`Cannot parse dimensions from: ${text}`);
+      return Number(fraction[1]) / denominator;
+    }
+    const decimal = /^\d+(?:\.\d+)?/u.exec(cleaned);
+    if (!decimal) throw new Error(`Cannot parse dimensions from: ${text}`);
+    return Number(decimal[0]);
+  };
+
+  const toMm = (axis: string) => {
+    const num = numericValue(axis);
+    const explicitUnit = /(?:^|[^a-z])(mm|cm|in(?:ches?)?)(?=$|[^a-z])/iu.exec(axis)?.[1];
+    const unit = (explicitUnit ?? sharedUnit ?? "in").toLowerCase();
     if (unit === "in") return Math.round(num * 25.4);
+    if (unit === "inch" || unit === "inches") return Math.round(num * 25.4);
     if (unit === "cm") return Math.round(num * 10);
     return Math.round(num);
   };
-  const mapped = numbers.slice(0, 3).map(toMm);
+  const mapped = axes.map(toMm);
   const w = mapped[0];
   const h = mapped[1];
   const d = mapped.length > 2 ? mapped[2] : 1;
@@ -187,6 +234,7 @@ export function publishRealCatalog(options: PublishOptions): PublishResult {
 
   const products: Product[] = [];
   const categoriesCovered = new Set<string>();
+  const productsByCategory = new Map<string, number>();
 
   for (const research of selected) {
     if (!research.publishable) {
@@ -224,6 +272,10 @@ export function publishRealCatalog(options: PublishOptions): PublishResult {
     const product = mapResearchToProduct(research, mediaEntry);
     products.push(product);
     categoriesCovered.add(research.category);
+    productsByCategory.set(
+      research.category,
+      (productsByCategory.get(research.category) ?? 0) + 1,
+    );
   }
 
   if (products.length < options.requireAtLeast.products) {
@@ -235,6 +287,14 @@ export function publishRealCatalog(options: PublishOptions): PublishResult {
     throw new Error(
       `At least ${options.requireAtLeast.categories} categories required, got ${categoriesCovered.size}`,
     );
+  }
+  for (const category of categorySchema.options) {
+    const count = productsByCategory.get(category) ?? 0;
+    if (count < options.requireAtLeast.productsPerCategory) {
+      throw new Error(
+        `At least ${options.requireAtLeast.productsPerCategory} products required for ${category}, got ${count}`,
+      );
+    }
   }
 
   const seenIds = new Set<string>();
@@ -274,7 +334,7 @@ export function publishRealCatalog(options: PublishOptions): PublishResult {
   };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const args = process.argv.slice(2);
   const options: PublishOptions = {
     candidatesPath:
@@ -282,7 +342,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     mediaRightsPath: args[1] || join("data", "catalog", "media-rights.json"),
     outputPath: args[2] || join("src", "data", "catalog.generated.json"),
     selectedIds: [],
-    requireAtLeast: { products: 10, categories: 5 },
+    requireAtLeast: {
+      products: 100,
+      categories: 5,
+      productsPerCategory: 20,
+    },
   };
   let i = 3;
   while (i < args.length) {
@@ -292,10 +356,20 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       options.requireAtLeast.products = Number(args[++i]);
     } else if (args[i] === "--min-categories") {
       options.requireAtLeast.categories = Number(args[++i]);
+    } else if (args[i] === "--min-products-per-category") {
+      options.requireAtLeast.productsPerCategory = Number(args[++i]);
     }
     i += 1;
   }
   try {
+    if (options.selectedIds.length === 0) {
+      const candidates = JSON.parse(
+        readFileSync(options.candidatesPath, "utf8"),
+      ) as { accepted?: Array<Pick<ResearchProduct, "sourceId" | "sku">> };
+      options.selectedIds = (candidates.accepted ?? []).map(
+        (candidate) => `${candidate.sourceId}-${candidate.sku}`,
+      );
+    }
     const result = publishRealCatalog(options);
     console.log(
       `Published ${result.productsPublished} products across ${result.categoriesCovered} categories`,

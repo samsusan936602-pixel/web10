@@ -33,30 +33,54 @@ function expectEveryInternalRouteToUseNextLink(container: HTMLElement) {
   }
 }
 
-it("exposes shopping, search, account and cart navigation", () => {
+it("exposes brand, category, guide and primary shopping navigation", () => {
   const { container } = render(<SiteHeader />);
 
   expect(screen.getByRole("link", { name: "VAULTED" })).toHaveAttribute(
     "href",
     "/",
   );
-  expect(screen.getByRole("link", { name: "Shop" })).toHaveAttribute(
+  expect(screen.getByRole("link", { name: "Categories" })).toHaveAttribute(
+    "href",
+    "/#categories",
+  );
+  expect(screen.getByRole("link", { name: "Protection guide" })).toHaveAttribute(
+    "href",
+    "/protection-guide/",
+  );
+  expect(screen.getByRole("link", { name: "About" })).toHaveAttribute(
+    "href",
+    "/#about",
+  );
+  expect(screen.getByRole("link", { name: "Shop protection" })).toHaveAttribute(
     "href",
     "/collections/all/",
   );
-  expect(screen.getByRole("link", { name: "Search" })).toHaveAttribute(
-    "href",
-    "/search/",
+  expectEveryInternalRouteToUseNextLink(container);
+});
+
+it("exposes search, account, cart and service routes in the commerce header", () => {
+  render(<SiteHeader />);
+
+  expect(
+    screen.getByRole("search", { name: "Site search" }),
+  ).toBeInTheDocument();
+  expect(screen.getByRole("searchbox", { name: /search protection gear/i })).toHaveAttribute(
+    "name",
+    "q",
   );
-  expect(screen.getByRole("link", { name: "Account" })).toHaveAttribute(
+  expect(screen.getByRole("link", { name: /sign in/i })).toHaveAttribute(
     "href",
-    "/account/",
+    "/login/",
   );
   expect(screen.getByRole("link", { name: /cart/i })).toHaveAttribute(
     "href",
     "/cart/",
   );
-  expectEveryInternalRouteToUseNextLink(container);
+  expect(screen.getByRole("link", { name: /track order/i })).toHaveAttribute(
+    "href",
+    "/track-order/",
+  );
 });
 
 it("opens the mobile navigation dialog", async () => {
@@ -94,20 +118,14 @@ it("exposes mobile navigation routes as Next links with exact export hrefs", asy
   const navigation = screen.getByRole("navigation", { name: "Mobile" });
 
   expect(
-    within(navigation).getByRole("link", { name: "Shop" }),
-  ).toHaveAttribute("href", "/collections/all/");
+    within(navigation).getByRole("link", { name: "Categories" }),
+  ).toHaveAttribute("href", "/#categories");
   expect(
-    within(navigation).getByRole("link", { name: "Collections" }),
-  ).toHaveAttribute("href", "/collections/");
+    within(navigation).getByRole("link", { name: "Protection guide" }),
+  ).toHaveAttribute("href", "/protection-guide/");
   expect(
-    within(navigation).getByRole("link", { name: "Protection Guide" }),
-  ).toHaveAttribute("href", "/guides/protection/");
-  expect(
-    within(navigation).getByRole("link", { name: "Journal" }),
-  ).toHaveAttribute("href", "/journal/");
-  expect(
-    within(navigation).getByRole("link", { name: "Account" }),
-  ).toHaveAttribute("href", "/account/");
+    within(navigation).getByRole("link", { name: "About" }),
+  ).toHaveAttribute("href", "/#about");
   expectEveryInternalRouteToUseNextLink(container);
 });
 
@@ -163,12 +181,12 @@ it("moves focus into the dialog and traps Tab in both directions", async () => {
 
   await user.click(screen.getByRole("button", { name: "Menu" }));
   const closeButton = screen.getByRole("button", { name: "Close menu" });
-  const accountLink = screen.getByRole("link", { name: "Account" });
+  const aboutLink = screen.getByRole("link", { name: "About" });
 
   expect(closeButton).toHaveFocus();
 
   await user.tab({ shift: true });
-  expect(accountLink).toHaveFocus();
+  expect(aboutLink).toHaveFocus();
 
   await user.tab();
   expect(closeButton).toHaveFocus();
@@ -183,8 +201,8 @@ it("closes after navigation without overriding destination focus", async () => {
 
   try {
     await user.click(screen.getByRole("button", { name: "Menu" }));
-    const shopLink = screen.getByRole("link", { name: "Shop" });
-    shopLink.addEventListener(
+    const categoryLink = screen.getByRole("link", { name: "Categories" });
+    categoryLink.addEventListener(
       "click",
       (event) => {
         event.preventDefault();
@@ -192,7 +210,7 @@ it("closes after navigation without overriding destination focus", async () => {
       },
       { once: true },
     );
-    await user.click(shopLink);
+    await user.click(categoryLink);
 
     expect(
       screen.queryByRole("dialog", { name: "Navigation" }),
@@ -203,7 +221,7 @@ it("closes after navigation without overriding destination focus", async () => {
   }
 });
 
-it("keeps mobile Search and Cart outside the navigation dialog", async () => {
+it("keeps the primary shopping action visible beside the mobile menu", async () => {
   const user = userEvent.setup();
   render(<SiteHeader />);
 
@@ -211,18 +229,11 @@ it("keeps mobile Search and Cart outside the navigation dialog", async () => {
   const dialog = screen.getByRole("dialog", { name: "Navigation" });
 
   expect(
-    within(dialog).queryByRole("link", { name: "Search" }),
+    within(dialog).queryByRole("link", { name: "Shop protection" }),
   ).not.toBeInTheDocument();
-  expect(
-    within(dialog).queryByRole("link", { name: /cart/i }),
-  ).not.toBeInTheDocument();
-  expect(screen.getByRole("link", { name: "Search" })).toHaveAttribute(
+  expect(screen.getByRole("link", { name: "Shop protection" })).toHaveAttribute(
     "href",
-    "/search/",
-  );
-  expect(screen.getByRole("link", { name: /cart/i })).toHaveAttribute(
-    "href",
-    "/cart/",
+    "/collections/all/",
   );
 });
 
@@ -248,35 +259,83 @@ it("restores body scrolling when Strict Mode unmounts an open dialog", async () 
   }
 });
 
-it("exposes customer service and legal footer navigation", () => {
+it("exposes complete storefront and brand footer navigation", () => {
   const { container } = render(<SiteFooter />);
-  const customerService = screen.getByRole("navigation", {
-    name: "Customer service",
-  });
-  const legal = screen.getByRole("navigation", { name: "Legal" });
+  const explore = screen.getByRole("navigation", { name: "Explore" });
+  const brand = screen.getByRole("navigation", { name: "Brand" });
 
   expect(
-    within(customerService).getByRole("link", { name: "Shipping & Delivery" }),
-  ).toHaveAttribute("href", "/policies/shipping/");
+    within(explore).getByRole("link", { name: "All protection" }),
+  ).toHaveAttribute("href", "/collections/all/");
   expect(
-    within(customerService).getByRole("link", { name: "Returns & Refunds" }),
+    within(explore).getByRole("link", { name: "Shop by collection" }),
+  ).toHaveAttribute("href", "/#categories");
+  expect(
+    within(explore).getByRole("link", { name: "Protection guide" }),
+  ).toHaveAttribute("href", "/#guide");
+  expect(
+    within(brand).getByRole("link", { name: "Our promise" }),
+  ).toHaveAttribute("href", "/#about");
+  expect(
+    within(brand).getByRole("link", { name: "Protection-only catalog" }),
+  ).toHaveAttribute("href", "/#guide");
+  expectEveryInternalRouteToUseNextLink(container);
+});
+
+it("exposes help, account, company and policy footer navigation", () => {
+  render(<SiteFooter />);
+
+  const help = screen.getByRole("navigation", { name: "Help" });
+  const account = screen.getByRole("navigation", { name: "Account" });
+  const policies = screen.getByRole("navigation", { name: "Policies" });
+
+  expect(within(help).getByRole("link", { name: "Contact" })).toHaveAttribute(
+    "href",
+    "/contact/",
+  );
+  expect(within(account).getByRole("link", { name: "Create account" })).toHaveAttribute(
+    "href",
+    "/register/",
+  );
+  expect(
+    within(policies).getByRole("link", { name: "Returns & refunds" }),
   ).toHaveAttribute("href", "/policies/returns/");
   expect(
-    within(customerService).getByRole("link", { name: "Contact Us" }),
-  ).toHaveAttribute("href", "/contact/");
-  expect(
-    within(legal).getByRole("link", { name: "Policy Center" }),
-  ).toHaveAttribute("href", "/policies/");
-  expect(
-    within(legal).getByRole("link", { name: "Privacy Policy" }),
+    within(policies).getByRole("link", { name: "Privacy" }),
   ).toHaveAttribute("href", "/policies/privacy/");
+});
+
+it("shows five accepted payment methods", () => {
+  render(<SiteFooter />);
+
+  const paymentMethods = screen.getByRole("group", {
+    name: "Accepted payment methods",
+  });
+
+  for (const method of [
+    "Visa",
+    "Mastercard",
+    "American Express",
+    "PayPal",
+    "Apple Pay",
+  ]) {
+    expect(
+      within(paymentMethods).getByRole("img", { name: method }),
+    ).toBeInTheDocument();
+  }
+});
+
+it("publishes the approved business identity in the footer", () => {
+  render(<SiteFooter />);
+
+  expect(screen.getByText("GERANO VELTIS LLC")).toBeVisible();
   expect(
-    within(legal).getByRole("link", { name: "Your Privacy Choices" }),
-  ).toHaveAttribute("href", "/privacy-choices/");
+    screen.getByText(/5440 S 4420 W, Salt Lake City, UT 84118/i),
+  ).toBeVisible();
+  expect(screen.getByText(/Salt Lake County/i)).toBeVisible();
   expect(
-    within(legal).getByRole("link", { name: "Accessibility" }),
-  ).toHaveAttribute("href", "/policies/accessibility/");
-  expectEveryInternalRouteToUseNextLink(container);
+    screen.getByRole("link", { name: "support@geranoveltis.com" }),
+  ).toHaveAttribute("href", "mailto:support@geranoveltis.com");
 });
 
 it("wires the header, skip target and footer into the static root shell", () => {

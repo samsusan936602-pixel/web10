@@ -146,7 +146,47 @@ describe("parseDiscoveryArgs", () => {
         ],
         registry,
       ),
-    ).toEqual({ sourceIds: ["bcw", "topps-supplies"], maxProducts: 25 });
+    ).toEqual({
+      sourceIds: ["bcw", "topps-supplies"],
+      maxProducts: 25,
+      productUrls: [],
+      mergeExisting: false,
+    });
+  });
+
+  it("accepts an explicit request to merge into the existing research export", () => {
+    expect(
+      parseDiscoveryArgs(
+        ["--source", "bcw", "--merge-existing"],
+        registry,
+      ).mergeExisting,
+    ).toBe(true);
+  });
+
+  it("accepts only selected-source product URLs that match reviewed paths", () => {
+    expect(
+      parseDiscoveryArgs(
+        [
+          "--source",
+          "bcw",
+          "--product-url",
+          "https://www.bcwsupplies.com/products/card-sleeves-standard",
+        ],
+        registry,
+      ).productUrls,
+    ).toEqual(["https://www.bcwsupplies.com/products/card-sleeves-standard"]);
+
+    expect(() =>
+      parseDiscoveryArgs(
+        [
+          "--source",
+          "bcw",
+          "--product-url",
+          "https://example.test/products/graded-card-case",
+        ],
+        registry,
+      ),
+    ).toThrow(/unapproved --product-url/i);
   });
 
   it("rejects unknown sources, arbitrary origins, and invalid bounds", () => {

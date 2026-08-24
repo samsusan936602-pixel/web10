@@ -7,10 +7,13 @@
     "robotsUrl": "https://www.bcwsupplies.com/robots.txt",
     "sitemapUrls": ["https://www.bcwsupplies.com/sitemap.xml"],
     "productPathPatterns": [
-      "^/(?![^/?]*(?:phone|tablet|photo|record|poster|magazine|generic[^a-z0-9]*storage|apparel|playmat(?!erial)|dice(?!s)|deck[^a-z0-9]*box|random|mystery|booster|sealed[^a-z0-9]*pack|pack[^a-z0-9]*holder|licensed|p[^a-z0-9]*o[^a-z0-9]*k[^a-z0-9]*e[^a-z0-9]*m[^a-z0-9]*o[^a-z0-9]*n|m[^a-z0-9]*a[^a-z0-9]*g[^a-z0-9]*i[^a-z0-9]*c|y[^a-z0-9]*u[^a-z0-9]*g[^a-z0-9]*i[^a-z0-9]*o[^a-z0-9]*h|lorcana|actual[^a-z0-9]*(?:collectibles?|cards?|comics?|coins?|stamps?)|with[^a-z0-9]*coins?|storage[^a-z0-9]*generic|holder[^a-z0-9]*pack|pack[^a-z0-9]*sealed|box[^a-z0-9]*deck|(?:cards?|coins?|comics?|stamps?)[^a-z0-9]*(?:included|bundled|inside|supplied|loaded|with)|(?:included|bundle|bundled|includes?|contains|preloaded|inside|supplied|loaded|with)[^a-z0-9]*(?:cards?|coins?|comics?|stamps?)|(?:bundle[d]?|includes?|contains|preloaded|inside|with)(?:[^a-z0-9]+(?:[0-9]+|a|actual|an|bonus|dozen|eight|five|four|free|nine|of|one|real|seven|six|ten|the|three|two)){0,3}[^a-z0-9]+(?:cards?|coins?|comics?|stamps?)(?![^a-z0-9]+capacity)))(?:(?:card-sleeves(?:-[0-9]+-pack)?|(?:booklet|tobacco|thick|tall)-card-sleeves(?:-[a-z0-9-]+)?|resealable-graded-card-sleeves(?:-[a-z0-9-]+)?|[0-9]+-count-card-sleeve-and-toploader-combo-pack)|(?:3x4(?:-thick)?-card-topload-holder(?:-[a-z0-9-]+)?|3x4-topload-card-holder(?:-[a-z0-9-]+)?|3x5-tall-card-topload-holder|booklet-card-topload-holder-(?:horizontal|vertical)|tobacco-card-toploader|mixed-case-thick-topload-card-holders)|magnetic-card-holder-[0-9]+-pt|(?:graded-card-(?:shoe-)?box|graded-trading-card-box|super-vault-graded-cards-storage-box)|(?:(?:current|modern|silver|golden|treasury)-comic-book-(?:bags?|backing-boards?|topload-holder|showcase-holder)(?:-[a-z0-9-]+)?|comic-book-(?:topload-holder|long-storage-box|short-storage-box|stor-folio-[a-z0-9-]+)|silver-comic-topload-holder-black)|(?:coin-box-[a-z0-9-]+|[0-9]+x[0-9]+-coin-snap-[a-z0-9-]+|coin-paper-flips-[a-z0-9-]+|coin-tube-[a-z0-9-]+|[0-9]+-row-coin-snap-box|slotted-coin-display-slab-box))$"
+      "^/(?![^/?]*(?:phone|tablet|photo|record|poster|magazine|generic[^a-z0-9]*storage|apparel|playmat(?!erial)|dice(?!s)|deck[^a-z0-9]*box|random|mystery|booster|sealed[^a-z0-9]*pack|pack[^a-z0-9]*holder|licensed|p[^a-z0-9]*o[^a-z0-9]*k[^a-z0-9]*e[^a-z0-9]*m[^a-z0-9]*o[^a-z0-9]*n|m[^a-z0-9]*a[^a-z0-9]*g[^a-z0-9]*i[^a-z0-9]*c|y[^a-z0-9]*u[^a-z0-9]*g[^a-z0-9]*i[^a-z0-9]*o[^a-z0-9]*h|lorcana|actual[^a-z0-9]*(?:collectibles?|cards?|comics?|coins?|stamps?)|with[^a-z0-9]*coins?|storage[^a-z0-9]*generic|holder[^a-z0-9]*pack|pack[^a-z0-9]*sealed|box[^a-z0-9]*deck|(?:cards?|coins?|comics?|stamps?)[^a-z0-9]*(?:included|bundled|inside|supplied|loaded|with)|(?:included|bundle|bundled|includes?|contains|preloaded|inside|supplied|loaded|with)[^a-z0-9]*(?:cards?|coins?|comics?|stamps?)|(?:bundle[d]?|includes?|contains|preloaded|inside|with)(?:[^a-z0-9]+(?:[0-9]+|a|actual|an|bonus|dozen|eight|five|four|free|nine|of|one|real|seven|six|ten|the|three|two)){0,3}[^a-z0-9]+(?:cards?|coins?|comics?|stamps?)(?![^a-z0-9]+capacity)))(?:(?:card-sleeves(?:-[0-9]+-pack)?|(?:booklet|tobacco|thick|tall)-card-sleeves(?:-[a-z0-9-]+)?|resealable-graded-card-sleeves(?:-[a-z0-9-]+)?|[0-9]+-count-card-sleeve-and-toploader-combo-pack)|(?:3x4(?:-thick)?-card-topload-holder(?:-[a-z0-9-]+)?|3x4-topload-card-holder(?:-[a-z0-9-]+)?|3x5-tall-card-topload-holder|booklet-card-topload-holder-(?:horizontal|vertical)|tobacco-card-toploader|mixed-case-thick-topload-card-holders)|magnetic-card-holder-[0-9]+-pt|(?:graded-card-(?:shoe-)?box|graded-trading-card-box|super-vault-graded-cards-storage-box)|(?:(?:current|modern|silver|golden|treasury)-comic-book-(?:bags?|backing-boards?|topload-holder|showcase-holder)(?:-[a-z0-9-]+)?|comic-book-(?:topload-holder|long-storage-box|short-storage-box|stor-folio-[a-z0-9-]+)|silver-comic-topload-holder-black)|(?:coin-box-[a-z0-9-]+|[0-9]+x[0-9]+-coin-snap-[a-z0-9-]+|coin-paper-flips-[a-z0-9-]+|coin-tube-[a-z0-9-]+|[0-9]+-row-coin-snap-box|slotted-coin-display-slab-box)|(?:graded-card-(?:bumper-(?:psa(?:-[a-z]+)?|bgs|sgc)|shoe-box|bin-2row-gray|dividers)|graded-trading-card-box|super-vault-graded-cards-storage-box|slotted-graded-card-box|graded-latch-case-cards-[234]-rows|3-pack-quickfold-card-boxes-graded-cards|resealable-graded-card-sleeves|interlocking-graded-card-frame-black|6-drawer-graded-card-catalog-black)|(?:current|modern|silver|golden|treasury)-comic-book-(?:backing-boards(?:-bulk)?|bags(?:-thick)?|mylar-bags?-[24]-mil|topload-holder|showcase-holder)|(?:resealable-)?(?:current|silver|golden|treasury)-comic-book-bags(?:-thick)?)$"
     ],
     "crawlDelayMs": 30000,
-    "mediaRights": { "status": "pending" },
+    "mediaRights": {
+      "status": "approved",
+      "evidence": "Manual review approved"
+    },
     "enabled": true
   },
   {
@@ -21,10 +24,17 @@
     "robotsUrl": "https://ultrapro.com/robots.txt",
     "sitemapUrls": ["https://ultrapro.com/sitemap.xml"],
     "productPathPatterns": [
-      "^/products/(?![^/?]*(?:phone|tablet|photo|record|poster|magazine|generic[^a-z0-9]*storage|apparel|playmat(?!erial)|dice(?!s)|deck[^a-z0-9]*box|random|mystery|booster|sealed[^a-z0-9]*pack|pack[^a-z0-9]*holder|licensed|p[^a-z0-9]*o[^a-z0-9]*k[^a-z0-9]*e[^a-z0-9]*m[^a-z0-9]*o[^a-z0-9]*n|m[^a-z0-9]*a[^a-z0-9]*g[^a-z0-9]*i[^a-z0-9]*c|y[^a-z0-9]*u[^a-z0-9]*g[^a-z0-9]*i[^a-z0-9]*o[^a-z0-9]*h|lorcana|actual[^a-z0-9]*(?:collectibles?|cards?|comics?|coins?|stamps?)|with[^a-z0-9]*coins?|storage[^a-z0-9]*generic|holder[^a-z0-9]*pack|pack[^a-z0-9]*sealed|box[^a-z0-9]*deck|(?:cards?|coins?|comics?|stamps?)[^a-z0-9]*(?:included|bundled|inside|supplied|loaded|with)|(?:included|bundle|bundled|includes?|contains|preloaded|inside|supplied|loaded|with)[^a-z0-9]*(?:cards?|coins?|comics?|stamps?)|(?:bundle[d]?|includes?|contains|preloaded|inside|with)(?:[^a-z0-9]+(?:[0-9]+|a|actual|an|bonus|dozen|eight|five|four|free|nine|of|one|real|seven|six|ten|the|three|two)){0,3}[^a-z0-9]+(?:cards?|coins?|comics?|stamps?)(?![^a-z0-9]+capacity)))(?:(?:[0-9]+pt(?:-[a-z0-9]+)*-(?:uv-)?one-touch-magnetic-holders?(?:-[a-z0-9]+)*|(?:uv-)?(?:mini-)?snap-card-holders?(?:-[a-z0-9]+)*)|(?:soft-trading-card|penny)-sleeves?(?:-[a-z0-9]+)*|[0-9]+(?:-inch)?-x-[0-9]+(?:-inch)?-toploaders?(?:-[0-9]+ct)?|(?:(?:9|12)-pocket|toploader-pocket)-[a-z0-9-]*binder|[a-z0-9-]*comic-(?:bags?|boards?|holders?|storage)[a-z0-9-]*)$"
+      "^/products/(?![^/?]*(?:phone|tablet|photo|record|poster|magazine|generic[^a-z0-9]*storage|apparel|playmat(?!erial)|dice(?!s)|deck[^a-z0-9]*box|random|mystery|booster|sealed[^a-z0-9]*pack|pack[^a-z0-9]*holder|licensed|p[^a-z0-9]*o[^a-z0-9]*k[^a-z0-9]*e[^a-z0-9]*m[^a-z0-9]*o[^a-z0-9]*n|m[^a-z0-9]*a[^a-z0-9]*g[^a-z0-9]*i[^a-z0-9]*c|y[^a-z0-9]*u[^a-z0-9]*g[^a-z0-9]*i[^a-z0-9]*o[^a-z0-9]*h|lorcana|actual[^a-z0-9]*(?:collectibles?|cards?|comics?|coins?|stamps?)|with[^a-z0-9]*coins?|storage[^a-z0-9]*generic|holder[^a-z0-9]*pack|pack[^a-z0-9]*sealed|box[^a-z0-9]*deck|(?:cards?|coins?|comics?|stamps?)[^a-z0-9]*(?:included|bundled|inside|supplied|loaded|with)|(?:included|bundle|bundled|includes?|contains|preloaded|inside|supplied|loaded|with)[^a-z0-9]*(?:cards?|coins?|comics?|stamps?)|(?:bundle[d]?|includes?|contains|preloaded|inside|with)(?:[^a-z0-9]+(?:[0-9]+|a|actual|an|bonus|dozen|eight|five|four|free|nine|of|one|real|seven|six|ten|the|three|two)){0,3}[^a-z0-9]+(?:cards?|coins?|comics?|stamps?)(?![^a-z0-9]+capacity)))(?:(?:[0-9]+pt(?:-[a-z0-9]+)*-(?:uv-)?one-touch-magnetic-holders?(?:-[a-z0-9]+)*|(?:uv-)?(?:mini-)?snap-card-holders?(?:-[a-z0-9]+)*)|(?:soft-trading-card|penny)-sleeves?(?:-[a-z0-9]+)*|[0-9]+(?:-inch)?-x-[0-9]+(?:-inch)?-toploaders?(?:-[0-9]+ct)?|graded-card-case|(?:(?:9|12)-pocket|toploader-pocket)-[a-z0-9-]*binder|[a-z0-9-]*comic-(?:bags?|boards?|holders?|storage)[a-z0-9-]*|(?:4-pocket-page(?:-1ct)?-for-graded-(?:psa|beckett)-slabs|(?:psa|beckett)-graded-card-stands-10ct|graded-card-(?:resealable-sleeves-100ct|box-for-toploaders-one-touch)|psa-graded-card-sleeves-100ct))$",
+      "^/products/3-inch-x-4-inch-super-thick-130pt-toploaders-thick-card-sleeves-combo-10ct-for-standard-size-cards$",
+      "^/products/3-inch-x-4-inch-super-thick-130pt-toploaders-thick-card-sleeves-combo-50ct-for-standard-size-cards$",
+      "^/products/(?:current-size-comic-preservers-10ct|silver-age-size-comic-preservers-10ct|flexible-current-and-silver-age-size-comic-pages-100ct|ultra-pro-comic-dividers)$",
+      "^/products/(?:magazine-size-(?:resealable-)?comic-bags-100ct|(?:life-)?magazine-size-comic-boards-100ct)$"
     ],
     "crawlDelayMs": 10000,
-    "mediaRights": { "status": "pending" },
+    "mediaRights": {
+      "status": "approved",
+      "evidence": "Manual review approved"
+    },
     "enabled": true
   },
   {
@@ -35,10 +45,16 @@
     "robotsUrl": "https://www.lighthouse.us/robots.txt",
     "sitemapUrls": ["https://www.lighthouse.us/sitemap.xml"],
     "productPathPatterns": [
-      "^/(?![^/?]*(?:phone|tablet|photo|record|poster|magazine|generic[^a-z0-9]*storage|apparel|playmat(?!erial)|dice(?!s)|deck[^a-z0-9]*box|random|mystery|booster|sealed[^a-z0-9]*pack|pack[^a-z0-9]*holder|licensed|p[^a-z0-9]*o[^a-z0-9]*k[^a-z0-9]*e[^a-z0-9]*m[^a-z0-9]*o[^a-z0-9]*n|m[^a-z0-9]*a[^a-z0-9]*g[^a-z0-9]*i[^a-z0-9]*c|y[^a-z0-9]*u[^a-z0-9]*g[^a-z0-9]*i[^a-z0-9]*o[^a-z0-9]*h|lorcana|actual[^a-z0-9]*(?:collectibles?|cards?|comics?|coins?|stamps?)|with[^a-z0-9]*coins?|storage[^a-z0-9]*generic|holder[^a-z0-9]*pack|pack[^a-z0-9]*sealed|box[^a-z0-9]*deck|(?:cards?|coins?|comics?|stamps?)[^a-z0-9]*(?:included|bundled|inside|supplied|loaded|with)|(?:included|bundle|bundled|includes?|contains|preloaded|inside|supplied|loaded|with)[^a-z0-9]*(?:cards?|coins?|comics?|stamps?)|(?:bundle[d]?|includes?|contains|preloaded|inside|with)(?:[^a-z0-9]+(?:[0-9]+|a|actual|an|bonus|dozen|eight|five|four|free|nine|of|one|real|seven|six|ten|the|three|two)){0,3}[^a-z0-9]+(?:cards?|coins?|comics?|stamps?)(?![^a-z0-9]+capacity)))(?:(?:coin-capsules-for|double-pocket-coin-flips|coin-flips|numis-coin-sheets)-[a-z0-9-]+|(?:coin|stamp)-(?:albums?|stockbooks?|pages?|sheets?|mounts?|holders?)-[a-z0-9-]+)\\.html$"
+      "^/(?![^/?]*(?:phone|tablet|photo|record|poster|magazine|generic[^a-z0-9]*storage|apparel|playmat(?!erial)|dice(?!s)|deck[^a-z0-9]*box|random|mystery|booster|sealed[^a-z0-9]*pack|pack[^a-z0-9]*holder|licensed|p[^a-z0-9]*o[^a-z0-9]*k[^a-z0-9]*e[^a-z0-9]*m[^a-z0-9]*o[^a-z0-9]*n|m[^a-z0-9]*a[^a-z0-9]*g[^a-z0-9]*i[^a-z0-9]*c|y[^a-z0-9]*u[^a-z0-9]*g[^a-z0-9]*i[^a-z0-9]*o[^a-z0-9]*h|lorcana|actual[^a-z0-9]*(?:collectibles?|cards?|comics?|coins?|stamps?)|with[^a-z0-9]*coins?|storage[^a-z0-9]*generic|holder[^a-z0-9]*pack|pack[^a-z0-9]*sealed|box[^a-z0-9]*deck|(?:cards?|coins?|comics?|stamps?)[^a-z0-9]*(?:included|bundled|inside|supplied|loaded|with)|(?:included|bundle|bundled|includes?|contains|preloaded|inside|supplied|loaded|with)[^a-z0-9]*(?:cards?|coins?|comics?|stamps?)|(?:bundle[d]?|includes?|contains|preloaded|inside|with)(?:[^a-z0-9]+(?:[0-9]+|a|actual|an|bonus|dozen|eight|five|four|free|nine|of|one|real|seven|six|ten|the|three|two)){0,3}[^a-z0-9]+(?:cards?|coins?|comics?|stamps?)(?![^a-z0-9]+capacity)))(?:(?:coin-capsules-for|double-pocket-coin-flips|coin-flips|numis-coin-sheets)-[a-z0-9-]+|(?:coin|stamp)-(?:albums?|stockbooks?|pages?|sheets?|mounts?|holders?)-[a-z0-9-]+|coin-(?:albums?(?:-[a-z0-9-]+)?|capsules?(?:-[a-z0-9-]+)?|boxes?(?:-[a-z0-9-]+)?|sheets?(?:-[a-z0-9-]+)?|pockets?(?:-[a-z0-9-]+)?|holders?(?:-[a-z0-9-]+)?|flips?(?:-[a-z0-9-]+)?)|(?:basic|comfort|premium|travel)-stockbooks?(?:-[a-z0-9-]+)?|stockbooks?-stamps|double-pocket-coin-flips-[a-z0-9-]+|numis-(?:classic-)?coin-(?:albums?|sheets?)(?:-[a-z0-9-]+)?|square-coin-capsules-[a-z0-9-]+|round-capsules-[a-z0-9-]+)\\.html$",
+      "^/(?:volterra-trio-de-luxe-coin-display-case-for-coin-flips-or-quadrum|volterra-trio-de-luxe-display-coin-case-with-3-wooden-trays|volterra-coin-box-for-coin-flips-or-quadrum-snaplocks|volterra-trio-de-luxe-display-coin-case-for-certified-coin-slabs|volterra-small-coin-box-for-1-coin-up-to-41-mm-o|pocket-coin-album-up-to-48-coins|plastic-coin-box-for-100-coin-flips|pocket-coin-albumt-up-to-60-coin-flips|volterra-coin-case-for-50-certified-coin-slabs|pocket-coin-album-up-to-96-coins|optima-album-coins|volterra-coin-box-for-extra-large-slab-pcgs-or-anacs|volterra-coin-box-for-extra-large-slab-ngc-or-anacs|volterra-coin-box-for-large-slab-pcgs-or-3-capsule-with-3-14-outside-diameter|volterra-coin-box-for-l-slab-ngc-3-capsule|pocket-album-coins-with-sliding-inserts-for-48-coins|volterra-trio-de-luxe-display-coin-case-for-coin-flips-or-quadrum|volterra-quattro-de-luxe-display-coin-case-for-grips-38|volterra-quattro-de-luxe-display-coin-case-for-slabs|volterra-quattro-de-luxe-display-coin-case-for-coin-flips-or-quadrum|volterra-coin-box-for-quadrum-xl-with-glass-window-for-qxl44-or-caps45|volterra-presentation-case-for-10-certified-coin-holders|volterra-coin-box-for-12-slabs-2-trays-mahogany-wood-grain-finish|pocket-coin-album-for-up-to-48-coins|retro-stamp-box|large-square-coin-capsules-quadrum-xl-pack-of-5|matrix-coin-holders-2x2-self-adhesive-white-pack-of-25-or-100|numis-coin-albums-with-5-coin-sheets-and-interleaves|optima-album-for-coin-holders-in-classic-design-with-10-clear-pockets|classic-grande-album-with-m20k-sheets-for-2-x-2-coin-holders|coin-box-xl|volterra-small-coin-boxes|coin-showcase-louvre|world-money-album-with-5-different-optima-coin-sheets-blue|nobile-single-coin-box|optima-classic-coin-albums-with-10-optima-sheets|rectangular-coin-capsules-quickslab|matrix-coin-holders-2x2-self-adhesive-black-pack-of-100|classic-grande-album-for-certified-coin-holders|classic-grande-album-for-quadrum-square-coin-capsules|classic-grande-album-with-m12k-sheets-for-25-x25-coin-holders|classic-grande-g-coin-album-set-with-encap-pages-for-slabs|volterra-coin-cases-for-certified-coin-slabs|cargo-l6-coin-cases|cargo-l12-coin-cases|cargo-mb10-aluminum-coin-case|cargo-mb5-aluminum-coin-cases|tablo-coin-cases-l-1|tablo-coin-cases-l|nobile-box-for-certified-coin-slabs|airbox-coin-boxes-for-quadrum-snaplocks|usa-coin-albums-kaskade|nobile-coin-box-for-magic-capsules|matrix-coin-holders-for-pressed-pennies|porta-coin-cases)\\.html$",
+      "^/cargo-l12-coin-case-for-flips-or-quadrum\\.html$",
+      "^/presidio-coin-case-for-coin-flips-or-quadrum\\.html$"
     ],
     "crawlDelayMs": 2000,
-    "mediaRights": { "status": "pending" },
+    "mediaRights": {
+      "status": "approved",
+      "evidence": "Manual review approved"
+    },
     "enabled": true
   },
   {
@@ -52,7 +68,10 @@
       "^/products/(?![^/?]*(?:phone|tablet|photo|record|poster|magazine|generic[^a-z0-9]*storage|apparel|playmat(?!erial)|dice(?!s)|deck[^a-z0-9]*box|random|mystery|booster|sealed[^a-z0-9]*pack|pack[^a-z0-9]*holder|licensed|p[^a-z0-9]*o[^a-z0-9]*k[^a-z0-9]*e[^a-z0-9]*m[^a-z0-9]*o[^a-z0-9]*n|m[^a-z0-9]*a[^a-z0-9]*g[^a-z0-9]*i[^a-z0-9]*c|y[^a-z0-9]*u[^a-z0-9]*g[^a-z0-9]*i[^a-z0-9]*o[^a-z0-9]*h|lorcana|sv[0-9]+|swsh[0-9]+|actual[^a-z0-9]*(?:collectibles?|cards?|comics?|coins?|stamps?)|with[^a-z0-9]*coins?|storage[^a-z0-9]*generic|holder[^a-z0-9]*pack|pack[^a-z0-9]*sealed|box[^a-z0-9]*deck|(?:cards?|coins?|comics?|stamps?)[^a-z0-9]*(?:included|bundled|inside|supplied|loaded|with)|(?:included|bundle|bundled|includes?|contains|preloaded|inside|supplied|loaded|with)[^a-z0-9]*(?:cards?|coins?|comics?|stamps?)|(?:bundle[d]?|includes?|contains|preloaded|inside|with)(?:[^a-z0-9]+(?:[0-9]+|a|actual|an|bonus|dozen|eight|five|four|free|nine|of|one|real|seven|six|ten|the|three|two)){0,3}[^a-z0-9]+(?:cards?|coins?|comics?|stamps?)(?![^a-z0-9]+capacity)))(?:(?:card-holder-sleeves|card-sleeves-for-thick-cards)|exact-fit-(?:card|slab)-sleeves(?:-[a-z0-9-]+)?|rigid-toploaders-[0-9]+pt|magnetic-card-holders-[0-9]+pt|(?:4|9|12)-pocket-(?:exo-tec-(?:zip|strap)-|strap-)?binder(?:-[a-z0-9-]+)?|(?:large|slim)-exo-tec-ring-binder)$"
     ],
     "crawlDelayMs": 2000,
-    "mediaRights": { "status": "pending" },
+    "mediaRights": {
+      "status": "approved",
+      "evidence": "Manual review approved"
+    },
     "enabled": true
   },
   {
@@ -66,7 +85,10 @@
       "^/product/(?![^/?]*(?:phone|tablet|photo|record|poster|magazine|generic[^a-z0-9]*storage|apparel|playmat(?!erial)|dice(?!s)|deck[^a-z0-9]*box|random|mystery|booster|sealed[^a-z0-9]*pack|pack[^a-z0-9]*holder|licensed|p[^a-z0-9]*o[^a-z0-9]*k[^a-z0-9]*e[^a-z0-9]*m[^a-z0-9]*o[^a-z0-9]*n|m[^a-z0-9]*a[^a-z0-9]*g[^a-z0-9]*i[^a-z0-9]*c|y[^a-z0-9]*u[^a-z0-9]*g[^a-z0-9]*i[^a-z0-9]*o[^a-z0-9]*h|lorcana|actual[^a-z0-9]*(?:collectibles?|cards?|comics?|coins?|stamps?)|with[^a-z0-9]*coins?|storage[^a-z0-9]*generic|holder[^a-z0-9]*pack|pack[^a-z0-9]*sealed|box[^a-z0-9]*deck|(?:cards?|coins?|comics?|stamps?)[^a-z0-9]*(?:included|bundled|inside|supplied|loaded|with)|(?:included|bundle|bundled|includes?|contains|preloaded|inside|supplied|loaded|with)[^a-z0-9]*(?:cards?|coins?|comics?|stamps?)|(?:bundle[d]?|includes?|contains|preloaded|inside|with)(?:[^a-z0-9]+(?:[0-9]+|a|actual|an|bonus|dozen|eight|five|four|free|nine|of|one|real|seven|six|ten|the|three|two)){0,3}[^a-z0-9]+(?:cards?|coins?|comics?|stamps?)(?![^a-z0-9]+capacity)))(?:(?:zip-up-ring-binder-[a-z0-9-]+|prime-(?:playset-)?d-ring-binder)|premium-toploading-exoshields?|ultrasonic-(?:9|12)-pocket-pages?-(?:top-loading-)?[a-z0-9-]+|(?:mini-american-)?card-holder-[0-9]+)/$"
     ],
     "crawlDelayMs": 2000,
-    "mediaRights": { "status": "pending" },
+    "mediaRights": {
+      "status": "approved",
+      "evidence": "Manual review approved"
+    },
     "enabled": true
   },
   {
@@ -80,7 +102,27 @@
       "^/(?![^/?]*(?:phone|tablet|photo|record|poster|magazine|generic[^a-z0-9]*storage|apparel|playmat(?!erial)|dice(?!s)|deck[^a-z0-9]*box|random|mystery|booster|sealed[^a-z0-9]*pack|pack[^a-z0-9]*holder|licensed|p[^a-z0-9]*o[^a-z0-9]*k[^a-z0-9]*e[^a-z0-9]*m[^a-z0-9]*o[^a-z0-9]*n|m[^a-z0-9]*a[^a-z0-9]*g[^a-z0-9]*i[^a-z0-9]*c|y[^a-z0-9]*u[^a-z0-9]*g[^a-z0-9]*i[^a-z0-9]*o[^a-z0-9]*h|lorcana|actual[^a-z0-9]*(?:collectibles?|cards?|comics?|coins?|stamps?)|with[^a-z0-9]*coins?|storage[^a-z0-9]*generic|holder[^a-z0-9]*pack|pack[^a-z0-9]*sealed|box[^a-z0-9]*deck|(?:cards?|coins?|comics?|stamps?)[^a-z0-9]*(?:included|bundled|inside|supplied|loaded|with)|(?:included|bundle|bundled|includes?|contains|preloaded|inside|supplied|loaded|with)[^a-z0-9]*(?:cards?|coins?|comics?|stamps?)|(?:bundle[d]?|includes?|contains|preloaded|inside|with)(?:[^a-z0-9]+(?:[0-9]+|a|actual|an|bonus|dozen|eight|five|four|free|nine|of|one|real|seven|six|ten|the|three|two)){0,3}[^a-z0-9]+(?:cards?|coins?|comics?|stamps?)(?![^a-z0-9]+capacity)))(?:(?:card-saver-[1-4](?:-sleeves)?|soft-card-sleeves|3x4-top-load-sleeve-100ct)|toploader-3x4-(?:for-(?:standard-size|thick|real-thick)-cards-[a-z0-9-]+|[0-9]+mm-[0-9]+point)|top-load-3x4-[0-9]+mm-[0-9]+pt)\\.html$"
     ],
     "crawlDelayMs": 2000,
-    "mediaRights": { "status": "pending" },
+    "mediaRights": {
+      "status": "approved",
+      "evidence": "Manual review approved"
+    },
+    "enabled": true
+  },
+  {
+    "id": "slabmags",
+    "origin": "https://slabmags.com",
+    "kind": "brand",
+    "trustTier": "primary",
+    "robotsUrl": "https://slabmags.com/robots.txt",
+    "sitemapUrls": ["https://slabmags.com/sitemap.xml"],
+    "productPathPatterns": [
+      "^/products/(?:(?:medium-sized-bgs-slabmags-(?:black|gold|green|pink|purple|red|white|matte-orange|metallic-(?:black|blue|bronze|silver)))|(?:metallic-(?:gold|rainbow)-medium-sized-bgs-slabmags-limited-edition)|(?:matte-(?:black|gold|green|orange|purple|red)|metallic-(?:blue|bronze|gold|rainbow|silver))-thick-psa-slabmags(?:-with-(?:red|blue)-glass-border)?|ultra-thick-bgs-slabmags-metallic-gold)$"
+    ],
+    "crawlDelayMs": 2000,
+    "mediaRights": {
+      "status": "approved",
+      "evidence": "Manual review approved"
+    },
     "enabled": true
   },
   {

@@ -1,0 +1,205 @@
+- generic [active] [ref=f2e1]:
+  - link "Skip to main content" [ref=f2e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=f2e3]:
+    - generic [ref=f2e5]:
+      - paragraph [ref=f2e6]: Source-authorized protection gear · No collectibles or chance products
+      - navigation "Services" [ref=f2e7]:
+        - generic [ref=f2e8]: United States · USD
+        - link "Support" [ref=f2e9] [cursor=pointer]:
+          - /url: /contact/
+        - link "Track order" [ref=f2e10] [cursor=pointer]:
+          - /url: /track-order/
+    - generic [ref=f2e11]:
+      - link "VAULTED" [ref=f2e12] [cursor=pointer]:
+        - /url: /
+      - search "Site search" [ref=f2e13]:
+        - generic [ref=f2e14]: Search protection gear
+        - searchbox "Search protection gear" [ref=f2e15]
+        - button "Submit search" [ref=f2e16]
+      - generic [ref=f2e20]:
+        - link "Shop protection" [ref=f2e21] [cursor=pointer]:
+          - /url: /collections/all/
+        - link "Sign in" [ref=f2e22] [cursor=pointer]:
+          - /url: /login/
+        - link "Cart, 1 item" [ref=f2e26] [cursor=pointer]:
+          - /url: /cart/
+          - generic [ref=f2e30]: Cart
+          - generic [aria-hidden] [ref=f2e31]: "1"
+    - navigation "Primary" [ref=f2e34]:
+      - link "All protection" [ref=f2e35] [cursor=pointer]:
+        - /url: /collections/all/
+      - link "Categories" [ref=f2e36] [cursor=pointer]:
+        - /url: /#categories
+      - link "Card protection" [ref=f2e37] [cursor=pointer]:
+        - /url: /collections/all/#card-protection
+      - link "Graded storage" [ref=f2e38] [cursor=pointer]:
+        - /url: /collections/all/#graded-storage
+      - link "Binder systems" [ref=f2e39] [cursor=pointer]:
+        - /url: /collections/all/#binder-systems
+      - link "Comic protection" [ref=f2e40] [cursor=pointer]:
+        - /url: /collections/all/#comic-protection
+      - link "Coin & stamp storage" [ref=f2e41] [cursor=pointer]:
+        - /url: /collections/all/#coin-stamp-storage
+      - link "Protection guide" [ref=f2e42] [cursor=pointer]:
+        - /url: /protection-guide/
+      - link "About" [ref=f2e43] [cursor=pointer]:
+        - /url: /#about
+  - main [ref=f2e45]:
+    - generic [ref=f2e47]:
+      - generic [ref=f2e48]:
+        - heading "Secure payment" [level=1] [ref=f2e49]
+        - paragraph [ref=f2e50]: Your payment details are encrypted and processed securely.
+        - group [ref=f2e52]:
+          - generic [ref=f2e53]:
+            - text: Email address
+            - textbox "Email address" [ref=f2e54]
+          - group "Billing address" [ref=f2e55]:
+            - generic [ref=f2e57]:
+              - text: First name
+              - textbox "First name" [ref=f2e58]
+            - generic [ref=f2e59]:
+              - text: Last name
+              - textbox "Last name" [ref=f2e60]
+            - generic [ref=f2e61]:
+              - text: Street address
+              - textbox "Street address" [ref=f2e62]
+            - generic [ref=f2e63]:
+              - text: City
+              - textbox "City" [ref=f2e64]
+            - generic [ref=f2e65]:
+              - text: "State / region (US: two letters)"
+              - 'textbox "State / region (US: two letters)" [ref=f2e66]'
+            - generic [ref=f2e67]:
+              - text: ZIP / postal code
+              - textbox "ZIP / postal code" [ref=f2e68]
+            - generic [ref=f2e69]:
+              - text: Country code (US for United States)
+              - textbox "Country code (US for United States)" [ref=f2e70]: US
+          - generic [ref=f2e71]:
+            - checkbox "Use a separate US shipping address" [ref=f2e72]
+            - text: Use a separate US shipping address
+          - paragraph [ref=f2e73]: For billing addresses outside the United States, provide a separate US shipping address.
+          - group "Card details" [ref=f2e74]:
+            - generic [ref=f2e76]:
+              - text: Card number
+              - textbox "Card number" [ref=f2e77]
+            - generic [ref=f2e78]:
+              - generic [ref=f2e79]:
+                - text: Expiry month
+                - textbox "Expiry month" [ref=f2e80]:
+                  - /placeholder: MM
+              - generic [ref=f2e81]:
+                - text: Expiry year
+                - textbox "Expiry year" [ref=f2e82]:
+                  - /placeholder: YYYY
+              - generic [ref=f2e83]:
+                - text: Security code
+                - textbox "Security code" [ref=f2e84]
+          - button "Pay securely" [ref=f2e85]
+      - complementary [ref=f2e86]:
+        - heading "Order summary" [level=2] [ref=f2e87]
+        - list [ref=f2e88]:
+          - listitem [ref=f2e89]: 9-Pocket Exo-Tec® Zip Binder SET12 × 1 — $34.99
+        - paragraph [ref=f2e90]: "Subtotal: $34.99"
+        - paragraph [ref=f2e91]: "Shipping: $7.95"
+        - paragraph [ref=f2e92]: "Tax: $0.00"
+        - paragraph [ref=f2e93]: "Total: $42.94"
+        - link "Edit cart" [ref=f2e94] [cursor=pointer]:
+          - /url: /cart/
+  - contentinfo [ref=f2e95]:
+    - generic [ref=f2e97]:
+      - generic [ref=f2e98]:
+        - paragraph [ref=f2e99]: Notes from the archive.
+        - paragraph [ref=f2e100]: Product insights, protection tips and catalog updates.
+      - generic [ref=f2e101]:
+        - generic [ref=f2e102]: Email address
+        - textbox "Email address" [ref=f2e103]
+        - button "Subscribe" [ref=f2e104]
+    - generic [ref=f2e107]:
+      - generic [ref=f2e108]:
+        - link "VAULTED" [ref=f2e109] [cursor=pointer]:
+          - /url: /
+        - paragraph [ref=f2e110]: Real storage and protection products for cards, comics, coins and stamps. No random packs, blind boxes, breaks or collectibles.
+        - generic [ref=f2e111]:
+          - strong [ref=f2e112]: GERANO VELTIS LLC
+          - generic [ref=f2e113]: 5440 S 4420 W, Salt Lake City, UT 84118, Salt Lake County
+          - link "support@geranoveltis.com" [ref=f2e114] [cursor=pointer]:
+            - /url: mailto:support@geranoveltis.com
+      - navigation "Explore" [ref=f2e115]:
+        - strong [ref=f2e116]: Explore
+        - link "All protection" [ref=f2e117] [cursor=pointer]:
+          - /url: /collections/all/
+        - link "Shop by collection" [ref=f2e118] [cursor=pointer]:
+          - /url: /#categories
+        - link "Protection guide" [ref=f2e119] [cursor=pointer]:
+          - /url: /#guide
+      - navigation "Help" [ref=f2e120]:
+        - strong [ref=f2e121]: Help
+        - link "Protection guide" [ref=f2e122] [cursor=pointer]:
+          - /url: /protection-guide/
+        - link "Contact" [ref=f2e123] [cursor=pointer]:
+          - /url: /contact/
+        - link "FAQ" [ref=f2e124] [cursor=pointer]:
+          - /url: /faq/
+        - link "Shipping" [ref=f2e125] [cursor=pointer]:
+          - /url: /policies/shipping/
+        - link "Returns & refunds" [ref=f2e126] [cursor=pointer]:
+          - /url: /policies/returns/
+        - link "Track order" [ref=f2e127] [cursor=pointer]:
+          - /url: /track-order/
+      - navigation "Account" [ref=f2e128]:
+        - strong [ref=f2e129]: Account
+        - link "Sign in" [ref=f2e130] [cursor=pointer]:
+          - /url: /login/
+        - link "Create account" [ref=f2e131] [cursor=pointer]:
+          - /url: /register/
+        - link "Account overview" [ref=f2e132] [cursor=pointer]:
+          - /url: /account/
+        - link "Cart" [ref=f2e133] [cursor=pointer]:
+          - /url: /cart/
+      - navigation "Brand" [ref=f2e134]:
+        - strong [ref=f2e135]: Brand
+        - link "Our promise" [ref=f2e136] [cursor=pointer]:
+          - /url: /#about
+        - link "Protection-only catalog" [ref=f2e137] [cursor=pointer]:
+          - /url: /#guide
+      - navigation "Policies" [ref=f2e138]:
+        - strong [ref=f2e139]: Policies
+        - link "Policy center" [ref=f2e140] [cursor=pointer]:
+          - /url: /policies/
+        - link "Privacy" [ref=f2e141] [cursor=pointer]:
+          - /url: /policies/privacy/
+        - link "Terms" [ref=f2e142] [cursor=pointer]:
+          - /url: /policies/terms/
+        - link "Orders & cancellations" [ref=f2e143] [cursor=pointer]:
+          - /url: /policies/orders-cancellations/
+        - link "Payment & security" [ref=f2e144] [cursor=pointer]:
+          - /url: /policies/payment-security/
+        - link "Returns & refunds" [ref=f2e145] [cursor=pointer]:
+          - /url: /policies/returns/
+        - link "Accessibility" [ref=f2e146] [cursor=pointer]:
+          - /url: /policies/accessibility/
+        - link "Privacy choices" [ref=f2e147] [cursor=pointer]:
+          - /url: /privacy-choices/
+    - generic [ref=f2e148]:
+      - paragraph [ref=f2e149]: © 2026 VAULTED. All rights reserved. · United States (USD).
+      - group "Accepted payment methods" [ref=f2e150]:
+        - paragraph [ref=f2e151]: Accepted payment methods
+        - generic [ref=f2e152]:
+          - img "Visa" [ref=f2e153]
+          - img "Mastercard" [ref=f2e156]
+          - img "American Express" [ref=f2e159]
+          - img "PayPal" [ref=f2e162]
+          - img "Apple Pay" [ref=f2e165]
+      - link "Back to top" [ref=f2e168] [cursor=pointer]:
+        - /url: "#main-content"
+  - alert [ref=f2e172]
+  - complementary "Privacy preferences" [ref=f2e173]:
+    - heading "Your privacy choices" [level=2] [ref=f2e174]
+    - paragraph [ref=f2e175]: Necessary local storage supports the cart, account session and privacy settings. Optional categories are off until you choose otherwise.
+    - generic [ref=f2e176]:
+      - button "Reject optional" [ref=f2e177]
+      - button "Accept optional" [ref=f2e178]
+      - link "Manage choices" [ref=f2e179] [cursor=pointer]:
+        - /url: /privacy-choices/

@@ -1,0 +1,14 @@
+[Unit]
+Description=Geranoveltis payment API
+After=network-online.target
+[Service]
+User=nginx
+WorkingDirectory=/opt/geranoveltis-payments/current
+EnvironmentFile=/etc/geranoveltis-payments.env
+ExecStart=/usr/local/bin/node server/payment-server.mjs
+UMask=0077
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+[Install]
+WantedBy=multi-user.target

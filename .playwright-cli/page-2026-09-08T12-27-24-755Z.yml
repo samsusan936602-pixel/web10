@@ -1,0 +1,176 @@
+- generic [ref=f4e1]:
+  - link "Skip to main content" [ref=f4e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=f4e3]:
+    - paragraph [ref=f4e6]: Source-authorized protection gear · No collectibles or chance products
+    - generic [ref=f4e7]:
+      - link "VAULTED" [ref=f4e8] [cursor=pointer]:
+        - /url: /
+      - search "Site search" [ref=f4e9]:
+        - generic [ref=f4e10]: Search protection gear
+        - searchbox "Search protection gear" [ref=f4e11]
+        - button "Submit search" [ref=f4e12]
+      - generic [ref=f4e16]:
+        - link "Cart, 1 item" [ref=f4e17] [cursor=pointer]:
+          - /url: /cart/
+          - generic [aria-hidden] [ref=f4e21]: "1"
+        - button "Menu" [ref=f4e23]
+  - main [ref=f4e25]:
+    - generic [ref=f4e27]:
+      - generic [ref=f4e28]:
+        - heading "Secure payment" [level=1] [ref=f4e30]
+        - paragraph [ref=f4e31]: Your payment details are encrypted and processed securely.
+        - status [ref=f4e165]: Please check Email address. Complete the required information in the correct format.
+        - group [ref=f4e33]:
+          - generic [ref=f4e34]:
+            - text: Email address
+            - textbox "Email address" [active] [ref=f4e35]
+          - group "Billing address" [ref=f4e36]:
+            - generic [ref=f4e38]:
+              - text: First name
+              - textbox "First name" [ref=f4e39]
+            - generic [ref=f4e40]:
+              - text: Last name
+              - textbox "Last name" [ref=f4e41]
+            - generic [ref=f4e42]:
+              - text: Street address
+              - textbox "Street address" [ref=f4e43]
+            - generic [ref=f4e44]:
+              - text: City
+              - textbox "City" [ref=f4e45]
+            - generic [ref=f4e46]:
+              - text: "State / region (US: two letters)"
+              - 'textbox "State / region (US: two letters)" [ref=f4e47]'
+            - generic [ref=f4e48]:
+              - text: ZIP / postal code
+              - textbox "ZIP / postal code" [ref=f4e49]
+            - generic [ref=f4e50]:
+              - text: Country code (US for United States)
+              - textbox "Country code (US for United States)" [ref=f4e51]: US
+          - generic [ref=f4e52]:
+            - checkbox "Use a separate US shipping address" [ref=f4e53]
+            - text: Use a separate US shipping address
+          - paragraph [ref=f4e54]: For billing addresses outside the United States, provide a separate US shipping address.
+          - group "Card details" [ref=f4e55]:
+            - generic [ref=f4e57]:
+              - text: Card number
+              - textbox "Card number" [ref=f4e58]
+            - generic [ref=f4e59]:
+              - generic [ref=f4e60]:
+                - text: Expiry month
+                - textbox "Expiry month" [ref=f4e61]:
+                  - /placeholder: MM
+              - generic [ref=f4e62]:
+                - text: Expiry year
+                - textbox "Expiry year" [ref=f4e63]:
+                  - /placeholder: YYYY
+              - generic [ref=f4e64]:
+                - text: Security code
+                - textbox "Security code" [ref=f4e65]
+          - button "Pay securely" [ref=f4e66]
+      - complementary [ref=f4e67]:
+        - heading "Order summary" [level=2] [ref=f4e68]
+        - list [ref=f4e69]:
+          - listitem [ref=f4e70]: 9-Pocket Exo-Tec® Zip Binder SET12 × 1 — $34.99
+        - paragraph [ref=f4e71]: "Subtotal: $34.99"
+        - paragraph [ref=f4e72]: "Shipping: $7.95"
+        - paragraph [ref=f4e73]: "Tax: $0.00"
+        - paragraph [ref=f4e74]: "Total: $42.94"
+        - link "Edit cart" [ref=f4e75] [cursor=pointer]:
+          - /url: /cart/
+  - contentinfo [ref=f4e76]:
+    - generic [ref=f4e78]:
+      - generic [ref=f4e79]:
+        - paragraph [ref=f4e80]: Notes from the archive.
+        - paragraph [ref=f4e81]: Product insights, protection tips and catalog updates.
+      - generic [ref=f4e82]:
+        - generic [ref=f4e83]: Email address
+        - textbox "Email address" [ref=f4e84]
+        - button "Subscribe" [ref=f4e85]
+    - generic [ref=f4e88]:
+      - generic [ref=f4e89]:
+        - link "VAULTED" [ref=f4e90] [cursor=pointer]:
+          - /url: /
+        - paragraph [ref=f4e91]: Real storage and protection products for cards, comics, coins and stamps. No random packs, blind boxes, breaks or collectibles.
+        - generic [ref=f4e92]:
+          - strong [ref=f4e93]: GERANO VELTIS LLC
+          - generic [ref=f4e94]: 5440 S 4420 W, Salt Lake City, UT 84118, Salt Lake County
+          - link "support@geranoveltis.com" [ref=f4e95] [cursor=pointer]:
+            - /url: mailto:support@geranoveltis.com
+      - navigation "Explore" [ref=f4e96]:
+        - strong [ref=f4e97]: Explore
+        - link "All protection" [ref=f4e98] [cursor=pointer]:
+          - /url: /collections/all/
+        - link "Shop by collection" [ref=f4e99] [cursor=pointer]:
+          - /url: /#categories
+        - link "Protection guide" [ref=f4e100] [cursor=pointer]:
+          - /url: /#guide
+      - navigation "Help" [ref=f4e101]:
+        - strong [ref=f4e102]: Help
+        - link "Protection guide" [ref=f4e103] [cursor=pointer]:
+          - /url: /protection-guide/
+        - link "Contact" [ref=f4e104] [cursor=pointer]:
+          - /url: /contact/
+        - link "FAQ" [ref=f4e105] [cursor=pointer]:
+          - /url: /faq/
+        - link "Shipping" [ref=f4e106] [cursor=pointer]:
+          - /url: /policies/shipping/
+        - link "Returns & refunds" [ref=f4e107] [cursor=pointer]:
+          - /url: /policies/returns/
+        - link "Track order" [ref=f4e108] [cursor=pointer]:
+          - /url: /track-order/
+      - navigation "Account" [ref=f4e109]:
+        - strong [ref=f4e110]: Account
+        - link "Sign in" [ref=f4e111] [cursor=pointer]:
+          - /url: /login/
+        - link "Create account" [ref=f4e112] [cursor=pointer]:
+          - /url: /register/
+        - link "Account overview" [ref=f4e113] [cursor=pointer]:
+          - /url: /account/
+        - link "Cart" [ref=f4e114] [cursor=pointer]:
+          - /url: /cart/
+      - navigation "Brand" [ref=f4e115]:
+        - strong [ref=f4e116]: Brand
+        - link "Our promise" [ref=f4e117] [cursor=pointer]:
+          - /url: /#about
+        - link "Protection-only catalog" [ref=f4e118] [cursor=pointer]:
+          - /url: /#guide
+      - navigation "Policies" [ref=f4e119]:
+        - strong [ref=f4e120]: Policies
+        - link "Policy center" [ref=f4e121] [cursor=pointer]:
+          - /url: /policies/
+        - link "Privacy" [ref=f4e122] [cursor=pointer]:
+          - /url: /policies/privacy/
+        - link "Terms" [ref=f4e123] [cursor=pointer]:
+          - /url: /policies/terms/
+        - link "Orders & cancellations" [ref=f4e124] [cursor=pointer]:
+          - /url: /policies/orders-cancellations/
+        - link "Payment & security" [ref=f4e125] [cursor=pointer]:
+          - /url: /policies/payment-security/
+        - link "Returns & refunds" [ref=f4e126] [cursor=pointer]:
+          - /url: /policies/returns/
+        - link "Accessibility" [ref=f4e127] [cursor=pointer]:
+          - /url: /policies/accessibility/
+        - link "Privacy choices" [ref=f4e128] [cursor=pointer]:
+          - /url: /privacy-choices/
+    - generic [ref=f4e129]:
+      - paragraph [ref=f4e130]: © 2026 VAULTED. All rights reserved. · United States (USD).
+      - group "Accepted payment methods" [ref=f4e131]:
+        - paragraph [ref=f4e132]: Accepted payment methods
+        - generic [ref=f4e133]:
+          - img "Visa" [ref=f4e134]
+          - img "Mastercard" [ref=f4e137]
+          - img "American Express" [ref=f4e140]
+          - img "PayPal" [ref=f4e143]
+          - img "Apple Pay" [ref=f4e146]
+      - link "Back to top" [ref=f4e149] [cursor=pointer]:
+        - /url: "#main-content"
+  - alert [ref=f4e153]
+  - complementary "Privacy preferences" [ref=f4e154]:
+    - heading "Your privacy choices" [level=2] [ref=f4e155]
+    - paragraph [ref=f4e156]: Necessary local storage supports the cart, account session and privacy settings. Optional categories are off until you choose otherwise.
+    - generic [ref=f4e157]:
+      - button "Reject optional" [ref=f4e158]
+      - button "Accept optional" [ref=f4e159]
+      - link "Manage choices" [ref=f4e160] [cursor=pointer]:
+        - /url: /privacy-choices/

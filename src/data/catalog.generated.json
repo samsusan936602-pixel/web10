@@ -32,8 +32,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -107,8 +107,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -257,8 +257,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -332,8 +332,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -403,7 +403,7 @@
           "Pack": "Standard"
         },
         "price": {
-          "amount": 3899,
+          "amount": 7299,
           "currency": "USD"
         },
         "compareAtPrice": null,
@@ -482,8 +482,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -557,8 +557,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -632,8 +632,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -707,8 +707,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -778,12 +778,12 @@
           "Pack": "Standard"
         },
         "price": {
-          "amount": 3899,
+          "amount": 7499,
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -857,8 +857,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -932,8 +932,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -1007,8 +1007,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -1082,8 +1082,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -1157,8 +1157,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -1228,12 +1228,12 @@
           "Pack": "Standard"
         },
         "price": {
-          "amount": 3899,
+          "amount": 7999,
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -1382,8 +1382,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -1457,8 +1457,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -1532,8 +1532,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -2203,7 +2203,7 @@
           "Pack": "Standard"
         },
         "price": {
-          "amount": 3699,
+          "amount": 7499,
           "currency": "USD"
         },
         "compareAtPrice": null,
@@ -2282,8 +2282,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -2357,8 +2357,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -2432,8 +2432,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -2657,8 +2657,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -3032,8 +3032,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -3107,8 +3107,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -3332,8 +3332,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -3782,8 +3782,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -3857,8 +3857,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -3932,8 +3932,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -4007,8 +4007,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -4078,12 +4078,12 @@
           "Pack": "Standard"
         },
         "price": {
-          "amount": 5995,
+          "amount": 7999,
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -4157,8 +4157,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -4232,8 +4232,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -4378,7 +4378,7 @@
           "Pack": "Standard"
         },
         "price": {
-          "amount": 6795,
+          "amount": 7499,
           "currency": "USD"
         },
         "compareAtPrice": null,
@@ -4528,7 +4528,7 @@
           "Pack": "Standard"
         },
         "price": {
-          "amount": 5995,
+          "amount": 7499,
           "currency": "USD"
         },
         "compareAtPrice": null,
@@ -4603,12 +4603,12 @@
           "Pack": "Standard"
         },
         "price": {
-          "amount": 5495,
+          "amount": 7299,
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -4682,8 +4682,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -4753,7 +4753,7 @@
           "Pack": "Standard"
         },
         "price": {
-          "amount": 6795,
+          "amount": 7999,
           "currency": "USD"
         },
         "compareAtPrice": null,
@@ -5203,7 +5203,7 @@
           "Pack": "Standard"
         },
         "price": {
-          "amount": 5695,
+          "amount": 7499,
           "currency": "USD"
         },
         "compareAtPrice": null,
@@ -5357,8 +5357,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -5432,8 +5432,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -5507,8 +5507,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -5657,8 +5657,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -5732,8 +5732,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -6032,8 +6032,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -6107,8 +6107,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -6182,8 +6182,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -6482,8 +6482,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -6557,8 +6557,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -6632,8 +6632,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -6707,8 +6707,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -6782,8 +6782,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -6857,8 +6857,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -6932,8 +6932,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -7007,8 +7007,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -7082,8 +7082,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -7157,8 +7157,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -7232,8 +7232,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -7307,8 +7307,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -7382,8 +7382,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -7457,8 +7457,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -7532,8 +7532,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -7607,8 +7607,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -7682,8 +7682,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -7753,12 +7753,12 @@
           "Pack": "Standard"
         },
         "price": {
-          "amount": 4499,
+          "amount": 7999,
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -7832,8 +7832,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -7907,8 +7907,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -7982,8 +7982,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -8057,8 +8057,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -8132,8 +8132,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -8207,8 +8207,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -8282,8 +8282,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -8353,12 +8353,12 @@
           "Pack": "Standard"
         },
         "price": {
-          "amount": 5499,
+          "amount": 7499,
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -8432,8 +8432,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -8507,8 +8507,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -8582,8 +8582,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -8657,8 +8657,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [
@@ -8732,8 +8732,8 @@
           "currency": "USD"
         },
         "compareAtPrice": null,
-        "inventoryStatus": "out-of-stock",
-        "availableQuantity": 0
+        "inventoryStatus": "in-stock",
+        "availableQuantity": 50
       }
     ],
     "materials": [

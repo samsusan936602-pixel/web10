@@ -1,0 +1,89 @@
+[    2077ms] [ERROR] Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' violates the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' https://js.stripe.com". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked. @ https://geranoveltis.com/:0
+[    3591ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/favicon.ico:0
+[    4655ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/privacy-choices/__next.privacy-choices.__PAGE__.txt?_rsc=rvJoios90Ud-rFX6:0
+[    4950ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/collections/all/__next.collections.all.txt?_rsc=jJpQNfkvnP6qKxOh:0
+[    4951ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/collections/all/__next.collections.all.__PAGE__.txt?_rsc=mljn9ZDCHPiufFfQ:0
+[    5257ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/products/ultra-pro-silver-age-size-comic-preservers-10ct/__next.products.$d$handle.txt?_rsc=ej9GQMoY4qsA6A2B:0
+[    5273ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/products/ultra-pro-silver-age-size-comic-preservers-10ct/__next.products.$d$handle.__PAGE__.txt?_rsc=7nmfS4Z63aHhxnKQ:0
+[    5570ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/products/slabmags-medium-sized-bgs-slabmags-case-matte-black/__next.products.$d$handle.txt?_rsc=ej9GQMoY4qsA6A2B:0
+[    5586ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/products/slabmags-medium-sized-bgs-slabmags-case-matte-black/__next.products.$d$handle.__PAGE__.txt?_rsc=7nmfS4Z63aHhxnKQ:0
+[    5835ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/products/vault-x-9-pocket-exo-tec-zip-binder-set12/__next.products.$d$handle.txt?_rsc=ej9GQMoY4qsA6A2B:0
+[    5889ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/products/vault-x-9-pocket-exo-tec-zip-binder-set12/__next.products.$d$handle.__PAGE__.txt?_rsc=7nmfS4Z63aHhxnKQ:0
+[    6118ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/protection-guide/__next.protection-guide.__PAGE__.txt?_rsc=7IQp7aN904b6zYfV:0
+[    6475ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/cart/__next.cart.__PAGE__.txt?_rsc=tv1EpzyQCJ26ZvsT:0
+[    6717ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/login/__next.login.__PAGE__.txt?_rsc=lw_4HufM6eb2NBvR:0
+[    6830ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/track-order/__next.track-order.__PAGE__.txt?_rsc=838Ntl5sU4BxpQwv:0
+[    7100ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/contact/__next.contact.__PAGE__.txt?_rsc=BiuOixuigeBXVJn7:0
+[   19179ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/products/ultra-pro-silver-age-size-comic-preservers-10ct/__next.products.$d$handle.__PAGE__.txt?_rsc=7nmfS4Z63aHhxnKQ:0
+[   19354ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/products/ultra-pro-silver-age-size-comic-preservers-10ct/__next.products.$d$handle.txt?_rsc=ej9GQMoY4qsA6A2B:0
+[   19466ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/products/vault-x-9-pocket-exo-tec-zip-binder-set12/__next.products.$d$handle.txt?_rsc=ej9GQMoY4qsA6A2B:0
+[   19668ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/products/lighthouse-large-square-coin-capsules-quadrum-xl-pack-of-5/__next.products.$d$handle.txt?_rsc=ej9GQMoY4qsA6A2B:0
+[   19674ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/products/vault-x-9-pocket-exo-tec-zip-binder-set12/__next.products.$d$handle.__PAGE__.txt?_rsc=7nmfS4Z63aHhxnKQ:0
+[   19781ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/products/lighthouse-large-square-coin-capsules-quadrum-xl-pack-of-5/__next.products.$d$handle.__PAGE__.txt?_rsc=7nmfS4Z63aHhxnKQ:0
+[   19958ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/collections/all/__next.collections.all.__PAGE__.txt?_rsc=ywenl0ijbuuEgt_a:0
+[   19992ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/collections/all/__next.collections.all.txt?_rsc=P6M6HsuV9nANvrcE:0
+[   19993ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/protection-guide/__next.protection-guide.__PAGE__.txt?_rsc=7IQp7aN904b6zYfV:0
+[   20094ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/cart/__next.cart.__PAGE__.txt?_rsc=tv1EpzyQCJ26ZvsT:0
+[   20231ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/login/__next.login.__PAGE__.txt?_rsc=lw_4HufM6eb2NBvR:0
+[   20273ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/track-order/__next.track-order.__PAGE__.txt?_rsc=838Ntl5sU4BxpQwv:0
+[   20310ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/contact/__next.contact.__PAGE__.txt?_rsc=BiuOixuigeBXVJn7:0
+[   20408ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/privacy-choices/__next.privacy-choices.__PAGE__.txt?_rsc=4Ko-Bt3pv-YJigao:0
+[   46417ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/collections/all/__next.collections.all.txt?_rsc=jJpQNfkvnP6qKxOh:0
+[   46452ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/cart/__next.cart.__PAGE__.txt?_rsc=tv1EpzyQCJ26ZvsT:0
+[   46460ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/login/__next.login.__PAGE__.txt?_rsc=lw_4HufM6eb2NBvR:0
+[   46678ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/collections/all/__next.collections.all.__PAGE__.txt?_rsc=mljn9ZDCHPiufFfQ:0
+[   46772ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/track-order/__next.track-order.__PAGE__.txt?_rsc=838Ntl5sU4BxpQwv:0
+[   46834ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/contact/__next.contact.__PAGE__.txt?_rsc=BiuOixuigeBXVJn7:0
+[   87736ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/cart/__next.cart.__PAGE__.txt?_rsc=tv1EpzyQCJ26ZvsT:0
+[   88019ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/track-order/__next.track-order.__PAGE__.txt?_rsc=1_h3RTuuBf7N6prc:0
+[   88192ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/login/__next.login.__PAGE__.txt?_rsc=eiNinuOj7wx5mGLg:0
+[   88193ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/collections/all/__next.collections.all.txt?_rsc=BUbocYt2ZVZoHIFl:0
+[   88193ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/contact/__next.contact.__PAGE__.txt?_rsc=Y9r5AGn9WCemoiT7:0
+[   89082ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/products/ultra-pro-100pt-uv-one-touch-magnetic-holder-5ct/__next.products.$d$handle.txt?_rsc=VBVg_n1NkMkNjJ-c:0
+[   89102ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/products/ultra-pro-100pt-uv-one-touch-magnetic-holder-5ct/__next.products.$d$handle.__PAGE__.txt?_rsc=jv7PYcBjIRhBUAh6:0
+[   89359ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/collections/all/__next.collections.all.__PAGE__.txt?_rsc=_UuS-yabnBG1oxn4:0
+[   89399ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/protection-guide/__next.protection-guide.__PAGE__.txt?_rsc=ZYCT-cSREcPv32Vu:0
+[   89400ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/privacy-choices/__next.privacy-choices.__PAGE__.txt?_rsc=ux9Jmyu22o5Yns1-:0
+[   89722ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/checkout/__next.checkout.__PAGE__.txt?_rsc=BDN50DvR7l77j5Zz:0
+[  102678ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/checkout/__next.checkout.__PAGE__.txt?_rsc=BDN50DvR7l77j5Zz:0
+[  102953ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/track-order/__next.track-order.__PAGE__.txt?_rsc=hVlvyUz7Ihw0JLkl:0
+[  103128ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/contact/__next.contact.__PAGE__.txt?_rsc=0lkutgQ80h8mpjFz:0
+[  103129ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/cart/__next.cart.__PAGE__.txt?_rsc=Wqgxqmr2zw7s-K-Y:0
+[  103129ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/login/__next.login.__PAGE__.txt?_rsc=09buYwSsBIww0rFB:0
+[  103539ms] [ERROR] Failed to load resource: the server responded with a status of 503 () @ https://geranoveltis.com/api/checkout/config:0
+[  103544ms] [ERROR] Failed to load resource: the server responded with a status of 503 () @ https://geranoveltis.com/api/checkout/config:0
+[  104700ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/policies/orders-cancellations/__next.policies.$d$policy.txt?_rsc=DJH4dI8z9y18mg2J:0
+[  104733ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/policies/orders-cancellations/__next.policies.$d$policy.__PAGE__.txt?_rsc=hChsVn0DM_e-K8y0:0
+[  104887ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/policies/terms/__next.policies.$d$policy.txt?_rsc=DJH4dI8z9y18mg2J:0
+[  105000ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/policies/terms/__next.policies.$d$policy.__PAGE__.txt?_rsc=hChsVn0DM_e-K8y0:0
+[  105043ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/policies/privacy/__next.policies.$d$policy.txt?_rsc=DJH4dI8z9y18mg2J:0
+[  105198ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/policies/privacy/__next.policies.$d$policy.__PAGE__.txt?_rsc=hChsVn0DM_e-K8y0:0
+[  105354ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/policies/__next.policies.__PAGE__.txt?_rsc=7MXFQLnpkRtUiVHT:0
+[  105576ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/account/__next.account.__PAGE__.txt?_rsc=HpzQ1UMOlTTWgRaZ:0
+[  105743ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/register/__next.register.__PAGE__.txt?_rsc=l6Z3y9CjDa9UiN3k:0
+[  105926ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/policies/shipping/__next.policies.$d$policy.txt?_rsc=DJH4dI8z9y18mg2J:0
+[  105962ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/policies/shipping/__next.policies.$d$policy.__PAGE__.txt?_rsc=hChsVn0DM_e-K8y0:0
+[  106232ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/faq/__next.faq.__PAGE__.txt?_rsc=zP2Ib8TMFlAIbNu0:0
+[  106272ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/protection-guide/__next.protection-guide.__PAGE__.txt?_rsc=ZYCT-cSREcPv32Vu:0
+[  106315ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/collections/all/__next.collections.all.txt?_rsc=BUbocYt2ZVZoHIFl:0
+[  106456ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/collections/all/__next.collections.all.__PAGE__.txt?_rsc=_UuS-yabnBG1oxn4:0
+[  106499ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/privacy-choices/__next.privacy-choices.__PAGE__.txt?_rsc=EWDrY1tzO-GH4KnG:0
+[  332226ms] [ERROR] Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' violates the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' https://js.stripe.com". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked. @ https://geranoveltis.com/checkout/:0
+[  332957ms] [WARNING] Origin trial controlled feature not enabled: 'tools'. @ https://js.stripe.com/v3/fingerprinted/js/embedded-checkout-outer-63a3c3d53041cc5f7989dab2df3cc3a8.js:3
+[  334350ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/privacy-choices/__next.privacy-choices.__PAGE__.txt?_rsc=EWDrY1tzO-GH4KnG:0
+[  334656ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/protection-guide/__next.protection-guide.__PAGE__.txt?_rsc=8ghr2_87QMN7oTJC:0
+[  334956ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/collections/all/__next.collections.all.txt?_rsc=KIcJ8V2BFJAQUnid:0
+[  334969ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/collections/all/__next.collections.all.__PAGE__.txt?_rsc=2-IBw4vXtrxnIdsU:0
+[  335349ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/cart/__next.cart.__PAGE__.txt?_rsc=Wqgxqmr2zw7s-K-Y:0
+[  335432ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/login/__next.login.__PAGE__.txt?_rsc=09buYwSsBIww0rFB:0
+[  335657ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/track-order/__next.track-order.__PAGE__.txt?_rsc=hVlvyUz7Ihw0JLkl:0
+[  335936ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://geranoveltis.com/contact/__next.contact.__PAGE__.txt?_rsc=0lkutgQ80h8mpjFz:0
+[  340746ms] [ERROR] Framing 'https://client.wra-api.net/' violates the following Content Security Policy directive: "frame-src 'self' https://*.px-cloud.net https://*.px-cdn.net https://crcldu.com". The request has been blocked.
+ @ https://client.px-cloud.net/:0
+[  340776ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://client.wra-api.net') does not match the recipient window's origin ('null'). @ https://client.px-cloud.net/PXVl48pWoc/main.min.js:1
+[  349766ms] [ERROR] Failed to load resource: the server responded with a status of 429 () @ https://api.hcaptcha.com/getcaptcha/24ed0064-62cf-4d42-9960-5dd1a41d4e29:0
+[  349778ms] rate-limited
+[ 2146784ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_CLOSED @ https://ift.px-cloud.net/ns?c=db9bb0e0-a5ea-11f1-9f9e-69532a0042f1:0
+[ 2746247ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_CLOSED @ https://ift.px-cloud.net/ns?c=db9bb0e0-a5ea-11f1-9f9e-69532a0042f1:0
+[ 3346629ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_CLOSED @ https://ift.px-cloud.net/ns?c=db9bb0e0-a5ea-11f1-9f9e-69532a0042f1:0
+[ 3945215ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_CLOSED @ https://ift.px-cloud.net/ns?c=db9bb0e0-a5ea-11f1-9f9e-69532a0042f1:0

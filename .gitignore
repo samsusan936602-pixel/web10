@@ -11,3 +11,12 @@ tsconfig.tsbuildinfo
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# Local deployment credentials must never enter repository backups.
+.local-deploy/
+.env
+.env.*
+!.env.example
+*.pem
+*.ppk
+*.key

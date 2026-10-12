@@ -1,0 +1,14 @@
+import {gateway,hostedRequest} from '../server/payments.mjs';
+const env=process.env;
+const auth=await gateway(env,'authenticateTestRequest');
+console.log('AUTH',auth.messages.resultCode);
+const merchant=await gateway(env,'getMerchantDetailsRequest');
+console.log('MERCHANT',JSON.stringify({testMode:merchant.isTestMode,currencies:merchant.currencies,processors:merchant.processors?.map(p=>p.name),publicClientKeyPresent:!!merchant.publicClientKey,paymentMethods:merchant.paymentMethods}));
+const address={firstName:'Integration',lastName:'Check',address:'123 Main Street',city:'New York',state:'NY',zip:'10001',country:'US'};
+const tx=hostedRequest([{name:'Integration check',unitAmount:3499,quantity:1}],{email:'support@geranoveltis.com',billTo:address,shipTo:address},'diag'+Date.now(),'https://geranoveltis.com').transactionRequest;
+const request={transactionType:tx.transactionType,amount:tx.amount,payment:{opaqueData:{dataDescriptor:'COMMON.ACCEPT.INAPP.PAYMENT',dataValue:'intentionally-invalid-diagnostic-nonce-not-issued'}},...tx};
+const response=await fetch('https://api.authorize.net/xml/v1/request.api',{method:'POST',headers:{'content-type':'application/json'},signal:AbortSignal.timeout(20000),body:JSON.stringify({createTransactionRequest:{merchantAuthentication:{name:env.AUTHORIZENET_API_LOGIN_ID,transactionKey:env.AUTHORIZENET_TRANSACTION_KEY},transactionRequest:request}})});
+const result=JSON.parse((await response.text()).replace(/^\uFEFF/,''));
+console.log('INVALID_NONCE_DIAGNOSTIC',JSON.stringify({http:response.status,result:result.messages?.resultCode,codes:result.messages?.message?.map(x=>({code:x.code,text:String(x.text).replaceAll(env.AUTHORIZENET_TRANSACTION_KEY,'[REDACTED]').replaceAll(env.AUTHORIZENET_API_LOGIN_ID,'[REDACTED]')})),responseCode:result.transactionResponse?.responseCode,reasons:result.transactionResponse?.errors?.map(x=>x.errorCode),transactionId:result.transactionResponse?.transId??null}));
+const recent=await gateway(env,'getUnsettledTransactionListRequest',{paging:{limit:50,offset:1}});
+console.log('RECENT',JSON.stringify((recent.transactions??[]).map(t=>({id:t.transId,status:t.transactionStatus,time:t.submitTimeUTC,amount:t.settleAmount}))));

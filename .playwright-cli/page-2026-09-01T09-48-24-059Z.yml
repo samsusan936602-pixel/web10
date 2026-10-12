@@ -1,0 +1,170 @@
+- generic [ref=e1]:
+  - link "Skip to main content" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=e3]:
+    - generic [ref=e5]:
+      - paragraph [ref=e6]: Source-authorized protection gear · No collectibles or chance products
+      - navigation "Services" [ref=e7]:
+        - generic [ref=e8]: United States · USD
+        - link "Support" [ref=e9] [cursor=pointer]:
+          - /url: /contact/
+        - link "Track order" [ref=e10] [cursor=pointer]:
+          - /url: /track-order/
+    - generic [ref=e11]:
+      - link "VAULTED" [ref=e12] [cursor=pointer]:
+        - /url: /
+      - search "Site search" [ref=e13]:
+        - generic [ref=e14]: Search protection gear
+        - searchbox "Search protection gear" [ref=e15]
+        - button "Submit search" [ref=e16]
+      - generic [ref=e20]:
+        - link "Shop protection" [ref=e21] [cursor=pointer]:
+          - /url: /collections/all/
+        - link "Sign in" [ref=e22] [cursor=pointer]:
+          - /url: /login/
+        - link "Cart, 1 item" [active] [ref=e479] [cursor=pointer]:
+          - /url: /cart/
+          - generic [ref=e30]: Cart
+          - generic [ref=e31]: "1"
+    - navigation "Primary" [ref=e34]:
+      - link "All protection" [ref=e35] [cursor=pointer]:
+        - /url: /collections/all/
+      - link "Categories" [ref=e36] [cursor=pointer]:
+        - /url: /#categories
+      - link "Card protection" [ref=e37] [cursor=pointer]:
+        - /url: /collections/all/#card-protection
+      - link "Graded storage" [ref=e38] [cursor=pointer]:
+        - /url: /collections/all/#graded-storage
+      - link "Binder systems" [ref=e39] [cursor=pointer]:
+        - /url: /collections/all/#binder-systems
+      - link "Comic protection" [ref=e40] [cursor=pointer]:
+        - /url: /collections/all/#comic-protection
+      - link "Coin & stamp storage" [ref=e41] [cursor=pointer]:
+        - /url: /collections/all/#coin-stamp-storage
+      - link "Protection guide" [ref=e42] [cursor=pointer]:
+        - /url: /protection-guide/
+      - link "About" [ref=e43] [cursor=pointer]:
+        - /url: /#about
+  - main [ref=e480]:
+    - generic [ref=e481]:
+      - generic [ref=e482]:
+        - generic [ref=e483]:
+          - paragraph [ref=e484]: Cart
+          - heading "Review your protection" [level=1] [ref=e485]
+        - button "Clear cart" [ref=e486]
+      - generic [ref=e487]:
+        - list [ref=e488]:
+          - listitem [ref=e489]:
+            - img "Ultra PRO 100PT UV ONE-TOUCH® Magnetic Holder (5ct)" [ref=e490]
+            - generic [ref=e491]:
+              - link "100PT UV ONE-TOUCH® Magnetic Holder (5ct)" [ref=e492] [cursor=pointer]:
+                - /url: /products/ultra-pro-100pt-uv-one-touch-magnetic-holder-5ct/
+              - paragraph [ref=e493]: Ultra PRO
+              - generic [ref=e494]: Quantity
+              - spinbutton "Quantity" [ref=e495]: "1"
+              - button "Remove" [ref=e496]
+            - paragraph [ref=e497]: $14.99
+        - complementary [ref=e498]:
+          - heading "Cart summary" [level=2] [ref=e499]
+          - generic [ref=e500]:
+            - generic [ref=e501]: Subtotal
+            - generic [ref=e502]: $14.99
+          - paragraph [ref=e503]: Shipping, tax and other required fees are calculated and shown before the order is submitted.
+          - link "Checkout" [ref=e504] [cursor=pointer]:
+            - /url: /checkout/
+  - contentinfo [ref=e291]:
+    - generic [ref=e293]:
+      - generic [ref=e294]:
+        - paragraph [ref=e295]: Notes from the archive.
+        - paragraph [ref=e296]: Product insights, protection tips and catalog updates.
+      - generic [ref=e297]:
+        - generic [ref=e298]: Email address
+        - textbox "Email address" [ref=e299]
+        - button "Subscribe" [ref=e300]
+    - generic [ref=e303]:
+      - generic [ref=e304]:
+        - link "VAULTED" [ref=e305] [cursor=pointer]:
+          - /url: /
+        - paragraph [ref=e306]: Real storage and protection products for cards, comics, coins and stamps. No random packs, blind boxes, breaks or collectibles.
+        - generic [ref=e307]:
+          - strong [ref=e308]: GERANO VELTIS LLC
+          - generic [ref=e309]: 5440 S 4420 W, Salt Lake City, UT 84118, Salt Lake County
+          - link "support@geranoveltis.com" [ref=e310] [cursor=pointer]:
+            - /url: mailto:support@geranoveltis.com
+      - navigation "Explore" [ref=e311]:
+        - strong [ref=e312]: Explore
+        - link "All protection" [ref=e313] [cursor=pointer]:
+          - /url: /collections/all/
+        - link "Shop by collection" [ref=e314] [cursor=pointer]:
+          - /url: /#categories
+        - link "Protection guide" [ref=e315] [cursor=pointer]:
+          - /url: /#guide
+      - navigation "Help" [ref=e316]:
+        - strong [ref=e317]: Help
+        - link "Protection guide" [ref=e318] [cursor=pointer]:
+          - /url: /protection-guide/
+        - link "Contact" [ref=e319] [cursor=pointer]:
+          - /url: /contact/
+        - link "FAQ" [ref=e320] [cursor=pointer]:
+          - /url: /faq/
+        - link "Shipping" [ref=e321] [cursor=pointer]:
+          - /url: /policies/shipping/
+        - link "Returns & refunds" [ref=e322] [cursor=pointer]:
+          - /url: /policies/returns/
+        - link "Track order" [ref=e323] [cursor=pointer]:
+          - /url: /track-order/
+      - navigation "Account" [ref=e324]:
+        - strong [ref=e325]: Account
+        - link "Sign in" [ref=e326] [cursor=pointer]:
+          - /url: /login/
+        - link "Create account" [ref=e327] [cursor=pointer]:
+          - /url: /register/
+        - link "Account overview" [ref=e328] [cursor=pointer]:
+          - /url: /account/
+        - link "Cart" [ref=e329] [cursor=pointer]:
+          - /url: /cart/
+      - navigation "Brand" [ref=e330]:
+        - strong [ref=e331]: Brand
+        - link "Our promise" [ref=e332] [cursor=pointer]:
+          - /url: /#about
+        - link "Protection-only catalog" [ref=e333] [cursor=pointer]:
+          - /url: /#guide
+      - navigation "Policies" [ref=e334]:
+        - strong [ref=e335]: Policies
+        - link "Policy center" [ref=e336] [cursor=pointer]:
+          - /url: /policies/
+        - link "Privacy" [ref=e337] [cursor=pointer]:
+          - /url: /policies/privacy/
+        - link "Terms" [ref=e338] [cursor=pointer]:
+          - /url: /policies/terms/
+        - link "Orders & cancellations" [ref=e339] [cursor=pointer]:
+          - /url: /policies/orders-cancellations/
+        - link "Payment & security" [ref=e340] [cursor=pointer]:
+          - /url: /policies/payment-security/
+        - link "Returns & refunds" [ref=e341] [cursor=pointer]:
+          - /url: /policies/returns/
+        - link "Accessibility" [ref=e342] [cursor=pointer]:
+          - /url: /policies/accessibility/
+        - link "Privacy choices" [ref=e343] [cursor=pointer]:
+          - /url: /privacy-choices/
+    - generic [ref=e344]:
+      - paragraph [ref=e345]: © 2026 VAULTED. All rights reserved. · United States (USD).
+      - group "Accepted payment methods" [ref=e346]:
+        - paragraph [ref=e347]: Accepted payment methods
+        - generic [ref=e348]:
+          - img "Visa" [ref=e349]
+          - img "Mastercard" [ref=e352]
+          - img "American Express" [ref=e355]
+          - img "PayPal" [ref=e358]
+          - img "Apple Pay" [ref=e361]
+      - link "Back to top" [ref=e364] [cursor=pointer]:
+        - /url: "#main-content"
+  - alert [ref=e368]: Cart | VAULTED
+  - complementary "Privacy preferences" [ref=e369]:
+    - heading "Your privacy choices" [level=2] [ref=e370]
+    - paragraph [ref=e371]: Necessary local storage supports the cart, account session and privacy settings. Optional categories are off until you choose otherwise.
+    - generic [ref=e372]:
+      - button "Reject optional" [ref=e373]
+      - button "Accept optional" [ref=e374]
+      - link "Manage choices" [ref=e375] [cursor=pointer]:
+        - /url: /privacy-choices/
